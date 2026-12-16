@@ -169,18 +169,11 @@ header nav button{white-space:nowrap;padding:.5em .65em}
 
 .sky [data-a=fox]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-.foxOpen,.foxWink,.foxGlint{transform-box:fill-box;transform-origin:center;transition:opacity .1s,transform .15s}
-.foxWink,.foxGlint{opacity:0}
-.foxGlint{pointer-events:none;transform:scale(.6)}
-.foxFace{transform-origin:0px 28px;transition:transform .26s ease-in-out}
-.winking .foxFace{transform:rotate(6deg) translateY(-2px)}
-.winking .foxOpen{opacity:0;transform:scaleY(.04)}
-.winking .foxWink,.winking .foxGlint{opacity:1}
-.winking .foxGlint{transform:scale(1.33)}
-@media(prefers-reduced-motion:reduce){
-.winking .foxGlint{transform:scale(1.1)}
-.winking .foxFace{transform:none}
-}
+.foxOpen,.foxWink{transition:opacity .1s}
+.foxWink{opacity:0}
+.winking .foxOpen{opacity:0}
+.winking .foxWink{opacity:1}
+
 .abc{display:inline-flex;gap:.32em;vertical-align:middle}
 .abc i,.lt button[data-a=ans]{background:#83efda;color:#092039;font-style:normal;font-weight:700;border:1px solid #092039}
 .abc i:nth-child(2),.lt button[data-v="1"]{background:#ffda70}
@@ -528,7 +521,7 @@ ${[[128,167,.86],[82,206,.54],[658,83,1.45],[603,152,.9],[709,167,.84]].map(([x,
 <path d="M0 43L-94 3-69-24Q-24-24 0 14Q24-24 69-24L94 3Z" fill="#fff3d3"/>
 <path d="M-25-57L0 12 25-57Z" fill="#ffad46"/>
 <g fill="#15293a"><ellipse cx="-39" cy="-19" rx="7.5" ry="11"/><ellipse class="foxOpen" cx="39" cy="-19" rx="7.5" ry="11"/><path class="foxWink" d="M25 -15 Q38 -33 53 -15" fill="none" stroke="#15293a" stroke-width="7" stroke-linecap="round"/>
- <g class="foxGlint" fill="#fff577" stroke="#713625" stroke-width="2.1" stroke-linejoin="round"><path d="M105 -51L109 -37 122 -33 109 -29 105 -15 101 -29 88 -33 101 -37Z"/><path d="M126 -21L128 -15 135 -13 128 -11 126 -4 124 -11 117 -13 124 -15Z"/></g><path d="M-12 10Q0 3 12 10Q0 31-12 10"/></g>
+ <path d="M-12 10Q0 3 12 10Q0 31-12 10"/></g>
 <path d="M-10 21Q-4 26 0 19Q6 26 11 21" fill="none" stroke="#15293a" stroke-width="3"/><path d="M-71-3h19M52-3h19" stroke="#ff9881" stroke-width="6"/>
 <path d="M-59-58Q-45-148 45-114L99-75 40-87 55-55Z" fill="#fb4243"/><rect x="-66" y="-75" width="130" height="25" rx="12" fill="#fff7df"/><circle cx="98" cy="-76" r="16" fill="#fff7df"/>
 </g><g transform="translate(62 68) rotate(34)"><path d="M-11 60V-66L0-95 11-66V60Z" fill="#ffbf3b"/><path d="M0-66H11V61H0" fill="#ef7926"/><path d="M-11-66L0-95 11-66" fill="#fff0c8"/><path d="M-5-82L0-95 5-82" fill="#192d3e"/><path d="M-11 55H11V68H-11Z" fill="#fc6461"/></g>
@@ -585,8 +578,7 @@ function finalHTML(){let list=ranking();return `<div class="final"><div class="e
 const phases=['quiz','games','gara','end','stats']
 let lastView=''
 
-let winkStart=0,winkDue=0,winkDouble=false
-const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let winkStart=0,winkDue=0
 function showFox(){
  const fox=document.querySelector('[data-a="fox"]')
  if(!fox||document.hidden||document.getElementById('modal').firstChild){
@@ -598,11 +590,10 @@ function showFox(){
  if(!winkDue)winkDue=now+650
  if(now>=winkDue){
    winkStart=now
-   winkDouble=!reduced.matches&&Math.random()<.30
    winkDue=now+3000+Math.random()*3000
  }
  const age=now-winkStart
- fox.classList.toggle('winking',!!winkStart&&(age<880||(winkDouble&&age>=1210&&age<1650)))
+ fox.classList.toggle('winking',!!winkStart&&age<880)
 }
 document.addEventListener('visibilitychange',showFox)
 window.addEventListener('pageshow',showFox)
