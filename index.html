@@ -242,6 +242,28 @@ dialog .pair button{width:auto;padding:.45em .7em;white-space:nowrap}
 @media(min-width:821px){#panel.fractions{gap:.52em;padding:.85em}#panel.fractions .hint{padding:.6em}.fractions .eq{padding:.22em}}
 @media(min-width:821px){#gallery .bar button[data-a=auto]{display:none}.bar .row button{white-space:nowrap;flex:auto}}
 @media(min-width:1000px) and (max-width:1050px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tile canvas{height:min(15vw,20vh)}.tile small{font-size:.76em}.tile u{display:none}}
+#mix{color:#193bbf;border-color:#94a9e3;background:#edf2ff}
+.flower .keypad{grid-template-columns:repeat(7,minmax(0,1fr));gap:.3em}
+.flower .keypad button{font-size:1.04em;min-height:2.55em}
+.flower .keypad button:last-child{font-size:0;position:relative}
+.flower .keypad button:last-child:before{content:'×';font-size:24px}
+.letters{display:flex;align-items:center;gap:3px;min-height:2.5em;color:#354469;font-weight:700}
+.letters button{padding:0;min-width:0;width:2.1em;min-height:2.1em;font-size:1.05em}
+#panel.flower{gap:.65em;padding:.95em}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em;margin-top:1em}
+.choices button{overflow:hidden;padding:0 0 .45em;font-size:.95em}
+.choices canvas{width:100%;display:block;margin-bottom:.3em}
+@media(min-width:821px) and (max-width:1150px){.bar button{font-size:.84em}.bar h2{font-size:1.4em}.flower .keypad button{font-size:1em}}
+@media(max-width:820px){#studio .bar{flex-wrap:wrap}#studio .bar .row{flex-grow:1}#studio .bar h2{font-size:1.12em}#studio .bar button{padding:.55em .45em}.choices button{font-size:.77em}}
+@media(max-width:525px){#studio .bar .row{flex-basis:100%}.flower .keypad button{font-size:.97em}.letters button{font-size:.93em}}
+#panel.flower{gap:.52em}
+#quilt{display:block;width:100%;margin:1em auto;cursor:pointer}
+#stage #whole{width:auto;height:auto;aspect-ratio:auto}
+#panel.flower .hint{padding:.52em .7em}
+#panel.flower .hint b{margin-bottom:.1em}
+#solo{background:#ffdf75}
+@media(min-width:821px) and (max-width:1070px){#studio .bar{gap:.3em}#studio .bar button{font-size:.77em;padding:.6em}.bar h2{font-size:1.2em}}
+@media(max-width:600px){#studio .bar .row button{font-size:13px;padding:.65em .16em}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -255,8 +277,8 @@ dialog .pair button{width:auto;padding:.45em .7em;white-space:nowrap}
 <nav><button data-a="gallery" class="view"><svg><use href="#museum"/></svg>Mostra <b id="count">0</b></button><button data-a="auto" id="tour">▶ &nbsp; Proietta</button><button class="square" title="Impostazioni e archivio" aria-label="Impostazioni e archivio" data-a="settings"><svg><use href="#settings"/></svg></button><button class="square" title="Schermo intero" aria-label="Schermo intero" data-a="full"><svg><use href="#expand"/></svg></button></nav>
 </header>
 <main id="home"><div class="intro"><div><div class="label"><em></em> Open Day &nbsp; / &nbsp; Dipartimento di Matematica</div>
-<h1>La forma dei <i>numeri</i></h1></div><p>Scegli un laboratorio, crea con le dita<br> e aggiungi la tua opera alla mostra.</p></div><div id="grid"></div></main>
-<main id="studio" hidden><div class="bar"><button data-a="home">← <span>Laboratori</span></button><h2 id="labTitle"></h2><div class="row"><button id="more" hidden>Altri comandi ↓</button><button class="primary" data-a="save">Esponi <span>l’opera</span> ↗</button></div></div>
+<h1>La forma dei <i>numeri</i></h1></div><p>Crea un fiore con il tuo nome.<br> Uniscilo a un disegno e mettilo in mostra.</p></div><div id="grid"></div></main>
+<main id="studio" hidden><div class="bar"><button data-a="home">← <span>Laboratori</span></button><h2 id="labTitle"></h2><div class="row"><button id="mix" data-a="mix"></button><button id="solo" data-a="solo" hidden></button><button id="more" hidden>Altri comandi ↓</button><button class="primary" data-a="save">Esponi <span>l’opera</span> ↗</button></div></div>
 <div class="desk"><div id="paper"><canvas id="cv" aria-label="Tela interattiva"></canvas></div><section id="panel"></section></div></main>
 <main id="gallery" hidden><div class="bar"><button data-a="home">← Laboratori</button><h2>La mostra <i>collettiva</i></h2><button data-a="auto" class="primary">▶ Proietta</button></div><p id="galleryText"></p><div id="collection"></div></main>
 </div>
@@ -299,20 +321,20 @@ const labs=[
  ['Tassellazioni','Incastra le forme','Trascina i punti della tessera centrale. La modifica si ripete sul lato opposto.','Una traslazione sposta una forma senza ruotarla. Se i lati opposti combaciano, la forma può ricoprire il piano senza lasciare spazi vuoti.'],
  ['Girasole','Cerca l’angolo aureo','Trascina in orizzontale per cambiare l’angolo fra due semi successivi.','L’angolo aureo misura circa 137,508°. Con questo angolo i semi si distribuiscono in modo uniforme. Con 120° si allineano su tre raggi, perché 3 × 120° = 360°.'],
  ['Fili e numeri','Intreccia le tabelline','Scorri sul cerchio per cambiare la tabellina. Da tanti fili dritti emerge una curva.','Numera i punti da 0 in senso orario. Moltiplica ogni numero per il fattore scelto e prendi il resto della divisione per il numero di punti. Unisci il punto di partenza a quello ottenuto.'],
- ['Parole in fiore','Trasforma le lettere','Scrivi una parola di fantasia. Ogni lettera genera un petalo e una piccola eco al centro.','A vale 1 e Z vale 26. Il valore della lettera determina la lunghezza e il colore del petalo esterno. Le lettere sono distribuite a intervalli uguali.'],
+ ['Il tuo fiore','Trasforma il tuo nome','Scrivi un nome. Tocca una lettera per ritrovare il suo petalo.','Ogni lettera ha un colore e una lunghezza. Da A a Z il petalo si allunga. Dividi 360° per il numero di lettere per trovare l’angolo tra due petali consecutivi. La corona interna legge il nome al contrario, con colori complementari. Prova ROMA e AMOR. Che cosa cambia?'],
  ['Prospettiva','Sposta l’orizzonte','Trascina il punto di fuga. Guarda come cambiano le facce visibili dei solidi.','In questa prospettiva centrale gli spigoli paralleli alla direzione di profondità convergono verso lo stesso punto di fuga.'],
  ['A metà','Dividi il quadrato','Tocca la zona tratteggiata per dividerla a metà. Tocca un colore per scoprire quale parte occupa.','Ogni pezzo nuovo occupa metà dello spazio rimasto. Dopo n tagli resta 1/2ⁿ del quadrato. Puoi avvicinarti quanto vuoi all’intero senza raggiungerlo con un numero finito di tagli.'],
  ['Mosaico','Completa lo specchio','Riproduci a destra il disegno a sinistra. Scegli un colore e tocca i quadratini.','Due caselle speculari sono sulla stessa riga e hanno la stessa distanza dall’asse verticale. La prima da sinistra corrisponde all’ultima da destra.']
 ]
 let page='home',id=0,s,drag=null,dirty=false,undo=[],c,W,H,P,screenMode=false,deck=[],cursor=0,artworks=[],db=null,portal=null,paused=false,elapsed=0,nowActivity=performance.now(),pending=false,demoMode=false
-const initial=i=>({pal:[3,0,3,0,0,3,1,0,0,2][i],ink:0,n:8,marks:[0,1,2],form:0,target:[1,2],steps:3,focus:-1,strokes:[],size:5,r:5,d:7,turn:0,top:[-.14,.13,-.14],left:[.12,-.14,.12],angle:137.508,seeds:400,factor:2,points:120,word:'',vx:.5,vy:.41,lines:true,count:0,free:false,grid:times(100,j=>{let x=j%10,y=Math.floor(j/10);return x<5&&Math.abs(4.5-x)+Math.abs(4.5-y)<5?(x+2*y)%4:-1})})
+const initial=i=>({pal:[3,0,3,0,0,3,1,0,0,2][i],ink:0,n:8,marks:[0,1,2],form:0,target:[1,2],steps:3,focus:-1,strokes:[],size:5,r:5,d:7,turn:0,top:[-.14,.13,-.14],left:[.12,-.14,.12],angle:137.508,seeds:400,factor:2,points:120,word:'',fx:.5,fy:.5,copies:1,badge:false,vx:.5,vy:.41,lines:true,count:0,free:false,grid:times(100,j=>{let x=j%10,y=Math.floor(j/10);return x<5&&Math.abs(4.5-x)+Math.abs(4.5-y)<5?(x+2*y)%4:-1})})
 const num=n=>String(n).replace('.',','),pct=(a,b)=>(a*1000%b?'≈ ':'')+num(Math.round(1000*a/b)/10)+'%',fraction=(a,b)=>'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>',simpl=(a,b)=>{let g=gcd(a,b);return b===g?String(a/g):a/g+'/'+b/g}
 function inks(q){return palettes[q.pal].map(col=>({'#fdf2d4':'#7641b5','#fff0e5':'#138b92','#ffe285':'#de4269','#86eecc':'#0a9089'})[col]||col)}
 function circle(x,y,r,color){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill()}
 function line(x,y,a,b,color,width=2){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
 function render(target,i,q,mode='art',t=0){
  c=target.getContext('2d');W=target.width;H=target.height;P=palettes[q.pal];if(i===1)P=inks(q);const u=min(W,H),R=u*.435,X=W/2,Y=H/2,live=mode==='live',thumb=mode==='thumb',demo=mode==='demo'
- c.save();c.fillStyle=[BG,'#ffb631','#151248','#2358d6','#004c48','#281455','#ffd6bb','#9ad5ed','#304bd6','#f5b5bc'][i];c.fillRect(0,0,W,H)
+ c.save();c.fillStyle=[BG,'#ffb631','#151248','#2358d6','#004c48','#281455','#111833','#9ad5ed','#304bd6','#f5b5bc'][i];c.fillRect(0,0,W,H)
  c.lineJoin=c.lineCap='round'
  if(i===0){
  c.translate(X,Y)
@@ -380,15 +402,14 @@ function render(target,i,q,mode='art',t=0){
  for(let j=0;j<n;j++){const dest=j*q.factor%n;line(...pt(j),...pt(dest),P[Math.floor(j*5/n)]+'db',max(1.35,u*(thumb?.005:.0025)));circle(...pt(j),u*(n<50?.007:.0035),'#fff4db')}
  }
  if(i===6){
- let str=q.word||'ARTE',r=R*(thumb?1.18:1)
- c.translate(X,Y);c.rotate(q.turn)
- for(let j=0;j<str.length;j++){
- let v=str.charCodeAt(j)-64,L=r*(.37+.63*v/26),w=L*min(.75,3.8/str.length)
- c.save();c.rotate(j*TAU/str.length)
- for(let k=0;k<2;k++){
- c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-w,-.48*L,-.65*w,-L,0,-L);c.bezierCurveTo(.65*w,-L,w,-.48*L,0,0);c.fillStyle=P[(v+k+q.ink)%5];c.fill();c.lineWidth=2;c.strokeStyle=BG;c.stroke();c.scale(.55,.55);c.rotate(Math.PI/str.length)}
- c.restore()}
- circle(0,0,r*.105,BG);circle(0,0,r*.048,'#ffdf67')
+ if(demo&&t>5){
+ let bg=initial(2)
+ bg.turn=t*.08
+ render(target,2,bg,'art')
+ q.exhibit=true;q.copies=t<6.5?1:t<7.5?4:8
+ }
+ petals(c,q,live,thumb,demo)
+ if(live&&!q.word){c.fillStyle='#f8eed5';c.textAlign='center';c.font='bold '+u*.034+'px Grotesk';c.fillText('Esempio · MARTINA',X,H*.95)}
  }
  if(i===7){
  const x=q.vx*W,y=q.vy*H
@@ -422,7 +443,7 @@ function demoState(i,t){
  if(i===3){q.top=q.top.map(v=>v*Math.cos(t*.8));q.left=q.left.map(v=>v*Math.sin(t*.7))}
  if(i===4)q.angle=137.508+max(0,Math.sin(t*.5))*2
  if(i===5)q.factor=2+Math.floor(t/2)%6
- if(i===6)q.word='FIGARI'.slice(0,1+Math.floor(t/.85))
+ if(i===6)q.word='MARTINA'.slice(0,1+Math.floor(t/.85))
  if(i===7){q.vx=.5+.3*Math.sin(t*.6);q.vy=.36}
  if(i===8)q.steps=1+Math.floor(t*.85)%10
  if(i===9)q.grid.forEach((_,j)=>{if(j%10>=5&&j<10*t)q.grid[j]=q.grid[j+9-2*(j%10)]})
@@ -454,20 +475,171 @@ function controls(){
  if(id===3)p=hint('Prova a incastrare','Sposta un punto in alto e osserva quello in basso. Quali bordi cambiano insieme?')+row(button('square','Quadrato')+button('random','Nuovi bordi'))
  if(id===4)p=range('angle','Angolo in gradi',0,180,.001)+row([90,120,137.508,144].map(v=>button('angle',num(v)+'°',v,s.angle===v?'on':'')).join(''))+range('seeds','Numero di semi',50,950,10)+hint('Trova le spirali','Confronta 120° e 137,508°. In quale disegno c’è meno spazio vuoto?')
  if(id===5)p=key('factor','Tabellina',2,18)+range('points','Punti sul bordo',24,200,4)+hint('Segui il punto 7','7 × '+s.factor+' = '+7*s.factor+'. Sul cerchio di '+s.points+' punti arrivi al numero '+7*s.factor%s.points+'.')+row(button('random','Altra figura'))
- if(id===6)p=`<h3>${s.word||'ARTE · esempio'}</h3><div class="keypad">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(a=>button('letter',a,a,'',s.word.length>=12)).join('')}${button('erase','⌫','','',!s.word)}</div>`+note('Fino a 12 lettere. Non inserire nomi e cognomi. Nella mostra compare soltanto il fiore.')+row(button('clear','Cancella')+button('random','Parola a caso'))
+ if(id===6)p=flowerPanel()
  if(id===7)p=hint('Guarda dall’alto','Alza l’orizzonte oltre i solidi e poi abbassalo. Quando vedi le facce superiori?')+row(button('lines',s.lines?'Nascondi le guide':'Mostra le guide')+button('center','Centra'))
  if(id===8){let d=2**s.steps
  p=key('steps','Tagli',0,10)+`<div class="eq">${fraction(d-1,d)} + ${fraction(1,d)} = 1</div>`+hint('Quanto manca?',s.steps?'Hai colorato '+(d-1)+'/'+d+'. Rimane 1/'+d+' del quadrato.':'Il quadrato è ancora intero.')+(s.focus>=0?note('Il pezzo selezionato è 1/'+2**(s.focus+1)+' del quadrato, '+pct(1,2**(s.focus+1))+'.'):'')+row(button('clear','Ricomincia')+button('cut','Dimezza ancora',0,'on',s.steps>=10))}
  if(id===9)p=row(button('free',s.free?'Torna alla sfida':'Disegno libero')+button('random','Nuovo motivo'))+(s.free?note('Ora puoi disegnare su entrambe le metà.'):hint('Specchio verticale','Tocca di nuovo lo stesso colore per cancellarlo.'))+row((s.free?'':button('check','Verifica',0,'primary'))+button('clear','Pulisci'))+'<b role="status" id="feedback"></b>'
- const ink=[0,1,6,9].includes(id)
+ const ink=[0,1,9].includes(id)
  if(ink)p=(id===9?'':p)+`<div class="row rule">${(id===1?inks(s):palettes[s.pal]).map((col,k)=>`<button aria-label="Colore ${k+1}" class="palette ${s.ink===k?'selected':''}" data-a="color" data-v="${k}" style="background:${col}"></button>`).join('')}</div>`+(id===9?p:'')
  const panel=$('#panel'),y=panel.scrollTop
  panel.className=id===1?'fractions':'';panel.innerHTML='<p>'+(id===9&&s.free?'Crea il tuo mosaico, una casella alla volta.':labs[id][2])+'</p>'+p+row(button('palette','Cambia palette')+button('undo','↶ Annulla',0,'',!undo.length))+row(button('why','Scopri la matematica →')+button('reset','Riparti'))
+ if(id===6){
+ panel.className='flower'
+ panel.innerHTML='<p>'+(ground<0?labs[6][2]:!s.word?'Scrivi un nome per aggiungere il tuo fiore.':s.copies===1?'Trascina il fiore. Oppure ripetilo in cerchio.':'Trascina per ruotare i fiori insieme.')+'</p>'+p
+ }
+ $('#solo').hidden=id===6||!paired()
+ $('#solo').textContent=solo?'Rivedi fiore':'Solo tela'
+ $('#mix').textContent=id===6?(ground<0?'＋ Unisci': 'Modifica sfondo'):signature()?.word?'Modifica fiore':'＋ Il mio fiore'
  panel.scrollTop=y;panel.onscroll=more;more()
 }
 function more(){const p=$('#panel');$('#more').hidden=innerWidth<=820||p.scrollTop+p.clientHeight>=p.scrollHeight-4}
 $('#more').onclick=()=>$('#panel').scrollBy({top:$('#panel').clientHeight*.66,behavior:'smooth'})
-function draw(){if(page==='studio')render(cv,id,s,'live')}
+let wallKey='',wallPromise,solo=false
+function weave(){
+ const list=artworks.slice(),key=list.map(a=>a.uid).join('/')
+ if(key===wallKey&&wallPromise)return wallPromise
+ wallKey=key
+ wallPromise=(async()=>{
+ const board=document.createElement('canvas'),ctx=board.getContext('2d')
+ const cols=Math.max(4,Math.ceil(Math.sqrt(list.length*1.6))),rows=Math.max(3,Math.ceil(list.length/cols))
+ const d=Math.floor(2800/cols)
+ board.width=d*cols;board.height=d*rows
+ ctx.fillStyle='#fffaeb';ctx.fillRect(0,0,board.width,board.height)
+ const colors=['#2448df','#ff5535','#ffbd2e','#00806c']
+ for(let k=0;k<list.length;k++){
+ const img=new Image();img.src=list[k].url
+ try{await img.decode()}catch{continue}
+ for(let j=k;j<cols*rows;j+=list.length){
+ const x=j%cols,y=Math.floor(j/cols)
+ ctx.save();ctx.translate((x+.5)*d,(y+.5)*d);ctx.scale(d,d)
+ const motif=(x%2)+2*(y%2)
+ ctx.fillStyle=colors[motif];ctx.fillRect(-.501,-.501,1.002,1.002)
+ ctx.beginPath()
+ if(motif===1)ctx.arc(0,0,.485,0,TAU)
+ else{
+ ctx.save();ctx.rotate([0,0,Math.PI,Math.PI/2][motif]);ctx.moveTo(-.49,-.49);ctx.lineTo(.49,-.49);ctx.bezierCurveTo(.49,.15,.15,.49,-.49,.49);ctx.closePath();ctx.restore()
+ }
+ ctx.clip()
+ const side=Math.min(img.width,img.height)
+ ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,-.5,-.5,1,1)
+ ctx.restore()
+ }
+ }
+ board.dataset.cols=cols;board.dataset.rows=rows
+ return board
+ })();return wallPromise
+}
+async function wallView(target,interactive=false){
+ let board=await weave()
+ if(!target.isConnected)return
+ target.width=board.width;target.height=board.height;target.getContext('2d').drawImage(board,0,0)
+ if(interactive)target.onclick=e=>{
+ const b=target.getBoundingClientRect(),nx=+board.dataset.cols,ny=+board.dataset.rows
+ let j=Math.floor((e.clientX-b.left)/b.width*nx)+nx*Math.floor((e.clientY-b.top)/b.height*ny)
+ if(artworks.length)inspect(artworks[j%artworks.length])
+ }
+}
+function mural(){
+ modal('Il quadro di tutti','<canvas id="quilt" aria-label="Quadro collettivo"></canvas>'+note('Tocca una tessera per scoprire il quadro intero. Le forme del logo si ripetono e ruotano. Riesci a trovare la tua opera?')+row(button('poster','Scarica PNG')+button('projectWall','Proietta',0,'primary')))
+ wallView($('#quilt'),true)
+}
+
+let puzzle=null
+let layers={},ground=-1,growAt=-1000,hot=-1
+function storeLayer(){layers[id]={s,undo}}
+function switchLayer(i){puzzle=null;solo=false;
+ storeLayer()
+ if(i!==6)ground=i
+ let old=layers[i]
+ id=i;s=old?old.s:initial(i);undo=old?old.undo:[]
+ hot=-1;growAt=-1000
+ if([1,3,7,8,9].includes(ground)&&signature()&&!signature().placed){signature().fx=.15;signature().fy=.19}
+ $('#labTitle').textContent=labs[id][0];closeBox();navigate('studio')
+}
+function resetLayers(){puzzle=null;layers={};solo=false;ground=-1;hot=-1;growAt=-1000}
+function signature(){return id===6?s:layers[6]?.s}
+function paired(){return ground>=0&&!!signature()?.word}
+function chooseGround(){
+ modal('Unisci al tuo fiore',note('Scegli un laboratorio e modifica lo sfondo con le dita. Puoi tornare al fiore quando vuoi.')+
+ '<div class="choices">'+labs.map(([name],i)=>i===6?'':'<button data-a="ground" data-v="'+i+'"><canvas width="270" height="160"></canvas>'+name+'</button>').join('')+'</div>'+row(button('alone','Solo il fiore')))
+ for(const el of box.querySelectorAll('canvas')){
+ const i=+el.parentElement.dataset.v
+ render(el,i,layers[i]?.s||initial(i),layers[i]?'art':'thumb')
+ }
+}
+function flowerPanel(){
+ let str=s.word,n=str.length,index=hot>=0&&hot<n?hot:n-1,ch=str[index]||'',v=ch?ch.charCodeAt(0)-64:0
+ let fact=n?'<b>'+ch+' è la '+v+'ª lettera</b>'+n+(n===1?' petalo':' petali')+' · 360° ÷ '+n+' '+(360%n?'≈ ':'= ')+num(Math.round(3600/n)/10)+'°':'Prova ANNA. Quante coppie di petali uguali vedi?'
+ return '<div class="letters">'+(str?[...str].map((l,i)=>button('petal',l,i,i===index?'on':'')).join(''):'Il tuo nome o un alias')+'</div>'+
+ '<div class="keypad">'+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(a=>button('letter',a,a,'',n>=12)).join('')+button('erase','⌫','','',!n)+button('clear','×','','',!n).replace('<button','<button aria-label="Cancella tutto" title="Cancella tutto"')+'</div>'+
+ (puzzle?'<div class="hint">'+row('<b>Trova la '+puzzle.v+'ª lettera</b>'+button('endHunt','Esci'))+(puzzle.msg||'Se indovini, spunta un petalo.')+'</div>':'<div class="hint">'+fact+'</div>')+
+ row(button('reverse','Inverti ordine','','',n<2)+(puzzle?'':button('hunt','Petalo misterioso',0,'',n>=12)))+
+ (ground>=0?row(button('repeat','1 fiore',1,s.copies===1?'on':'')+button('repeat','4 × 90°',4,s.copies===4?'on':'')+button('repeat','8 × 45°',8,s.copies===8?'on':''))+row(button('badge',s.badge?'Togli bordo':'Medaglione')+button('grounds','Sfondo')+button('alone','Solo fiore')):'')+
+ row(button('why','Come funziona?')+button('undo','↶ Annulla',0,'',!undo.length))+note('Solo il disegno entra in mostra. Usa un soprannome se preferisci.')
+}
+const hue=(ch,inner=false)=>'hsl('+(((ch.charCodeAt(0)-64)*13+(inner?180:0))%360)+',85%,'+(inner?72:58)+'%)'
+function petals(ctx,q,live,thumb=false,demo=false){
+ const w=ctx.canvas.width,h=ctx.canvas.height,u=min(w,h),str=q.word||'MARTINA',n=str.length
+ const mixed=!!q.exhibit||!thumb&&!demo&&ground>=0, count=mixed?q.copies:1
+ let base=mixed?(count===1?([1,3,7,8,9].includes(ground)?.175:.295):count===4?.175:.122):thumb?.57:.435
+ let rad=u*base,step=TAU/n,hw=min(.55,step*.48)
+ const progress=live&&q===s&&!reduce?clamp((performance.now()-growAt)/450,0,1):1
+ const len=j=>rad*(.3+.7*(str.charCodeAt(j)-64)/26)*(j===n-1?1-(1-progress)**3:1)
+ for(let copy=0;copy<count;copy++){
+ let phi=TAU*copy/count,dist=count===4?.285:.335
+ let x=count===1?(mixed?clamp(q.fx*w,rad*1.14,w-rad*1.14):w/2):w/2+u*dist*Math.sin(phi)
+ let y=count===1?(mixed?clamp(q.fy*h,rad*1.14,h-rad*1.14):h/2):h/2-u*dist*Math.cos(phi)
+ ctx.save();ctx.translate(x,y)
+ if(mixed&&q.badge){ctx.beginPath();ctx.arc(0,0,rad*1.09,0,TAU);ctx.fillStyle='#111833ed';ctx.fill();ctx.strokeStyle='#ffedb9';ctx.lineWidth=u*.004;ctx.stroke()}
+ const point=(a,r)=>[r*Math.cos(a),r*Math.sin(a)]
+ const ang=j=>step*j-Math.PI/2+q.turn+phi
+ for(let inner=0;inner<2;inner++)for(let j=0;j<n;j++){
+ let k=inner?n-1-j:j,a=ang(j+inner*.5),r=len(k)*(inner?.55:1)
+ ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(...point(a-hw,r*.7),...point(a-hw*.45,r*.98),...point(a,r));ctx.bezierCurveTo(...point(a+hw*.45,r*.98),...point(a+hw,r*.7),0,0)
+ if(mixed&&!q.badge){ctx.strokeStyle='#fffae5';ctx.lineWidth=rad*.033;ctx.stroke()}
+ ctx.fillStyle=hue(str[k],inner);ctx.fill();ctx.strokeStyle=live&&q===s&&hot===k?'white':BG;ctx.lineWidth=rad*(live&&hot===k?.019:mixed?.012:.007);ctx.stroke()
+ }
+ if((live&&q===s||demo&&!mixed)&&count===1){
+ const fs=max(u*.034,rad*.093)
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+fs+'px Grotesk'
+ for(let j=0;j<n;j++){
+ if(j===n-1&&progress<.65)continue
+ let p=point(ang(j),max(len(j)+fs*.92,rad*.54))
+ if(mixed&&!q.badge){ctx.strokeStyle=BG;ctx.lineWidth=fs*.26;ctx.lineJoin='round';ctx.strokeText(str[j],...p)}
+ ctx.fillStyle=hot===j?'#ffcd48':'#fff9e9';ctx.fillText(str[j],...p)
+ }}
+ ctx.fillStyle='#ffbc34';ctx.beginPath();ctx.arc(0,0,.063*rad,0,TAU);ctx.fill();ctx.restore()
+ }
+}
+function compose(target,live){
+ const f=signature(),mode=live?'live':'art'
+ if(id===6&&ground>=0){
+ render(target,ground,layers[ground].s,'art')
+ if(f.word)petals(target.getContext('2d'),f,live)
+ }else{
+ render(target,id,s,mode)
+ if(id!==6&&f?.word&&(!live||!solo&&!drag))petals(target.getContext('2d'),f,live)
+ }
+}
+function bloom(){
+ hot=-1;growAt=performance.now()
+ const stamp=growAt
+ function frame(){
+ if(stamp!==growAt||id!==6||page!=='studio'||screenMode||box.open)return
+ draw()
+ if(performance.now()-stamp<470&&!reduce)requestAnimationFrame(frame)
+ }
+ frame()
+}
+function placeFlower(e){
+ let {x,y,a,b}=pos(e)
+ if(ground>=0&&s.copies===1){s.fx=x;s.fy=y;s.placed=true}
+ else if(drag.moved)s.turn=Math.atan2(b,a)+Math.PI/2
+ else if(s.word){hot=Math.round((Math.atan2(b,a)+Math.PI/2-s.turn)*s.word.length/TAU+s.word.length*2)%s.word.length}
+}
+
+function draw(){if(page==='studio')compose(cv,true)}
 function resize(){
  if(page!=='studio'||screenMode)return
  const r=cv.getBoundingClientRect(),scale=min(2,1800/max(1,r.width,r.height))
@@ -488,14 +660,14 @@ function navigate(next){
  if(next==='gallery')gallery()
 }
 function start(i){
- if(dirty&&id!==i){modal('Conservare il lavoro?', '<p>Se cambi laboratorio, il lavoro sulla tela verrà sostituito. Le opere già esposte restano nella mostra.</p>'+row(button('resume','Rivedi la tela')+button('switch','Cambia laboratorio',i,'primary')));return}
- if(!dirty||i!==id){id=i;s=initial(i);undo=[];dirty=false}
+ if(dirty&&id!==i&&layers[i])return switchLayer(i);if(dirty&&id!==i){modal('Conservare il lavoro?', '<p>Se cambi laboratorio, il lavoro sulla tela verrà sostituito. Le opere già esposte restano nella mostra.</p>'+row(button('resume','Rivedi la tela')+button('switch','Cambia laboratorio',i,'primary')));return}
+ if(!dirty||i!==id){resetLayers();id=i;if(i!==6)ground=i;s=initial(i);undo=[];dirty=false}
  $('#labTitle').textContent=labs[i][0];navigate('studio')
 }
 function refreshHome(){
  $('#count').textContent=artworks.length
- $('#grid').innerHTML=labs.map(([t,h],i)=>`<button class="tile" data-a="lab" data-v="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><canvas width="640" height="420" aria-hidden="true"></canvas><footer><strong>${t}</strong><small>${dirty&&id===i?'Riprendi il lavoro →':h}</small><u>↗</u></footer></button>`).join('')
- document.querySelectorAll('.tile canvas').forEach((el,i)=>{let q=initial(i);if(i===9)q=demoState(9,12);if(i===6)q.word='GIRASOLE';if(i===8)q.steps=6;if(i===5)q.factor=3;render(el,i,q,'thumb')})
+ $('#grid').innerHTML=[6,0,2,3,4,5,1,7,8,9].map((i,k)=>{let [t,h]=labs[i];return `<button class="tile" data-a="lab" data-v="${i}"><span class="num">${String(k+1).padStart(2,'0')}</span><canvas width="640" height="420" aria-hidden="true"></canvas><footer><strong>${t}</strong><small>${dirty&&id===i?'Riprendi il lavoro →':h}</small><u>↗</u></footer></button>`}).join('')
+ document.querySelectorAll('.tile canvas').forEach(el=>{let i=+el.parentElement.dataset.v,q=initial(i);if(i===9)q=demoState(9,12);if(i===6)q.word='MARTINA';if(i===8)q.steps=6;if(i===5)q.factor=3;render(el,i,q,'thumb')})
 }
 function numbers(which='n'){
  const hi=which==='k'?s.n:24,lo=which==='k'?0:1
@@ -510,7 +682,7 @@ function randomize(){
  if(id===2){s.r=2+rnd(10);s.d=1+rnd(14)}
  if(id===3){for(let key of ['top','left'])s[key]=times(3,()=>Math.random()*.32-.16)}
  if(id===5){s.factor=2+rnd(17);s.points=24+4*rnd(45)}
- if(id===6)s.word=['COLORE','ONDA','SPIRALE','SASSARI','VETRO','LUCE'][rnd(6)]
+ if(id===6)s.word=['ROMA','ANNA','GIULIA','MATTIA','ALICE','LUCE'][rnd(6)]
  if(id===9)s.grid=s.grid.map((_,j)=>j%10<5&&Math.random()>.4?rnd(5):-1)
 }
 function pos(e){
@@ -532,7 +704,7 @@ function paint(e,first){
  if(id===3){let h=drag.h;if(!h)return;s[h.b?'top':'left'][h.k]=clamp((h.b?b:a)/.39+.5-h.d,-.19,.19)}
  if(id===4)s.angle=Math.round(clamp(x,0,1)*180000)/1000
  if(id===5)s.factor=clamp(2+Math.floor(x*17),2,18)
- if(id===6)s.turn=Math.atan2(b,a)+Math.PI/2
+ if(id===6){if(!first)drag.moved=true;placeFlower(e)}
  if(id===7){s.vx=clamp(x,.02,.98);s.vy=clamp(y,.04,.94)}
  if(id===8&&first){
  let j=halves(s.steps).findIndex(([l,t,w,h])=>a/.87+.5>=l&&a/.87+.5<l+w&&b/.87+.5>=t&&b/.87+.5<t+h)
@@ -558,7 +730,7 @@ cv.onpointerdown=e=>{
  paint(e,true)
 }
 cv.onpointermove=e=>{if(drag?.pid===e.pointerId)paint(e,false)}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(drag?.pid===e.pointerId){drag=null;controls()}}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(drag?.pid===e.pointerId){drag=null;draw();controls()}}
 $('#panel').oninput=e=>{let k=e.target.dataset.slide;if(k){if(!e.target.dataset.start){checkpoint();e.target.dataset.start='1'}s[k]=Number(e.target.value);$('#num'+k).textContent=num(s[k]);draw()}}
 $('#panel').onchange=e=>{if(e.target.dataset.slide)controls()}
 let idle=90,duration=12,notice,slideRef,sessionStart=0,lastPaint=0
@@ -585,30 +757,32 @@ function numberNext(){return artworks.reduce((n,a)=>max(n,a.number),0)+1}
 function asBlob(el){return new Promise((ok,no)=>el.toBlob(blob=>blob?ok(blob):no(Error('image')),'image/png'))}
 async function preview(){
  if(pending)return
- if(id===0&&!s.strokes.length||id===6&&!s.word||id===1&&!s.marks.length||id===8&&!s.steps||id===9&&s.grid.every(x=>x<0)){toast('Aggiungi prima un segno o un colore alla tela.');return}
+ if(!paired()&&(id===0&&!s.strokes.length||id===6&&!s.word||id===1&&!s.marks.length||id===8&&!s.steps||id===9&&s.grid.every(x=>x<0))){toast('Aggiungi prima un segno o un colore alla tela.');return}
  if(!dirty){toast('Personalizza la figura prima di esporla.');return}
  let img=document.createElement('canvas'),ratio=clamp(cv.width/cv.height,.8,2)
  img.width=Math.round(1440*min(1,ratio));img.height=Math.round(img.width/ratio)
- render(img,id,s)
- modal('Pronta per la mostra?',`<canvas id="preview"></canvas><p>Il quadro sarà visibile su questa LIM, senza firma. Controlla che il disegno non contenga nomi o dati personali.</p>${!db?hint('Archivio temporaneo','Le opere resteranno solo fino alla chiusura della pagina. Esportale prima di uscire.'):''}${row(button('close','Modifica')+button('publish','Aggiungi alla mostra',0,'primary'))}`)
+ compose(img,false)
+ modal('Pronta per la mostra?',`<canvas id="preview"></canvas><p>Il quadro sarà visibile su questa LIM, senza il testo del nome. Controlla che il disegno non contenga nomi o dati personali.</p>${!db?hint('Archivio temporaneo','Le opere resteranno solo fino alla chiusura della pagina. Esportale prima di uscire.'):''}${row(button('close','Modifica')+button('publish','Aggiungi alla mostra',0,'primary'))}`)
  $('#preview').replaceWith(img);img.id='preview'
 }
 async function publish(){
  if(pending)return
  pending=true
- const el=$('#preview'),kind=id
+ const el=$('#preview'),kind=paired()?ground:id
  try{
  const a={kind,number:numberNext(),uid:uid(),blob:await asBlob(el)}
  if(db)await transaction(os=>os.add(a))
- register(a);dirty=false;undo=[];refreshHome()
- modal('Opera esposta!',`<img id="preview" alt="Quadro salvato" src="${artworks[artworks.length-1].url}"><h3>${title(a)}</h3><p>${db?'Il quadro è entrato nella raccolta di questo browser.':'Opera in memoria temporanea. Esporta la raccolta prima di chiudere.'}</p>${row(button('download','Scarica PNG',a.uid)+button('gallery','Mostra')+button('home','Prossimo artista',0,'primary'))}`)
+ register(a);dirty=false;undo=[];resetLayers();s=initial(id);navigate('home');refreshHome()
+ modal('Opera esposta!',`<img id="preview" alt="Quadro salvato" src="${artworks[artworks.length-1].url}"><h3>${title(a)}</h3><p>${db?'Il quadro è entrato nella raccolta di questo browser.':'Opera in memoria temporanea. Esporta la raccolta prima di chiudere.'}</p>${row(button('download','Scarica PNG',a.uid)+button('gallery','Mostra')+(artworks.length>1?button('wall','Quadro di tutti'):'')+button('home','Prossimo artista',0,'primary'))}`)
  }catch{modal('Salvataggio non riuscito','<p>La tela è ancora qui. Scarica il PNG e controlla lo spazio disponibile.</p>'+row(button('rescue','Scarica PNG')));portal=el}
  finally{pending=false}
 }
 function gallery(){
  $('#galleryText').textContent=artworks.length?'Opere create su questo dispositivo. Tocca un quadro per ingrandirlo.':'La sala aspetta il primo quadro. Apri un laboratorio e tocca «Esponi». Intanto puoi proiettare le dimostrazioni.'
  $('#collection').innerHTML=artworks.slice().reverse().map(a=>`<button class="print" data-a="inspect" data-v="${a.uid}"><img loading="lazy" decoding="async" alt="${title(a)}" src="${a.url}"><footer>${title(a)}</footer></button>`).join('')
- if(!artworks.length)$('#collection').innerHTML=button('home','Crea il primo quadro →',0,'primary')
+ if(artworks.length>1){
+ $('#galleryText').innerHTML=button('wall','Il quadro di tutti ↗',0,'primary')+' &nbsp; Tocca un’opera per osservarla da vicino.'
+ }else if(!artworks.length)$('#collection').innerHTML=button('home','Crea il primo quadro →',0,'primary')
 }
 function inspect(a){
  modal(title(a),`<img id="preview" src="${a.url}" alt="${title(a)}">${row(button('project','Proietta',a.uid,'primary')+button('download','Scarica PNG',a.uid))}`)
@@ -656,21 +830,28 @@ function settings(){
 }
 function show(index=0,examples=false){
  closeBox();demoMode=examples||!artworks.length;deck=demoMode?times(labs.length,i=>i):artworks.slice()
+ if(!demoMode&&deck.length>1)deck.push({wall:true})
  cursor=index;paused=false;screenMode=true;$('#site').inert=true;$('#projection').hidden=false;document.body.style.overflow='hidden';$('#toast').hidden=true
  $('#leave').textContent=page==='studio'?'Riprendi':'Laboratori';slide();$('#play').textContent='Pausa'
 }
 function slide(){
  elapsed=0;lastPaint=0;sessionStart=performance.now()
  const a=deck[cursor],i=demoMode?a:a.kind
+ $('#progress').style.width='0%'
+ if(a.wall){
+ $('#stage').innerHTML='<canvas id="whole"></canvas>';wallView($('#whole'))
+ $('#credit').innerHTML='<div class="label">Open Day · '+artworks.length+' opere</div><h2>Il quadro di tutti</h2><p>Le forme del nostro logo si ripetono. Trovi la tua tessera?</p>'
+ return
+ }
  $('#stage').innerHTML=demoMode?'<canvas width="1450" height="1000"></canvas>':`<img src="${a.url}" alt="${title(a)}">`
- $('#credit').innerHTML=`<div class="label">${demoMode?'Dimostrazione':'Mostra collettiva'} · ${cursor+1} / ${deck.length} &nbsp; / &nbsp; Open Day</div><h2>${demoMode?labs[i][0]:title(a)}</h2><p>${demoMode?labs[i][3].split('. ')[0]+(labs[i][3].includes('. ')?'.':''):'Matematica e arte · Liceo Artistico di Sassari'}</p>`
+ $('#credit').innerHTML=`<div class="label">${demoMode?'Dimostrazione':'Mostra collettiva'} · ${cursor+1} / ${deck.length} &nbsp; / &nbsp; Open Day</div><h2>${demoMode?labs[i][0]:title(a)}</h2><p>${demoMode?i===6?'Ogni lettera diventa un petalo. Unisci il fiore allo spirografo e ripetilo in cerchio.':labs[i][3].split('. ')[0]+(labs[i][3].includes('. ')?'.':''):'Matematica e arte · Liceo Artistico di Sassari'}</p>`
  if(demoMode)render($('#stage canvas'),i,demoState(i,reduce?4:0),'demo',reduce?4:0)
  $('#progress').style.width='0%'
 }
 function leave(home=false){
  screenMode=false;$('#site').inert=false;$('#projection').hidden=true;$('#stage').innerHTML='';document.body.style.overflow='';nowActivity=performance.now()
  if(home||page==='gallery')navigate('home')
- if(page==="studio")resize()
+ if(page==="studio"){if(id===6)controls();resize()}
 }
 function advance(d){cursor=(cursor+d+deck.length)%deck.length;slide()}
 function tick(){
@@ -715,14 +896,33 @@ function act(a,v,el){
  if(a==='download')return download(artworks.find(x=>x.uid===v).blob,'Open-Day-'+v+'.png')
  if(a==='rescue')return asBlob(portal).then(b=>download(b,'Opera.png'))
  if(a==='full'&&!document.fullscreenEnabled)return toast('Schermo intero non disponibile in questo browser.');if(a==='full')return (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Schermo intero non disponibile in questo browser.'))
- if(a==='save')return preview()
+ if(a==='solo'){solo=!solo;controls();draw();return}
+ if(a==='wall')return mural()
+ if(a==='projectWall')return show(artworks.length)
+ if(a==='poster')return weave().then(asBlob).then(blob=>download(blob,'Il-quadro-di-tutti.png'))
+ if(a==='mix'){
+ if(id!==6)return switchLayer(6)
+ if(ground>=0)return switchLayer(ground)
+ return chooseGround()
+ }
+ if(a==='grounds')return chooseGround()
+ if(a==='ground'){dirty=true;return switchLayer(+v)}
+ if(a==='alone'){ground=-1;solo=false;closeBox();controls();draw();return}
+ if(a==='hunt'){puzzle={v:1+rnd(26),msg:''};controls();return}
+ if(a==='endHunt'){puzzle=null;controls();return}
+ if(a==='letter'&&puzzle){
+ if(v.charCodeAt(0)-64!==puzzle.v){puzzle.msg=v+' è la '+(v.charCodeAt(0)-64)+'ª. Prova ancora!';controls();return}
+ puzzle=null;toast('Esatto! Ecco il tuo nuovo petalo.')
+ }
+ if(a==='petal'){hot=+v;draw();controls();return}
+ if(a==='save'){solo=false;draw();return preview()}
  if(a==='publish')return publish()
  if(a==='why')return modal(labs[id][0],'<p>'+labs[id][3]+'</p>'+row(button('close','Prova sulla tela',0,'primary')))
  if(a==='meaning')return modal('Leggi la frazione','<p>Il numero sopra la linea indica quante parti hai scelto. Quello sotto indica in quante parti uguali hai diviso l’intero. Non può essere zero.</p>'+hint('Prova con 3/4','Colora tre quarti. Premi Raddoppia per ottenere 6/8. Che cosa cambia se passi dal disco alla barra?')+row(button('example','Prova 3/4',0,'primary')))
  if(a==='numbers'||a==='pick')return numbers(v||'n')
  if(a==='setnum'){change(()=>setnum(v[0],+v.slice(1)));return numbers(v[0])}
  if(a==='check'){const err=s.grid.filter((v,j)=>j%10>=5&&v!==s.grid[j+9-2*(j%10)]).length;$('#feedback').textContent=err?'Caselle da rivedere · '+err:'Simmetria perfetta!';return}
- if(a==='undo'){if(undo.length){s=undo.pop();dirty=true;draw();controls()}return}
+ if(a==='undo'){puzzle=null;if(undo.length){s=undo.pop();hot=-1;growAt=-1000;dirty=true;draw();controls()}return}
  if(a==='color'&&(id===0||id===9)){s.ink=+v;controls();return}
  if(a==='target'){const opts=[[1,2],[2,3],[3,4],[2,5],[5,6],[1,3]].filter(([x,y])=>s.target[0]*y!==s.target[1]*x);s.target=opts[rnd(opts.length)];controls();return}
  change(()=>{
@@ -736,6 +936,9 @@ function act(a,v,el){
  case 'double':s.n*=2;s.marks=s.marks.flatMap(j=>[2*j,2*j+1]);break
  case 'random':randomize();break
  case 'angle':s.angle=+v;break
+ case 'badge':s.badge=!s.badge;break
+ case 'repeat':s.copies=+v;break
+ case 'reverse':s.word=[...s.word].reverse().join('');break
  case 'letter':if(s.word.length<12)s.word+=v;break
  case 'erase':s.word=s.word.slice(0,-1);break
  case 'lines':s.lines=!s.lines;break
@@ -743,16 +946,17 @@ function act(a,v,el){
  case 'square':s.top=[0,0,0];s.left=[0,0,0];break
  case 'cut':s.steps=min(10,s.steps+1);s.focus=-1;break
  case 'free':s.free=!s.free;break
- case 'clear':if(id===0)s.strokes=[];if(id===1)s.marks=[];if(id===6)s.word='';if(id===8){s.steps=0;s.focus=-1}if(id===9)s.grid=s.grid.map((v,j)=>s.free||j%10>=5?-1:v);break
+ case 'clear':puzzle=null;if(id===0)s.strokes=[];if(id===1)s.marks=[];if(id===6)s.word='';if(id===8){s.steps=0;s.focus=-1}if(id===9)s.grid=s.grid.map((v,j)=>s.free||j%10>=5?-1:v);break
  }
  })
+ if(id===6){hot=-1;controls();if(a==='letter'||a==='random')bloom();else{growAt=-1000;draw()}}
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-a]');if(!el||el.disabled)return
  try{Promise.resolve(act(el.dataset.a,el.dataset.v,el)).catch(()=>toast('Operazione non riuscita. Riprova.'))}catch(err){console.error(err);toast('Operazione non riuscita. Riprova.')}
 })
 document.addEventListener('keydown',e=>{
- if(box.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+ if(pending||box.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
  if(screenMode){
  if(e.key==='Escape')leave();if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)
  if(e.key===' '){e.preventDefault();play()}return
