@@ -178,7 +178,7 @@ header nav button{white-space:nowrap;padding:.5em .65em}
 .winking .foxWink,.winking .foxGlint{opacity:1}
 .winking .foxGlint{transform:scale(1.33)}
 @media(prefers-reduced-motion:reduce){
-.foxOpen{opacity:0}.foxWink,.foxGlint{opacity:1}.foxGlint{transform:scale(1.22)}
+.winking .foxGlint{transform:scale(1.1)}
 .winking .foxFace{transform:none}
 }
 .abc{display:inline-flex;gap:.32em;vertical-align:middle}
@@ -589,19 +589,23 @@ let winkStart=0,winkDue=0,winkDouble=false
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function showFox(){
  const fox=document.querySelector('[data-a="fox"]')
- if(!fox||document.hidden){winkStart=winkDue=0;return}
- if(reduced.matches){fox.classList.remove('winking');return}
- if(document.getElementById('modal').firstChild){winkDue=winkStart=0;return}
+ if(!fox||document.hidden||document.getElementById('modal').firstChild){
+   if(fox)fox.classList.remove('winking')
+   winkDue=winkStart=0
+   return
+ }
  const now=performance.now()
  if(!winkDue)winkDue=now+650
  if(now>=winkDue){
    winkStart=now
-   winkDouble=Math.random()<.30
+   winkDouble=!reduced.matches&&Math.random()<.30
    winkDue=now+3000+Math.random()*3000
  }
  const age=now-winkStart
  fox.classList.toggle('winking',!!winkStart&&(age<880||(winkDouble&&age>=1210&&age<1650)))
 }
+document.addEventListener('visibilitychange',showFox)
+window.addEventListener('pageshow',showFox)
 setInterval(showFox,75)
 function app(){
  let view=[S.phase,S.qi,S.gi,S.ri,S.rp].join('-')
