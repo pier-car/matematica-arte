@@ -303,7 +303,7 @@ const safe=[['Due forze opposte di 15 N e 9 N. Qual è il modulo della risultant
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 stages.push('Logica lampo','Occhio d’artista','Vettori sprint')
 types.push(...Array(3).fill('Tutte insieme · 8 sfide'))
-const order=[0,9,1,2,10,4,3,5,6,11,7,12,8]
+const order=[0,1,9,2,10,3,4,5,11,6,7,12,8]
 names.push('Volpi','Renne','Aurore')
 const symbols=['✦','☾','❄','◆','♥','▲','☀','♣','●','✿']
 const flash={
@@ -381,7 +381,7 @@ function quick(k,v){
  return false
 }
 let clock=null,stamp=0
-const timed=()=>r&&['live','confirm'].includes(r.phase)&&r.limit>0
+const timed=()=>r&&r.phase==='live'&&r.limit>0
 function halt(){
  if(clock!==null){clearInterval(clock);clock=null;if(timed())r.left=Math.max(0,r.left-(performance.now()-stamp))}
 }
@@ -390,11 +390,13 @@ function pause(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 function clockText(){
+ if(r.phase==='pending')return 'Risposte ricevute'
+ if(r.phase==='stop'&&flash[id])return 'Tempo scaduto'
  if(r.hold)return r.ok?'Soluzione · pausa':'Pausa'
  if(id===12)return r.phase==='done'?'Soluzione':r.phase==='stop'?'Tempo scaduto':Math.ceil(r.left/1000)+' s'
  if(!r.limit)return r.ok?'Soluzione':'Tempo libero'
  let n=Math.ceil(r.left/1000)
- if(r.phase==='confirm')return 'Correzione tra '+n+' s'
+
  if(r.phase==='solved')return 'Soluzione'
  if(r.phase==='live'&&r.left<=10000)return 'Ultimi '+n+' s'
  return 'Risposte aperte · '+n+' s'
@@ -410,7 +412,7 @@ function run(){
  if($('#fill'))$('#fill').style.width=100*left/r.limit+'%'
  if(!left){
  halt()
- if(r.phase==='confirm'||flash[id]&&r.phase==='live')return disclose()
+
  r.phase='stop';note(0);draw()
  }
  },100)
@@ -426,7 +428,7 @@ const puzzles=[
 stages.push('Olimpiadi di logica')
 function points(k){return Math.max(1,3-k)}
 function paper(){
- let [title,q,h,a]=puzzles[r.n]
+ let [title,q,h,a]=puzzles[r.n+(r.practice?3:0)]
  return `<section class="task panel paper">
  <div class="between"><b>Biglietto · risposta e ragionamento</b><div class="row"><strong id="secs">${clockText()}</strong>${r.ok?'':btn('freeze',r.hold?'Riprendi':'Pausa')}</div></div>
  <div class="track"><div id="fill" style="width:${100*r.left/r.limit}%"></div></div>
@@ -437,7 +439,7 @@ function paper(){
  return '<div class="ticket"><strong>'+label(i)+'</strong>'+btn('solved',k>=0?(k+1)+'ª · '+(r.practice?'✓':'+'+points(k)+' pt'):'Risolto',k>=0?'mint':'',i,r.ok||r.hold)+'</div>'
  }).join('')}</div>
  </section>
- <div class="info between"><div>${r.ok?a:'Prof · solo biglietti corretti. Tocca di nuovo per annullare.'}</div><div class="row">${r.ok?btn('next',r.n===5?'Fine manche':'Prossimo problema →','gold'):btn('paperHint','Indizio')+btn('addTime','+30 s')+btn('closePaper','Chiudi problema','gold')}</div></div>`
+ <div class="info between"><div>${r.ok?a:'Prof · solo biglietti corretti. Tocca di nuovo per annullare.'}</div><div class="row">${r.ok?btn('next',r.n+1===count()?'Fine manche':'Prossimo problema →','gold'):btn('paperHint','Indizio')+btn('addTime','+30 s')+btn('closePaper','Mostra soluzione','gold')}</div></div>`
 }
 function paperAction(k,v){
  if(r.ok)return
@@ -498,6 +500,13 @@ function recap(){
 }
 for(const i of [0,4])flash[i]=quiz[i].map(([q,f,a,k,h,w])=>[q,f,a,k,w])
 flash[8]=safe.map(([q,k,h,w])=>[q,'',[],k,w])
+const shortSets={9:[0,2,4],10:[1,3,7],11:[2,4,7]}
+function currentQuestion(){
+ const set=shortSets[id]
+ if(!set||r.legacy)return flash[id][r.n]
+ const keys=r.practice?r.extra:set
+ return flash[id][keys[r.n]]
+}
 const abc='<span class="letters"><i>A</i><i>B</i><i>C</i></span>'
 function timer(phase,ms){
  halt();r.phase=phase;r.limit=r.left=ms;r.hold=false
@@ -510,19 +519,19 @@ function nextTools(){
 }
 function briefing(){
  pop('Regole della gara',`<p><b>Al banco</b> · Una capitana per squadra. Si consulta con le compagne e si alza solo per rispondere alla LIM. La carta serve soltanto per le Olimpiadi.</p>
- <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Dopo l’ultima risposta avete 3 secondi per correggere. Allo stop si corregge comunque. La soluzione resta visibile finché non si preme «Avanti».</p></div>
+ <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Solo «Mostra soluzione» rivela la risposta e assegna i punti, anche a tempo scaduto. Premi «Avanti» per proseguire.</p></div>
  <div class="guide"><b>Olimpiadi di logica · biglietti</b><p>Scrivete soluzione e ragionamento. La capitana consegna il biglietto al prof. Se è sbagliato, tornate al banco e riprovate. Il prof tocca «Risolto» solo per le risposte corrette. In ordine di arrivo, 3 punti alla prima, 2 alla seconda e 1 alle altre.</p></div>
  <div class="guide"><b>Memory e prove alla LIM</b><p>Solo la squadra indicata tocca la lavagna. Nel memory scoprite due carte per turno. Ogni coppia vale 1 punto. Nelle altre prove guadagnate 2 punti, oppure 1 dopo un errore o un indizio. Potete cedere la prova.</p></div>
  <p><b>Codice finale</b> · Come nei quiz, la capitana inserisce una cifra. Vale 2 punti. Le tappe rigiocate sono senza punti.</p>${btn('close','Chiudi','mint')}`)
 }
 function burst(){
- let [q,diagram,answers,key,why]=flash[id][r.n],end=r.ok,code=id===8
+ let [q,diagram,answers,key,why]=currentQuestion(),end=r.ok,code=id===8
  if(!r.phase)launch()
- let locked=r.hold
+ let locked=r.hold||r.phase==='stop'
  let status=clockText()
  return `<section class="task panel blitz">
  <div class="between"><strong id="secs" class="${!locked&&r.phase==='live'?'signal':''}">${status}</strong>
- ${!end&&r.phase!=='stop'?btn('freeze',r.hold?'Riprendi':'Pausa'):!end?btn('extra','+ 10 s','gold'):''}</div>
+ ${!end&&r.phase==='live'?btn('freeze',r.hold?'Riprendi':'Pausa'):''}</div>
  <div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div>
  <h3 class="question">${q}</h3>${diagram?'<div class="diagram">'+diagram+'</div>':''}
  ${code?slots(3,safe.map((a,j)=>j<r.n+Number(end)?a[1]:'·')):'<div class="answers">'+answers.map((a,j)=>'<div class="choice '+(end&&key===j?'sel':'')+'"><strong>'+('ABC'[j])+'</strong> '+a+'</div>').join('')+'</div>'}
@@ -532,30 +541,42 @@ function burst(){
  let controls=end?(v===key?'<b>✓ '+display(key)+(r.practice?'':code?' · +2':' · +1')+'</b>':v==null?'Passo':'Scelta '+display(v)):v!=null?btn('clearVote','✓ Cambia','',i,locked):many(code?10:3,j=>btn('vote',display(j),code?'':'abc'+j,i*10+j,locked))
  return '<div class="vote"><strong>'+label(i)+'</strong><div class="row">'+controls+'</div></div>'
  }).join('')}</div>
- <div class="info between ${end?'correct':''}"><div>${end?why:r.phase==='confirm'?'Risposte registrate. Potete ancora correggere.':r.hold?'Pausa':code?'Potete già rispondere. La capitana tocca la cifra nella propria riga.':'Risposte aperte da subito. Decidete al banco, poi la capitana tocca A, B o C.'}</div>${end?nextTools():r.phase==='confirm'?'':r.limit?btn('extra','+ 10 s'):btn('expire','Stop')}</div>`
+ <div class="info between ${end?'correct':''}"><div>${end?why:r.phase==='pending'?'Tutte le risposte sono coperte. Potete ancora cambiarle.':r.phase==='stop'?'Scelte bloccate. Puoi dare altri 10 secondi.':r.hold?'Pausa':code?'La capitana inserisce la cifra.':'Decidete al banco. La capitana tocca A, B o C.'}</div><div class="row">${end?nextTools():(r.phase!=='pending'&&r.limit?btn('extra','+10 s'):'')+btn('solution','Mostra soluzione','gold')}</div></div>`
 }
 function disclose(){
  if(r.ok)return
  review();r.ok=true
- if(!r.practice)indices().forEach(i=>{if(r.votes[i]===flash[id][r.n][3])game.scores[i]+=id===8?2:1})
+ if(!r.practice)indices().forEach(i=>{if(r.votes[i]===currentQuestion()[3])game.scores[i]+=id===8?2:1})
  note(3);draw()
 }
 function burstAction(k,v){
- if(k==='expire'&&!r.ok)return disclose()
- if(k==='extra'&&!r.ok&&r.phase==='live'){halt();r.left+=10000;r.limit+=10000;r.hold=false;draw();return}
- if(r.hold)return
+ if(k==='solution'&&!r.ok){
+ if(r.phase==='live'&&indices().some(i=>r.votes[i]==null))return pop('Mancano risposte','<p>Le squadre che non hanno ancora risposto non prenderanno punti.</p>'+btn('showNow','Mostra comunque','gold')+' '+btn('resumeNow','Torna alla prova'))
+ return disclose()
+ }
+ if(k==='showNow'){modal.close();return disclose()}
+ if(k==='resumeNow'){modal.close();r.hold=false;draw();return}
+ if(k==='extra'&&!r.ok){halt();r.phase='live';r.left+=10000;r.limit+=10000;r.hold=false;draw();return}
+ if(r.hold||r.phase==='stop')return
  if(k==='vote'&&!r.ok&&r.phase==='live'){
  let i=Math.floor(v/10)
  if(r.votes[i]!=null)return
  r.votes[i]=v%10;note(i%3)
- if(indices().every(j=>r.votes[j]!=null))timer('confirm',3000)
+ if(indices().every(j=>r.votes[j]!=null))timer('pending',0)
  draw()
  }
- if(k==='clearVote'&&!r.ok){r.votes[v]=null;if(r.phase==='confirm')timer('live',10000);draw()}
+ if(k==='clearVote'&&!r.ok){r.votes[v]=null;if(r.phase==='pending')timer('live',game.speed?10000:0);draw()}
 }
 const fresh=n=>({teams:n,labels:names.slice(),icons:[0,1,2,3,4,5],scores:Array(6).fill(0),speed:40,turn:0,memTurn:0,levels:{},done:[],sound:false})
 let game=fresh(2),id=-1,r,playing=false,token=0,ctx
 try{let old=JSON.parse(localStorage.getItem('aurora3A_flow'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
+for(const i of [9,10,11,12]){
+ let old=game.levels[i]
+ if(!old||old.short)continue
+ old.short=true;old.legacy=true
+ if(old.n>=3){old.n=3;old.phase=null;old.ok=false;if(!game.done.includes(i))game.done.push(i)}
+}
+for(const old of Object.values(game.levels))if(old.phase==='confirm'){old.phase='pending';old.limit=old.left=0}
 function save(){try{localStorage.setItem('aurora3A_flow',JSON.stringify(game))}catch{}}
 function note(k=0){if(!game.sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let a=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=[392,494,587,784][k];a.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);a.start();a.stop(ctx.currentTime+.55)}catch{}}
 function pop(title,body){pause();clearTimeout(memoryTimer);modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
@@ -580,7 +601,7 @@ function map(){finalView=false;
  stop();id=-1;r=null;save();window.scrollTo(0,0)
  app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>Fisica, logica e memoria · Gara a squadre</p></div>${btn('secret','','rein')}</section>
  <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/13</strong></div><div class="row">${btn('setup','Squadre e nomi')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Riprendi la gara →':'Inizia la sfida →','gold')}</div></div>
- <div class="brief"><div><b>Prima di partire</b> · Decidete al banco. Le risposte sono aperte da subito.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Cifre alla LIM':flash[i]?flash[i].length+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
+ <div class="brief"><div><b>Prima di partire</b> · Decidete al banco. Le risposte sono aperte da subito.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Cifre alla LIM':flash[i]?3+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
  <div class="between strip mobileLinks">${btn('open','12 · Olimpiadi di logica','gold',12)}${btn('finish','Finale e classifica')}</div>`
  side();$('.rein').setAttribute('aria-label','Una sorpresa della renna')
 }
@@ -589,10 +610,10 @@ function settings(){pop('Regia · docente',`<div class="actions">${btn('setup','
 <p><b>Dopo la soluzione</b> · Premi «Avanti» per passare alla prova successiva. Nel memory il turno passa automaticamente.</p>
 <p><b>Quiz e finale · tempo dalla prossima prova</b></p><div class="row">${[15,25,40,60,0].map(t=>btn('speed',t?t+' s':'Libero',game.speed===t?'sel':'',t)).join('')}</div>
 <p><b>Memory · tempo per leggere le due carte</b></p><div class="row">${[2,3,5,8].map(t=>btn('delay',t+' s',delaySeconds()===t?'sel':'',t)).join('')}</div>
-<p><b>Un’ora di gioco</b><br>5 min · squadre e regole.<br>40–45 min · alternate quiz, memory e lavagna. Riservate 12 minuti per le Olimpiadi. Per una partita breve scegliete 1, 2, 3, 4, 5, 12 e 13.<br>5 min · «Finale e classifica». Potete saltare tappe e tornare più tardi.</p>
+<p><b>Un’ora di gioco</b><br>5 min · squadre e regole.<br>40–45 min · alternate quiz, memory e lavagna. Tre problemi per le Olimpiadi. In Allenamento trovate gli altri tre. Per una partita breve scegliete 1, 2, 3, 4, 5, 12 e 13.<br>5 min · «Finale e classifica». Potete saltare tappe e tornare più tardi.</p>
 <p>I progressi restano nel browser se il salvataggio locale è disponibile. Nessun nome richiesto.</p><div class="row">${btn('sound',game.sound?'Audio attivo':'Audio spento')}${btn('reset','Nuova partita')}</div>`)}
 function init(i){
- let x={n:0,msg:'',ok:false,entry:[],xy:null}
+ let x={short:true,n:0,msg:'',ok:false,entry:[],xy:null}
  if(pairs[i])Object.assign(x,{cards:shuffle(Array.from({length:12},(_,k)=>k)),flip:[],found:[]})
  if(i===3)x.seq=[3,4,5].map(n=>{let a=[];while(a.length<n){let v=Math.floor(Math.random()*4);if(v!==a[a.length-1])a.push(v)}return a})
  return x
@@ -601,11 +622,11 @@ function openLevel(i){
  stop();finalView=false;id=i;r=game.levels[id]||(game.levels[id]=init(id));if(r.phase==='paused')r.phase='live';
  r.hold=false;launch();window.scrollTo(0,0);draw()
 }
-const count=()=>id===12?6:flash[id]?flash[id].length:pairs[id]?6:3
+const count=()=>pairs[id]?6:3
 const completed=()=>r.n>=count()
 const items=['Stella','Cuore','Luna','Neve'],icons=['★','♥','☾','❄']
 function state(){
- if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again','Allenamento')}${btn('continue',missing()<0?'Gran finale →':'Avanti · '+stages[missing()]+' →','gold')}</div></div>`
+ if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again',shortSets[id]||id===12?'Altre 3 · allenamento':'Allenamento')}${btn('continue',missing()<0?'Gran finale →':'Avanti · '+stages[missing()]+' →','gold')}</div></div>`
  if(flash[id])return burst()
  if(id===12)return paper()
  if(quiz[id]){let [q,f,a,k]=quiz[id][r.n];return `<section class="panel task"><div class="tag">Confrontatevi e scegliete</div><h3 class="question">${q}</h3>${f?'<div class="diagram">'+f+'</div>':''}<div class="answers">${a.map((v,j)=>btn('ans','<i>'+'ABC'[j]+'</i>'+v,r.ok&&j===k?'mint':'',j,r.ok)).join('')}</div></section>`}
@@ -706,7 +727,7 @@ function act(k,v){
  if(k==='reveal'){$('#last').innerHTML='<p class="diagram">5 km → &nbsp; poi &nbsp; ← 5 km</p>10 km percorsi, spostamento nullo. La posizione finale coincide con quella iniziale.';return}
  if(id<0||!r)return
  if(k==='jump'){for(let i=1;i<13;i++){let j=order[(order.indexOf(id)+i)%13];if(!game.done.includes(j))return openLevel(j)}return map()}
- if(k==='again'){game.levels[id]={...init(id),practice:true};return openLevel(id)}
+ if(k==='again'){game.levels[id]={...init(id),practice:true,extra:shortSets[id]?shuffle(flash[id].map((_,i)=>i).filter(i=>!shortSets[id].includes(i))).slice(0,3):[]};return openLevel(id)}
  if(playing||completed())return
  if(k==='freeze'){halt();r.hold=!r.hold;return draw()}
  if(id===12&&k!=='next')return paperAction(k,v)
