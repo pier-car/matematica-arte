@@ -136,8 +136,34 @@ dialog{background:#102840;color:white;width:min(94%,39em);padding:1.35em;overflo
 .beam{animation:shine 1.7s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.beam{animation:none}}
 @media(max-width:600px){.card:not(.cover){font-size:.77em}}
+.scores,.rank,.edit,.vote{display:flex;align-items:center;gap:.45em;justify-content:space-between}
+.scores{flex-wrap:wrap;justify-content:center;margin:.45em auto;font-size:.88em}
+.scores span,.vote,.choice{padding:.42em .82em;background:#123249;border:1px solid #37536c;border-radius:.65em;overflow-wrap:anywhere}
+.scores span b{margin-left:.5em;color:var(--gold)}
+.scores span.active{border-color:var(--gold);background:#433831}
+.rank,.edit{padding:.4em 0;border-bottom:1px solid #426077}.rank strong{overflow-wrap:anywhere}
+.edit input{background:#081c32;color:#fff;border:1px solid #537390;border-radius:.5em;min-width:0;flex:1;padding:.55em;font:inherit}
+.votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;margin-top:.7em}
+.vote{flex-wrap:wrap;font-size:.94em}.vote button{padding:.4em .72em;min-width:2.55em}.vote .row{gap:.3em}
+.choice{font-size:1.13em;display:flex;align-items:center;text-align:left;gap:.6em;font-weight:700;min-height:3em}
+.choice strong{font-size:1.24em;color:#ffda75}.choice.sel{background:var(--ice);color:#08263a}.choice.sel strong{color:#08263a}
+.track{height:.38em;background:#0a1c30;margin:.5em 0;border-radius:1em;overflow:hidden}#fill{height:100%;background:var(--gold)}
+.blitz .question{font-size:1.36em;margin:.4em auto}.blitz .diagram{font-size:1.3em;margin:.45em auto}.blitz .answers{margin-top:.7em}
+.tile.race{border-color:#826daa;background:linear-gradient(115deg,#302b54,#142e49)}
+@media(min-width:1000px){
+.map{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}
+.tile{padding:.5em .55em;font-size:.94em;gap:.48em;min-height:9vh}
+.tile .badge{font-size:.94em}.tile strong{font-size:1.04em}
+.hero{height:29vh;min-height:10em}.hero svg{width:min(68%,92vh)}
+h1{font-size:min(4.5vw,7.3vh)}.intro{gap:.43em}
+.head{margin:.25em 0 .45em}.strip{margin:.5em 0}.deck{margin-top:.6em}.card{height:13.6vh;min-height:4.2em}.cover{min-height:2em}
+}
+@media(min-width:851px) and (max-width:1190px){.tile{font-size:.83em}.tile span:last-child{display:none}.votes{font-size:.85em}}
+@media(max-width:850px){.votes{grid-template-columns:repeat(2,minmax(0,1fr))}.choice{font-size:1em}.rank{flex-wrap:wrap}}
+@media(max-width:600px){.votes{grid-template-columns:1fr}.scores{font-size:.74em}.blitz .question{font-size:1.1em}.blitz .diagram{font-size:1em}.choice{min-height:2.25em}.rank button{padding:.4em}.brand{display:none}header .row{justify-content:center}.hero{height:340px}.stars{letter-spacing:.04em}}
+.switches{display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;width:min(42vh,100%);margin:auto}.switches button{position:relative;font-size:clamp(23px,4.4vh,58px);height:12vh;padding:0;min-height:1.9em}.switches small{position:absolute;top:.25em;left:.45em;font-size:.5em;color:inherit}.switches+div p{margin:.65em 0}
 </style>
-<main><header><button class="brand" data-do="map"><em>✦</em> &nbsp;3A &nbsp; / &nbsp; Fisica <small> · Liceo artistico di Sassari</small></button><div class="row"><button data-do="map">Mappa</button><button data-do="rules">Regole</button><button data-do="settings">Regia</button><button data-do="full" aria-label="Schermo intero">⛶</button></div></header><div id="app"></div></main><dialog id="modal"></dialog>
+<main><header><button class="brand" data-do="map"><em>✦</em> &nbsp;3A &nbsp; / &nbsp; Fisica <small> · Liceo artistico di Sassari</small></button><div class="row"><button data-do="map">Mappa</button><button data-do="board">Classifica</button><button data-do="rules">Regole</button><button data-do="settings">Regia</button><button data-do="full" aria-label="Schermo intero">⛶</button></div></header><div id="app"></div></main><dialog id="modal"></dialog>
 <script>
 'use strict'
 const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal'),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),btn=(k,t,cl='',v='',off=false)=>`<button data-do="${k}" data-v="${v}" class="${cl}" ${off?'disabled':''}>${t}</button>`
@@ -156,7 +182,7 @@ ${many(48,i=>`<circle cx="${i*193%815}" cy="${i*29%165}" r="${i%3*.55+1}" fill="
 ${game.done.length?'<path class="beam" d="M0 0L260 -105L260 -31Z" fill="#fff49e" fill-opacity="'+(.13+game.done.length*.068)+'"/>':''}
 <path d="M-14 16H14L26 129H-26Z" fill="#fff7db"/><path d="M-16 32L18 47L20 72L-19 55Z M-21 77L23 94L25 117L-23 100Z" fill="#f35d4e"/>
 <path d="M-22 15H22V22H-22ZM-21 -12L0 -29L21 -12Z" fill="#0c253f"/><rect x="-14" width="28" y="-11" height="26" fill="${game.done.length?'#ffe76c':'#32748a'}" stroke="#102945" stroke-width="4"/>
-${many(game.done.length,i=>'<path transform="translate('+(i*29+28)+' '+(-11-i*7)+')" fill="#ffdd70" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z"/>')}
+${many(game.done.length,i=>'<path transform="translate('+(i*21+28)+' '+(-11-i*5)+')" fill="#ffdd70" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z"/>')}
 </g><use href="#tree" transform="translate(243 142) scale(.9)"/><use href="#hut" transform="translate(264 206) scale(.8)"/><use href="#hut" transform="translate(332 224) scale(.65)"/><use href="#tree" transform="translate(704 134) scale(1.3)"/><use href="#tree" transform="translate(788 94) scale(1.7)"/>
 <path d="M0 264Q300 204 550 268L820 227V320H0" fill="#9cdadd"/>
 <g transform="translate(503 196) scale(.79) rotate(-7)">
@@ -172,8 +198,26 @@ ${many(game.done.length,i=>'<path transform="translate('+(i*29+28)+' '+(-11-i*7)
 <path d="M0 312Q260 249 459 284T820 261V320H0" fill="#efffff"/>
 ${many(30,i=>`<circle class="flake" cx="${i*137%820}" cy="0" r="${1+i%3}" fill="white" style="animation-delay:-${i*.83}s;animation-duration:${6+i%6}s"/>`)}
 </svg>`}
-const stages=['Primo decollo','Memory dei concetti','Disegna la rotta','Luci nella neve','Tiro alla slitta','La scorciatoia','Pacchi in fila','Memory delle forze','Il codice del faro']
-const types=['Quiz · 3 domande','6 coppie · Concetti','LIM · 3 frecce','Memoria visiva · 3 sequenze','Quiz · 3 risultanti','LIM · 3 spostamenti','Logica · 1 enigma','6 coppie · Calcoli','Finale · 3 cifre']
+const switchMoves=[[0,8],[1,4,6]]
+function toggleAt(board,i){
+ return board.map((v,j)=>Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1?!v:v)
+}
+function initialBulbs(){return switchMoves[r.n-1].reduce(toggleAt,Array(9).fill(true))}
+function solution(){
+ for(let m=0;m<512;m++){
+ let a=[],board=r.board
+ for(let i=0;i<9;i++)if(m&(1<<i)){a.push(i);board=toggleAt(board,i)}
+ if(board.every(Boolean))return a
+ }
+ return []
+}
+function lamps(){
+ if(!r.board)r.board=initialBulbs()
+ return '<section class="split panel"><div class="switches">'+many(9,i=>btn('toggle','<small>'+(i+1)+'</small>'+(r.board[i]?'★':'☆'),r.board[i]?'gold':'',i,r.ok))+'</div><div><div class="tag">Enigma delle luci · '+(r.n===1?'Facile':'Sfida')+'</div><h3>Accendete le nove stelle</h3><p>Toccate una stella per invertire il suo stato e quello delle vicine in alto, in basso, a destra e a sinistra.</p><p><b>Le diagonali non cambiano.</b> Un secondo tocco sulla stessa stella annulla la mossa.</p><div class="row">'+btn('restore','Ricomincia','','',r.ok)+'<em>'+r.board.filter(Boolean).length+' / 9 accese</em></div></div></section>'
+}
+
+const stages=['Primo decollo','Memory dei concetti','Disegna la rotta','Luci nella neve','Tiro alla slitta','La scorciatoia','Pacchi e luci','Memory delle forze','Il codice del faro']
+const types=['Quiz · 3 domande','6 coppie · Concetti','LIM · 3 frecce','Memoria visiva · 3 sequenze','Quiz · 3 risultanti','LIM · 3 spostamenti','Logica · 3 enigmi','6 coppie · Calcoli','Finale · 3 cifre']
 const names=['Comete','Stelle','Fiocchi']
 const quiz={
 0:[
@@ -193,12 +237,142 @@ const routes={
 5:[['3 m a est, poi 4 m a nord. Indica dove arrivi.','1 quadretto = 1 m',3,4,'Conta tre a destra e quattro verso l’alto.','Percorso 7 m. Spostamento di modulo √(9 + 16) = 5 m.',[[3,0],[3,4]]],['8 m a ovest, poi 6 m a sud. Indica l’arrivo.','1 quadretto = 2 m',-4,-3,'Vai quattro quadretti a sinistra e tre in basso.','Percorso 14 m. Spostamento di modulo √(64 + 36) = 10 m.',[[-4,0],[-4,-3]]],['4 m a nord, 3 m a est e 4 m a sud. Dove arrivi?','1 quadretto = 1 m',3,0,'I due tratti verticali si compensano.','Percorso 11 m. Spostamento di 3 m a est.',[[0,4],[3,4],[3,0]]]]}
 const safe=[['Due forze opposte di 15 N e 9 N. Qual è il modulo della risultante in N?',6,'Sottrai il modulo minore dal maggiore.','15 − 9 = 6 N.'],['In scala 1 cm = 3 N, quanti cm misura la freccia che rappresenta 12 N?',4,'Quanti gruppi da 3 N ci sono in 12 N?','12 ÷ 3 = 4 cm.'],['Una slitta va 4 m a sud, poi 3 m a est. Quanti metri misura lo spostamento?',5,'I tratti sono perpendicolari. Cerca l’ipotenusa.','√(4² + 3²) = 5 m. Il codice è 645!']]
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const fresh=n=>({teams:n,turn:0,levels:{},done:[],sound:false})
+stages.push('Logica lampo','Occhio d’artista','Vettori sprint')
+types.push(...Array(3).fill('Tutte insieme · 8 sfide'))
+const order=[0,9,1,2,10,4,3,5,6,11,7,8]
+names.push('Volpi','Renne','Aurore')
+const symbols=['✦','☾','❄','◆','♥','▲','☀','♣','●','✿']
+const flash={
+9:[
+['Sorpassi la seconda in una gara. In che posizione sei?','',['Prima','Seconda','Terza'],1,'Prendi il posto di chi hai superato.'],
+['Il pacco verde pesa più del rosso. Il blu pesa meno del rosso. Qual è il più pesante?','',['Verde','Blu','Rosso'],0,'Dal più pesante al più leggero abbiamo verde, rosso, blu.'],
+['Due mamme e due figlie prendono un cioccolatino ciascuna. Qual è il minimo necessario?','',['2','4','3'],2,'Nonna, mamma e figlia. La mamma è anche figlia.'],
+['In un sacco ci sono 5 palline rosse e 5 blu. Quante devi estrarre al buio per avere sicuramente due dello stesso colore?','',['2','3','6'],1,'Se le prime due sono diverse, la terza ripete uno dei due colori.'],
+['5 elfi impacchettano 5 doni in 5 minuti. Quanto impiegano 10 elfi per 10 doni allo stesso ritmo, lavorando in parallelo?','',['5 min','10 min','2,5 min'],0,'Ogni elfo impacchetta un dono in cinque minuti.'],
+['Un campanile batte 4 rintocchi in 6 secondi dal primo all’ultimo. Quanto durano 7 rintocchi regolari?','',['9 s','10,5 s','12 s'],2,'Tra 4 rintocchi ci sono 3 intervalli di 2 s. Tra 7 ce ne sono 6.'],
+['Un nastro e una scatola costano 11 €. La scatola costa 9 € più del nastro. Quanto costa il nastro?','',['2 €','1 €','3 €'],1,'Il nastro costa 1 €, la scatola 10 €. La differenza è 9 €.'],
+['Un solo pacco contiene il regalo. Una sola frase è vera. Dov’è il regalo?','Pacco A «Qui» · Pacco B «Non in A» · Pacco C «In B»',['In A o in C','Solo in B','Solo in C'],0,'A e B si contraddicono, quindi una è vera. C deve essere falsa. Resta A oppure C.']
+],
+10:[
+['La freccia gira sempre dello stesso angolo. Come continua?','↑　→　↓　←　↑　?',['↓','←','→'],2,'Ogni passo è un quarto di giro in senso orario.'],
+['Quale simbolo completa il motivo ripetuto?','◆　●　●　▲　◆　●　?　▲',['●','▲','◆'],0,'Il gruppo ◆ ● ● ▲ si ripete.'],
+['Quante coppie di stelle consecutive vedi? Conta anche quelle sovrapposte.','★ ★ ★　◆　★ ★　●　★',['2','3','4'],1,'Il primo gruppo contiene due coppie, il secondo una.'],
+['Una freccia si riflette in uno specchio verticale. Qual è la sua immagine?','↗　│　?',['↙','↘','↖'],2,'Si scambiano destra e sinistra, la punta resta verso l’alto.'],
+['Quale numero manca se le differenze aumentano di 1?','2　5　9　14　?',['20','18','21'],0,'Gli aumenti sono 3, 4, 5 e 6.'],
+['Quanto vale una stella?','◆ + ◆ = 12　　 ◆ + ★ = 15',['6','9','3'],1,'Un rombo vale 6, quindi la stella vale 15 − 6.'],
+['Quale figura regolare rimane uguale dopo una rotazione di 90° intorno al centro?','',['Triangolo equilatero','Pentagono regolare','Quadrato'],2,'Un quarto di giro scambia i lati del quadrato.'],
+['Quante frecce puntano a destra?','→　←　→　↑　→　↓　←　→　→',['4','5','6'],1,'Sono la prima, la terza, la quinta, l’ottava e la nona.']
+],
+11:[
+['La slitta va a nord e poi a sud. Qual è lo spostamento?','7 m ↑　poi　4 m ↓',['3 m nord','11 m nord','3 m sud'],0,'I due tratti hanno versi opposti. 7 − 4 = 3 m verso nord.'],
+['Quanto vale il modulo della somma?','12 N →　+　5 N ↑',['17 N','7 N','13 N'],2,'Pitagora dà √(144 + 25) = 13 N.'],
+['Quale freccia rappresenta −3A?','A = 2 m ↓',['6 m ↓','6 m ↑','5 m ↑'],1,'Il segno cambia il verso e il fattore 3 triplica il modulo.'],
+['Quale di queste grandezze è scalare?','',['Tempo','Spostamento','Forza'],0,'Per indicare una durata bastano un numero e un’unità di misura.'],
+['Qual è il modulo della forza rappresentata?','1 cm = 5 N　·　freccia di 4 cm',['9 N','1,25 N','20 N'],2,'4 × 5 = 20 N.'],
+['A e B sono identici e non nulli. Quanto vale A − B?','',['2A','Vettore nullo','−A'],1,'A e l’opposto di B hanno uguale modulo e versi opposti.'],
+['Due passi di 3 m a est e 4 m a nord. Quanto misura il percorso?','',['5 m','1 m','7 m'],2,'Il percorso è 3 + 4 = 7 m. Lo spostamento ha modulo 5 m.'],
+['A vale 6 N a est. B vale 2 N a ovest. Quanto vale A − B?','',['8 N a est','4 N a est','8 N a ovest'],0,'Sottrarre B equivale ad aggiungere 2 N a est.']
+]}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const label=i=>symbols[game.icons[i]]+' '+esc(game.labels[i])
+const indices=()=>Array.from({length:game.teams},(_,i)=>i)
+function ranking(edit=false){
+ let list=indices().sort((a,b)=>game.scores[b]-game.scores[a])
+ return list.map((i,j)=>'<div class="rank"><strong><em>'+ (1+list.filter(t=>game.scores[t]>game.scores[i]).length)+'°</em>　'+label(i)+'</strong><div class="row">'+(edit?btn('minus','−','',i):'')+'<b>'+game.scores[i]+' pt</b>'+(edit?btn('plus','+','',i):'')+'</div></div>').join('')
+}
+function tally(){
+ return '<div class="scores">'+indices().map(i=>'<span class="'+(id>=0&&!flash[id]&&!completed()&&i===game.turn%game.teams?'active':'')+'">'+label(i)+' <b>'+game.scores[i]+'</b></span>').join('')+'</div>'
+}
+let draft,finalView=false
+function editor(freshEdit=true){
+ if(freshEdit)draft={n:game.teams,labels:game.labels.slice(),icons:game.icons.slice()}
+ pop('Le squadre',`<p>Quante squadre giocano?</p><div class="row">${many(6,i=>btn('size',i+1,draft.n===i+1?'sel':'',i+1))}</div><p>Usate nomi di fantasia. Toccate il simbolo per cambiarlo.</p>
+ ${many(draft.n,i=>'<div class="edit">'+btn('icon',symbols[draft.icons[i]],'',i)+'<input maxlength="16" aria-label="Squadra '+(i+1)+'" value="'+esc(draft.labels[i])+'"></div>')}
+ <p id="warn" class="hint"></p>${btn('applyTeams','Salva squadre','gold')} ${btn('mixNames','Nomi casuali')}`)
+ if(draft.n!==game.teams&&Object.keys(game.levels).length)$('#warn').textContent='Il cambio del numero di squadre richiede una nuova partita. Potrai confermare prima di azzerare i punti.'
+}
+function readDraft(){modal.querySelectorAll('input').forEach((e,i)=>draft.labels[i]=e.value.trim())}
+function storeTeams(reset=false){
+ if(reset)game={...fresh(draft.n),speed:game.speed,sound:game.sound,delay:game.delay}
+ game.teams=draft.n;game.labels=draft.labels.slice();game.icons=draft.icons.slice()
+ modal.close();save();if(reset)map();else refresh()
+}
+function refresh(){if(id>=0)draw();else if(finalView)finish();else map()}
+function board(){pop('Classifica',ranking(true)+'<p>Usa − e + per correggere i punti o assegnare un bonus.</p>'+btn('setup','Modifica squadre'))}
+function quick(k,v){
+ if(k==='setup'){editor();return true}
+ if(k==='board'){board();return true}
+ if(k==='size'||k==='mixNames'){readDraft();if(k==='size')draft.n=v;else draft.labels=shuffle(['Meteoriti','Linci','Astri','Boreali','Vischi','Polari','Nevi','Slitte','Pinguini','Visionarie']).slice(0,6);editor(false);return true}
+ if(k==='icon'){draft.icons[v]=(draft.icons[v]+1)%symbols.length;modal.querySelectorAll('.edit button')[v].textContent=symbols[draft.icons[v]];return true}
+ if(k==='applyTeams'){
+ readDraft();let l=draft.labels.slice(0,draft.n).map(n=>n.toLowerCase())
+ if(l.includes('')||new Set(l).size!==l.length){$('#warn').textContent='Scegli un nome diverso per ogni squadra.';return true}
+ if(draft.n!==game.teams&&(Object.keys(game.levels).length||game.scores.some(Boolean)))pop('Ripartire da zero?', '<p>Cambiando il numero di squadre si azzerano punti e progressi.</p>'+btn('restartTeams','Conferma e riparti','gold'))
+ else storeTeams()
+ return true
+ }
+ if(k==='restartTeams'){storeTeams(true);return true}
+ if(k==='plus'||k==='minus'){game.scores[v]=Math.max(0,game.scores[v]+(k==='plus'?1:-1));save();refresh();board();return true}
+ if(k==='speed'){game.speed=v;save();settings();return true}
+ return false
+}
+let clock=null,stamp=0
+function halt(){
+ if(clock!==null){clearInterval(clock);clock=null;if(r&&flash[id]&&r.phase==='live')r.left=Math.max(0,r.left-(performance.now()-stamp))}
+}
+function pause(){
+ if(clock!==null){halt();r.phase='paused';draw()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+function run(){
+ if(!flash[id]||completed()||r.phase!=='live'||!r.limit||modal.open)return
+ stamp=performance.now()
+ clock=setInterval(()=>{
+ let left=Math.max(0,r.left-(performance.now()-stamp))
+ $('#secs').textContent=Math.ceil(left/1000)+' s'
+ $('#fill').style.width=100*left/r.limit+'%'
+ if(!left){halt();r.phase='stop';note(0);draw()}
+ },100)
+}
+function burst(){
+ let [q,diagram,answers,key,why]=flash[id][r.n]
+ let revealed=r.ok,ready=!r.phase
+ if(ready)return '<div class="panel task"><div class="tag">Tutte insieme · '+(game.speed?game.speed+' secondi':'Tempo libero')+'</div><h2 class="question">Foglietti A, B e C pronti?</h2><p>Al segnale alzate una sola lettera per squadra.<br>Il docente registra le risposte e svela la soluzione.</p><div class="actions">'+btn('go','Scopri la prova →','gold')+btn('settings','Cambia tempo')+'</div></div>'
+ let voted=indices().filter(i=>Number.isInteger(r.votes[i])).length
+ return `<section class="task panel blitz">
+ <div class="between"><strong id="secs">${revealed?'Soluzione':r.phase==='stop'?'Tempo! Alzate le lettere':r.phase==='paused'?'Pausa':r.limit?Math.ceil(r.left/1000)+' s':'Tempo libero'}</strong>
+ ${!revealed&&r.limit&&r.phase!=='stop'?btn('pause',r.phase==='paused'?'Riprendi':'Pausa'):''}</div>
+ <div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div>
+ <h3 class="question">${q}</h3>${diagram?'<div class="diagram">'+diagram+'</div>':''}
+ <div class="answers">${answers.map((a,j)=>'<div class="choice '+(revealed&&key===j?'sel':'')+'"><strong>'+('ABC'[j])+'</strong> '+a+'</div>').join('')}</div>
+ </section>
+ <div class="votes">${indices().map(i=>'<div class="vote"><strong>'+label(i)+'</strong><div class="row">'+(revealed?(r.votes[i]===key?'<b>✓ '+('ABC'[key])+(r.practice?'':' · +2')+'</b>':r.votes[i]==null?'Passo':'Scelta '+('ABC'[r.votes[i]])):r.votes[i]!=null?btn('clearVote','✓ Cambia','',i):many(3,j=>btn('vote','ABC'[j],'',i*3+j)))+'</div></div>').join('')}</div>
+ <div class="info between ${revealed?'correct':''}"><div>${revealed?why:voted+' / '+game.teams+' risposte · Puoi registrarle anche dopo lo stop.'}</div>${revealed?btn('next',r.n===7?'Accendi la stella ★':'Prossima →','gold'):btn('revealAll','Svela e assegna','gold')}</div>`
+}
+function disclose(){
+ if(r.ok)return
+ halt();r.phase='solved';r.ok=true
+ if(!r.practice)indices().forEach(i=>{if(r.votes[i]===flash[id][r.n][3])game.scores[i]+=2})
+ note(3);draw()
+}
+function burstAction(k,v){
+ if(k==='go'&&!r.phase){r.limit=game.speed*1000;r.left=r.limit;r.phase='live';r.votes=[];draw()}
+ if(k==='pause'){if(r.phase==='paused'){r.phase='live';draw()}else pause()}
+ if(k==='vote'&&!r.ok){r.votes[Math.floor(v/3)]=v%3;draw()}
+ if(k==='clearVote'&&!r.ok){r.votes[v]=null;draw()}
+ if(k==='revealAll'&&!r.ok){
+ if(indices().some(i=>r.votes[i]==null)){pause();pop('Mancano risposte','<p>Le squadre senza risposta passano questa prova. Vuoi procedere?</p>'+btn('confirmReveal','Svela comunque','gold'))}
+ else disclose()
+ }
+ if(k==='confirmReveal'){modal.close();disclose()}
+}
+
+const fresh=n=>({teams:n,labels:names.slice(),icons:[0,1,2,3,4,5],scores:Array(6).fill(0),speed:25,turn:0,levels:{},done:[],sound:false})
 let game=fresh(3),id=-1,r,playing=false,token=0,ctx
-try{let old=JSON.parse(localStorage.getItem('aurora3A_v1'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
-function save(){try{localStorage.setItem('aurora3A_v1',JSON.stringify(game))}catch{}}
+try{let old=JSON.parse(localStorage.getItem('aurora3A_race2'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
+function save(){try{localStorage.setItem('aurora3A_race2',JSON.stringify(game))}catch{}}
 function note(k=0){if(!game.sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let a=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=[392,494,587,784][k];a.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);a.start();a.stop(ctx.currentTime+.55)}catch{}}
-function pop(title,body){clearTimeout(memoryTimer);modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function pop(title,body){pause();clearTimeout(memoryTimer);modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
 let memoryTimer
 const delaySeconds=()=>[2,3,5,8].includes(game.delay)?game.delay:3
 function armMemory(){
@@ -211,26 +385,26 @@ function armMemory(){
 }
 document.addEventListener('visibilitychange',armMemory)
 modal.addEventListener('close',armMemory)
-function stop(){clearTimeout(memoryTimer);playing=false;token++}
-const team=()=>game.teams===1?'Tutta la 3A':'Turno · '+names[game.turn%game.teams]
-const stars=()=>'<span class="stars"><em>'+ '★'.repeat(game.done.length)+'</em>'+'☆'.repeat(9-game.done.length)+'</span>'
-const missing=()=>stages.findIndex((_,i)=>!game.done.includes(i))
-function map(){
+function stop(){halt();clearTimeout(memoryTimer);playing=false;token++}
+const team=()=>flash[id]?'Tutte insieme':game.teams===1?label(0):'Turno · '+label(game.turn%game.teams)
+const stars=()=>'<span class="stars"><em>'+ '★'.repeat(game.done.length)+'</em>'+'☆'.repeat(12-game.done.length)+'</span>'
+const missing=()=>order.find(i=>!game.done.includes(i))??-1
+function map(){finalView=false;
  stop();id=-1;r=null;save();window.scrollTo(0,0)
- app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>Riaccendete le nove stelle del faro<br>per guidare la slitta fino a Sassari.</p></div>${btn('secret','','rein')}</section>
- <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/9</strong></div><div class="row">${btn('settings',game.teams===1?'Classe unita':game.teams+' squadre')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Continua →':'Come si gioca →','gold')}</div></div>
- <div class="map">${stages.map((t,i)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':'0'+(i+1)}</span><div><strong>${t}</strong><small>${types[i]}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(game.done.includes(i)?'done':''),i)).join('')}</div>
- <div class="between strip"><span class="small">Scegliete una tappa. Potete cambiare ordine o fermarvi quando volete.</span>${btn('finish','Concludi insieme')}</div>`
+ app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>12 tappe · 24 sfide lampo · 1 faro da accendere</p></div>${btn('secret','','rein')}</section>
+ <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/12</strong></div><div class="row">${btn('setup',game.teams===1?'Modifica squadra':game.teams+' squadre · Modifica')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Continua →':'Come si gioca →','gold')}</div></div>
+ ${tally()}<div class="map">${order.map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(k+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${types[i]}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
+ <div class="between strip"><span class="small">Scegliete una tappa. Potete cambiare ordine o fermarvi quando volete.</span>${btn('finish','Finale e classifica')}</div>`
  $('.rein').setAttribute('aria-label','Una sorpresa della renna')
 }
-function rules(start=false){pop('Una missione per la 3A',`<p>Ogni tappa completata accende <em>una stella per tutta la classe</em>. Potete seguire la mappa in qualsiasi ordine.</p>
-<p><b>1 · Decidete insieme.</b> Al vostro turno potete andare alla LIM da sole, in coppia o far toccare la risposta a un’altra persona. Chi resta al posto può dare idee e controllare i calcoli.</p>
-<p><b>2 · Passate il turno.</b> Dopo una prova cambiate portavoce. Nel memory, dopo la seconda carta il turno passa automaticamente dopo ${delaySeconds()} secondi. Le coppie corrette restano scoperte, le altre carte si ricoprono.</p>
-<p><b>3 · Aiutatevi.</b> Nessun voto e nessun conto alla rovescia. Avete sempre un indizio, potete riprovare o passare la mano senza perdere stelle.</p>${start?btn('begin','Partiamo →','gold'):btn('close','Va bene','mint')}`)}
-function settings(){pop('Regia · docente',`<p><b>Squadre</b> · La modifica vale da subito.</p><div class="row">${many(3,i=>btn('teams',['Classe unita','2 gruppi','3 gruppi'][i],game.teams===i+1?'sel':'',i+1))}</div>
-<p>${game.teams===3?'Comete, Stelle e Fiocchi. In nove, tre per gruppo.':game.teams===2?'Comete e Stelle. Formate due gruppi equilibrati.':'Un solo gruppo, con turni liberi.'} A ogni cambio potete ruotare i ruoli di chi tocca, chi propone e chi verifica.</p>
+function rules(start=false){pop('La gara della 3A',`<p><b>Tappe viola · tutte insieme.</b> Preparate tre foglietti A, B, C per squadra. Al segnale alzate la risposta. Il docente tocca una lettera per squadra, poi «Svela e assegna». Ogni risposta corretta vale <em>2 punti</em>. Il tempo serve per decidere, poi si possono ancora registrare le scelte.</p>
+<p><b>Alla LIM · a turno.</b> Cambiate portavoce dopo ogni prova. Si può andare in coppia o suggerire dal posto. Risposta corretta al primo tentativo <em>2 punti</em>, dopo un errore o un indizio <em>1 punto</em>. «Passa il turno» cede la prova alla squadra seguente.</p>
+<p><b>Memory.</b> Ogni coppia vale <em>1 punto</em>. Dopo ${delaySeconds()} secondi le carte diverse si ricoprono, le coppie restano visibili e il turno passa automaticamente.</p>
+<p><b>Finale.</b> Vince chi ha più punti, anche a pari merito. Ogni tappa completata accende una stella comune. Rigiocare una tappa è allenamento senza punti.</p>${start?btn('begin','Via alla gara →','gold'):btn('close','Va bene','mint')}`)}
+function settings(){pop('Regia · docente',`<div class="actions">${btn('setup','Squadre e nomi')}${btn('board','Classifica e punti')}</div>
+<p><b>Sfide lampo · tempo dalla prossima domanda</b></p><div class="row">${[15,25,40,60,0].map(t=>btn('speed',t?t+' s':'Libero',game.speed===t?'sel':'',t)).join('')}</div>
 <p><b>Memory · tempo per leggere le due carte</b></p><div class="row">${[2,3,5,8].map(t=>btn('delay',t+' s',delaySeconds()===t?'sel':'',t)).join('')}</div>
-<p><b>Scaletta indicativa</b><br>30 minuti · tappe 1, 2, 3, 7 e 9.<br>45–60 minuti · tutte le tappe, con una pausa dopo le luci. Se serve, usate «Concludi insieme» sulla mappa.</p>
+<p><b>Un’ora di gioco</b><br>5 min · squadre e regole.<br>40–45 min · alternate le tappe viola alle prove alla LIM. Per un percorso più breve provate 1, 2, 3, 4, 5, 7, 9 e 12.<br>5 min · «Finale e classifica» dalla mappa. Potete saltare tappe e tornare più tardi.</p>
 <p>I progressi restano nel browser se il salvataggio locale è disponibile. Nessun nome richiesto.</p><div class="row">${btn('sound',game.sound?'Audio attivo':'Audio spento')}${btn('reset','Nuova partita')}</div>`)}
 function init(i){
  let x={n:0,msg:'',ok:false,entry:[],xy:null}
@@ -239,13 +413,14 @@ function init(i){
  return x
 }
 function openLevel(i){
- stop();id=i;r=game.levels[id]||(game.levels[id]=init(id));window.scrollTo(0,0);draw()
+ stop();finalView=false;id=i;r=game.levels[id]||(game.levels[id]=init(id));if(r.phase==="live")r.phase="paused";window.scrollTo(0,0);draw()
 }
-const count=()=>pairs[id]?6:id===6?1:3
+const count=()=>flash[id]?8:pairs[id]?6:3
 const completed=()=>r.n>=count()
 const items=['Stella','Cuore','Luna','Neve'],icons=['★','♥','☾','❄']
 function state(){
- if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again','Rigioca')}${btn('continue',missing()<0?'Gran finale →':'Prossima tappa →','gold')}</div></div>`
+ if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again','Allenamento')}${btn('continue',missing()<0?'Gran finale →':'Prossima tappa →','gold')}</div></div>`
+ if(flash[id])return burst()
  if(quiz[id]){let [q,f,a,k]=quiz[id][r.n];return `<section class="panel task"><div class="tag">Confrontatevi e scegliete</div><h3 class="question">${q}</h3>${f?'<div class="diagram">'+f+'</div>':''}<div class="answers">${a.map((v,j)=>btn('ans','<i>'+'ABC'[j]+'</i>'+v,r.ok&&j===k?'mint':'',j,r.ok)).join('')}</div></section>`}
  if(pairs[id])return `<p class="sub">${id===1?'Abbinate ciascun concetto alla sua descrizione.':'Unite ogni operazione al risultato. Per due forze cercate la somma.'} &nbsp; <b>${r.n} / 6 coppie</b></p><div class="deck">${r.cards.map((v,j)=>{
  let matched=r.found.includes(j),up=matched||r.flip.includes(j)
@@ -253,6 +428,7 @@ function state(){
  }).join('')}</div>`
  if(routes[id])return grid()
  if(id===3)return `<section class="panel task"><h3>Osservate la sequenza, poi ripetetela insieme.</h3><div class="actions">${btn('play',playing?'Osservate…':r.started?'Rivedi dall’inizio':'Mostra le luci','gold','',playing||r.ok)}</div><div class="bulbs">${items.map((t,i)=>btn('light','<span>'+icons[i]+'</span>'+t,'',i,playing||!r.started||r.ok).replace('<button','<button style="--tone:'+colors[i]+'"')).join('')}</div>${slots(r.seq[r.n].length,r.entry.map(x=>icons[x]))}</section>`
+ if(id===6&&r.n>0)return lamps()
  if(id===6)return `<section class="panel task gifts"><h3>In che ordine si aprono i quattro pacchi?</h3><div class="clues"><p>1. Il cuore è subito dopo la luna.</p><p>2. La stella è prima della luna.</p><p>3. Il fiocco di neve è al secondo posto.</p></div><div class="sub">Tocca i simboli dal primo all’ultimo.</div>${slots(4,r.entry.map(x=>icons[x]))}<div class="bulbs">${items.map((t,i)=>btn('gift','<span>'+icons[i]+'</span>'+t,r.entry.includes(i)?'used':'',i,r.entry.includes(i)||r.ok).replace('<button','<button style="--tone:'+colors[i]+'"')).join('')}</div><div class="actions">${btn('undo','↶ Annulla','','',r.ok||!r.entry.length)}${btn('check','Verifica','gold','',r.ok||r.entry.length!==4)}</div></section>`
  return `<section class="panel task"><div class="tag">Una cifra per turno · Aprite il faro</div>${slots(3,safe.map((a,j)=>j<r.n+Number(r.ok)?a[1]:'·'))}<h3 class="question">${safe[r.n][0]}</h3><div class="pad" style="max-width:28em">${many(10,i=>btn('ans',i,'',i,r.ok))}</div></section>`
 }
@@ -274,15 +450,23 @@ function grid(){
  <div class="actions" style="justify-content:start">${btn('center','Centra','','',r.ok)}${btn('check','Verifica','gold','',r.ok||!p)}</div></div></section>`
 }
 function draw(){
- save()
+ halt();save()
  let pair=pairs[id],end=completed(),two=pair&&r.flip.length===2,advance=r.ok||two
- app.innerHTML=`<div class="between head"><div><div class="tag">Tappa 0${id+1} / 09 ${!end&&!pair&&id!==6?' · Prova '+(r.n+1)+' di 3':''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
- ${end?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Scegliete due carte. Potete ricordare i numeri insieme.':id===3?'Nessun limite di tempo. Rivedete le luci quando volete.':'Potete chiedere aiuto alle altre squadre.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+btn('pass','Passa il turno','','',playing||game.teams===1)}</div></div>`}
- <div class="between strip">${btn('map','← Mappa')}<span>${stars()}</span>${btn('jump','Altra tappa →')}</div>`
- armMemory()
+ app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · ":""}Tappa ${order.indexOf(id)+1} / 12 ${!end&&!pair&&id!==6?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
+ ${end||flash[id]?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Scegliete due carte. Potete ricordare i numeri insieme.':id===3?'Nessun limite di tempo. Rivedete le luci quando volete.':'Potete chiedere aiuto alle altre squadre.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+btn('pass','Passa il turno','','',playing||game.teams===1)}</div></div>`}
+ <div class="between strip">${btn('map','← Mappa')}${tally()}${btn('jump','Altra tappa →')}</div>`
+ armMemory();run()
 }
-function result(ok,why){r.ok=ok;r.msg=(ok?'<b>Ci siamo! </b>':'<span class="hint">Un indizio · </span>')+why;if(ok)note(3);draw()}
-function help(){
+function result(ok,why){
+ if(!ok)r.assisted=true
+ if(ok&&!r.practice){
+ let pts=pairs[id]||r.assisted?1:2
+ game.scores[game.turn%game.teams]+=pts
+ why='<em>+'+pts+' pt</em> · '+why
+ }
+ r.ok=ok;r.msg=(ok?'<b>Ci siamo! </b>':'<span class="hint">Un indizio · </span>')+why;if(ok)note(3);draw()}
+function help(){r.assisted=true;
+ if(id===6&&r.n>0){let a=solution();r.msg='Provate la stella '+(a[0]+1)+'. Per questa configurazione bastano '+a.length+(a.length===1?' mossa.':' mosse.');return draw()}
  if(pairs[id]){let j=r.flip[0]??r.cards.findIndex((v,i)=>!r.found.includes(i)),v=r.cards[j],k=r.cards.indexOf(v^1)
  r.msg=r.flip.length?'La compagna di questa carta è nella riga '+(Math.floor(k/(innerWidth<=850?3:4))+1)+'.':'Provate a partire dalla carta '+(j+1)+'. Poi chiedete un altro indizio.'}
  else r.msg=quiz[id]?.[r.n][4]||routes[id]?.[r.n][4]||(id===3?(r.started?'Ripercorrete la sequenza a voce. Inizia con '+items[r.seq[r.n][0]]+'.':'Toccate «Mostra le luci». Associate a ciascun simbolo una parola.'):id===6?'Mettete la neve al secondo posto. Dove restano due posti vicini?':safe[r.n][2])
@@ -297,9 +481,10 @@ function lights(){
  })
  setTimeout(()=>{if(t!==token)return;playing=false;r.started=true;r.msg='Ora ripetete la sequenza.';draw()},300+seq.length*1000)
 }
-function finish(){
+function finish(){finalView=true;
  stop();id=-1;save();window.scrollTo(0,0)
- app.innerHTML=`<div class="hero">${scene()}<div class="intro"><div class="tag">Buone feste · 3A</div><h1>${game.done.length===9?'Faro acceso!':'Grazie, 3A!'}<br><em>${game.done.length} stelle su 9</em></h1><p>Ogni contributo ha dato luce al viaggio.</p></div></div>
+ app.innerHTML=`<div class="hero">${scene()}<div class="intro"><div class="tag">Buone feste · 3A</div><h1>${game.done.length===12?'Faro acceso!':'Grazie, 3A!'}<br><em>${game.done.length} stelle su 12</em></h1><p>Ogni contributo ha dato luce al viaggio.</p></div></div>
+ <div class="panel" style="margin-top:.7em"><div class="between"><h3>Classifica</h3>${btn('board','± Punti')}</div>${ranking()}</div>
  <div class="panel task" style="margin-top:1em"><p class="tag">Un ultimo pensiero, insieme</p><h3 class="question">Possiamo fare tanta strada e avere uno spostamento nullo?</h3><div id="last">${btn('reveal','Scopri un esempio','mint')}</div></div><div class="actions">${btn('map','Torna alla mappa')}${btn('reset','Nuova partita')}</div>`
  note(3)
 }
@@ -307,6 +492,9 @@ function act(k,v){
  if(k==='close')return modal.close()
  if(k==='full'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>pop('Schermo intero','<p>Usa il menu del browser.</p>'))}catch{pop('Schermo intero','<p>Usa il menu del browser.</p>')}return}
  if(k==='map')return map()
+ if(['settings','rules','secret','board','setup'].includes(k))pause()
+ if(playing&&['board','setup'].includes(k)){stop();r.msg='Rivedete le luci per ripartire.';draw()}
+ if(quick(k,v))return
  if(k==='settings'||k==='rules'||k==='secret'){
  if(playing){stop();r.msg='Sequenza in pausa. Premete «Mostra le luci» per ricominciare.';draw()}
  if(k==='rules')return rules()
@@ -314,27 +502,28 @@ function act(k,v){
  note(2);return pop('Psst… la renna ha un indovinello!', '<p>Se faccio tre passi avanti e tre indietro, quale vettore ho disegnato con il mio spostamento?</p><details><summary>Scopri la risposta</summary><p>Il vettore nullo. Ho percorso sei passi, ma sono tornata alla partenza!</p></details>')
  }
  if(k==='delay'){game.delay=v;save();if(pairs[id])draw();return settings()}
- if(k==='teams'){game.teams=v;game.turn=0;save();if(id>=0)draw();else map();return settings()}
+ 
  if(k==='sound'){game.sound=!game.sound;note(2);save();return settings()}
  if(k==='reset')return pop('Ricominciare?', '<p>Si cancellano solo i progressi di questa partita.</p>'+btn('new','Sì, ricomincia','gold'))
- if(k==='new'){modal.close();game={...fresh(game.teams),delay:delaySeconds()};return map()}
+ if(k==='new'){modal.close();game={...fresh(game.teams),delay:delaySeconds(),speed:game.speed,labels:game.labels,icons:game.icons,sound:game.sound};return map()}
  if(k==='start'&&!Object.keys(game.levels).length)return rules(true)
  if(k==='begin'||k==='start'||k==='continue'){modal.close();return missing()<0?finish():openLevel(missing())}
  if(k==='open')return openLevel(v)
  if(k==='finish')return finish()
  if(k==='reveal'){$('#last').innerHTML='<p class="diagram">5 km → &nbsp; poi &nbsp; ← 5 km</p>10 km percorsi, spostamento nullo. La posizione finale coincide con quella iniziale.';return}
  if(id<0||!r)return
- if(k==='jump'){for(let i=1;i<9;i++){let j=(id+i)%9;if(!game.done.includes(j))return openLevel(j)}return map()}
- if(k==='again'){game.levels[id]=init(id);return openLevel(id)}
+ if(k==='jump'){for(let i=1;i<12;i++){let j=order[(order.indexOf(id)+i)%12];if(!game.done.includes(j))return openLevel(j)}return map()}
+ if(k==='again'){game.levels[id]={...init(id),practice:true};return openLevel(id)}
  if(playing||completed())return
  if(k==='next'){
  if(!r.ok&&!(pairs[id]&&r.flip.length===2))return
  if(r.ok){r.n++;if(pairs[id])r.found.push(...r.flip)}
- game.turn++;r.ok=false;r.entry=[];r.flip=[];r.xy=null;r.msg='';r.started=false
+ if(!flash[id]&&!r.practice)game.turn++;r.assisted=false;r.board=null;r.phase=null;r.votes=[];r.ok=false;r.entry=[];r.flip=[];r.xy=null;r.msg='';r.started=false
  if(completed()&&!game.done.includes(id)){game.done.push(id);note(3)}
  window.scrollTo(0,0);return draw()
  }
  if(r.ok)return
+ if(flash[id])return burstAction(k,v)
  if(k==='pass'){game.turn++;r.msg='Potete continuare insieme.';return draw()}
  if(k==='help')return help()
  if(k==='flip'){
@@ -354,9 +543,15 @@ function act(k,v){
  if(k==='light'){
  if(!r.started)return
  let seq=r.seq[r.n]
- if(seq[r.entry.length]!==v){r.msg='Conserviamo i simboli già trovati. Provate un’altra luce o rivedete la sequenza.';return draw()}
+ if(seq[r.entry.length]!==v){r.assisted=true;r.msg='Conserviamo i simboli già trovati. Provate un’altra luce o rivedete la sequenza.';return draw()}
  r.entry.push(v);note(v);r.msg='Continuate così.'
  if(r.entry.length===seq.length)return result(true,'Sequenza completa!')
+ return draw()
+ }
+ if(k==='restore'){r.board=initialBulbs();r.msg='';return draw()}
+ if(k==='toggle'){
+ r.board=toggleAt(r.board,v);r.msg=''
+ if(r.board.every(Boolean))return result(true,'Le stelle sono tutte accese!')
  return draw()
  }
  if(k==='gift'){if(!r.entry.includes(v))r.entry.push(v);r.msg='';return draw()}
