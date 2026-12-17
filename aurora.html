@@ -162,6 +162,25 @@ h1{font-size:min(4.5vw,7.3vh)}.intro{gap:.43em}
 @media(max-width:850px){.votes{grid-template-columns:repeat(2,minmax(0,1fr))}.choice{font-size:1em}.rank{flex-wrap:wrap}}
 @media(max-width:600px){.votes{grid-template-columns:1fr}.scores{font-size:.74em}.blitz .question{font-size:1.1em}.blitz .diagram{font-size:1em}.choice{min-height:2.25em}.rank button{padding:.4em}.brand{display:none}header .row{justify-content:center}.hero{height:340px}.stars{letter-spacing:.04em}}
 .switches{display:grid;grid-template-columns:repeat(3,1fr);gap:.25em;width:min(42vh,100%);margin:auto}.switches button{position:relative;font-size:clamp(23px,4.4vh,58px);height:12vh;padding:0;min-height:1.9em}.switches small{position:absolute;top:.25em;left:.45em;font-size:.5em;color:inherit}.switches+div p{margin:.65em 0}
+.letters{display:inline-flex;gap:.3em;vertical-align:middle}.letters i,.choice strong{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;border-radius:.4em;font-style:normal;font-weight:bold}
+.letters i:nth-child(1),.choice:nth-child(1) strong,.abc0{background:#83efda;color:#10243a}
+.letters i:nth-child(2),.choice:nth-child(2) strong,.abc1{background:#ffda75;color:#10243a}
+.letters i:nth-child(3),.choice:nth-child(3) strong,.abc2{background:#ff9eba;color:#10243a}
+.votes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.vote{font-size:1.1em;padding:.6em}.vote button{font-size:1.12em;min-width:3.3em}.vote button:disabled{opacity:.52}
+.votes.code{grid-template-columns:1fr}.code .vote button{font-size:1em;min-width:2.6em}
+.votes.lots .vote{font-size:.92em}.votes.lots .vote button{min-width:2.5em}
+.guide{background:#173853;padding:.8em;margin:.7em 0;border-radius:.7em}.guide p{margin:.5em 0 0}
+.steps{max-width:45em;margin:auto;text-align:left}.steps>div{display:flex;gap:.9em;padding:.7em 0;border-top:1px solid #45647b}.steps em{font-size:1.4em;font-weight:700}
+.ready .actions{margin:.6em 0 .1em}.ready .gold{font-size:1.13em}
+.ready .question{margin:.25em auto .55em}.ready p{margin-top:.12em}
+.brief{background:#153952;padding:.7em 1em;border-radius:.8em;display:flex;align-items:center;gap:1em;flex-wrap:wrap;justify-content:space-between;margin:.65em 0}
+.turnnote{font-size:.84em;color:#a6e8df}.scores .active{box-shadow:0 0 0 2px var(--gold)}
+@media(max-width:1000px){.votes{grid-template-columns:1fr}.vote button{min-width:2.6em}.steps>div{padding:.52em 0}.ready .question{font-size:1.25em}}
+@media(max-width:600px){.vote{font-size:.95em}.steps>div{gap:.45em}.brief{gap:.4em}.ready .actions{margin-bottom:.55em}}
+@media(min-width:1000px){.brief{margin:.25em 0;padding:.28em .8em;font-size:.88em}.scores{margin:.25em auto}.strip{margin:.33em 0}.hero{height:28vh;min-height:9.6em}.map .tile{min-height:8.5vh}} 
+@media(min-width:1000px) and (max-height:740px){.brief{padding:.15em .7em}.hero{height:26vh;min-height:9em}.map .tile{padding:.42em .55em}}
+@media(min-width:851px){.votes:not(.lots):not(.code){grid-template-columns:1fr;margin:.55em auto;max-width:49em;gap:.45em}.votes:not(.lots) .vote{padding:.33em .72em}.votes:not(.lots):not(.code) .vote .row{justify-content:flex-end;gap:.65em}.votes:not(.lots):not(.code) button{min-width:4.7em;min-height:2.35em}.vote button:disabled{opacity:.55}.blitz{padding:.6em 1em}.blitz .question{margin:.28em auto}.blitz .answers{margin-top:.45em}.blitz .diagram{margin:.28em auto}.info{margin-top:.5em;min-height:3.45em;padding:.4em 1em}}
 </style>
 <main><header><button class="brand" data-do="map"><em>✦</em> &nbsp;3A &nbsp; / &nbsp; Fisica <small> · Liceo artistico di Sassari</small></button><div class="row"><button data-do="map">Mappa</button><button data-do="board">Classifica</button><button data-do="rules">Regole</button><button data-do="settings">Regia</button><button data-do="full" aria-label="Schermo intero">⛶</button></div></header><div id="app"></div></main><dialog id="modal"></dialog>
 <script>
@@ -281,7 +300,7 @@ function ranking(edit=false){
  return list.map((i,j)=>'<div class="rank"><strong><em>'+ (1+list.filter(t=>game.scores[t]>game.scores[i]).length)+'°</em>　'+label(i)+'</strong><div class="row">'+(edit?btn('minus','−','',i):'')+'<b>'+game.scores[i]+' pt</b>'+(edit?btn('plus','+','',i):'')+'</div></div>').join('')
 }
 function tally(){
- return '<div class="scores">'+indices().map(i=>'<span class="'+(id>=0&&!flash[id]&&!completed()&&i===game.turn%game.teams?'active':'')+'">'+label(i)+' <b>'+game.scores[i]+'</b></span>').join('')+'</div>'
+ return '<div class="scores">'+indices().map(i=>'<span class="'+(id>=0&&!flash[id]&&!completed()&&i===activeIndex()?'active':'')+'">'+label(i)+' <b>'+game.scores[i]+'</b></span>').join('')+'</div>'
 }
 let draft,finalView=false
 function editor(freshEdit=true){
@@ -331,34 +350,80 @@ function run(){
  let left=Math.max(0,r.left-(performance.now()-stamp))
  $('#secs').textContent=Math.ceil(left/1000)+' s'
  $('#fill').style.width=100*left/r.limit+'%'
+ if(left>0&&left<=10000&&id!==8)$('#secs').textContent='Alzate i foglietti · '+Math.ceil(left/1000)+' s'
  if(!left){halt();r.phase='stop';note(0);draw()}
  },100)
 }
+for(const i of [0,4])flash[i]=quiz[i].map(([q,f,a,k,h,w])=>[q,f,a,k,w])
+flash[8]=safe.map(([q,k,h,w])=>[q,'',[],k,w])
+const abc='<span class="letters"><i>A</i><i>B</i><i>C</i></span>'
+function briefing(start=false){
+ pop('Come si gioca',`<p><b>Prima di iniziare</b> · Una capitana per squadra. Le altre restano al posto. Dopo ogni domanda o turno passa il ruolo a una compagna. Si può anche delegare.</p>
+ <div class="guide"><b>Quiz · una capitana per squadra alla LIM</b><p>Preparate tre foglietti per squadra. ${abc} A verde menta, B giallo, C rosa.</p>
+ <p>Il prof tocca «Scopri la prova». Decidete a bassa voce. Al segnale alzate insieme un solo foglietto. Ogni capitana tocca la lettera nella riga della sua squadra prima dello stop. Il prof svela la soluzione. <em>1 punto per risposta esatta.</em></p></div>
+ <div class="guide"><b>Memory · una capitana per squadra alla LIM</b><p>Tocca solo chi vede la propria squadra evidenziata. Scopre due carte, poi il turno passa automaticamente dopo ${delaySeconds()} secondi. <em>1 punto per coppia.</em> Le capitane restano fino alla fine del tabellone.</p></div>
+ <div class="guide"><b>Prove alla lavagna · una sola capitana</b><p>Si alza la capitana della squadra indicata. Le compagne suggeriscono dal posto, le avversarie preparano la loro soluzione in silenzio. <em>2 punti</em> al primo tentativo, <em>1</em> dopo un errore o un indizio. «Cedi la prova» dà la possibilità di rispondere alla squadra successiva.</p></div>
+ <div class="guide"><b>Finale · bigliettini</b><p>Tutte le squadre scrivono una cifra. Ogni capitana consegna il biglietto al prof, che registra le cifre e svela la soluzione. <em>2 punti per cifra corretta.</em></p></div>
+ <p>Vince chi ha più punti, anche a pari merito. Il prof può correggerli da Classifica. Le tappe rigiocate sono senza punti.</p>${start?btn('begin','Inizia la sfida →','gold'):btn('close','Chiudi','mint')}`)
+}
+function briefingCard(title,rows,action,points){
+ return `<section class="task panel ready"><div class="tag">${r.practice?'Allenamento':points}</div><h2 class="question">${title}</h2><div class="steps">${rows.map(([t,d],i)=>'<div><em>'+(i+1)+'</em><div><b>'+t+'</b><p>'+d+'</p></div></div>').join('')}</div><div class="actions">${action}</div></section>`
+}
+function prepare(){
+ let button=btn('go','Scopri la prova →','gold')
+ if(flash[id]){
+ let sec=game.speed?game.speed+' secondi':'tempo libero'
+ if(id===8)return briefingCard('Preparate carta e penna',[
+ ['Squadre al posto','Risolvete insieme e scrivete una sola cifra sul biglietto.'],
+ ['Capitane','Portate il biglietto al prof, poi tornate al posto.'],
+ ['Docente','Avvia la prova. Inserisci ogni cifra nella riga giusta, poi svela la soluzione.']],button,'2 punti · '+sec)
+ return briefingCard(game.teams===1?'Capitana alla LIM':game.teams===2?'Le due capitane alla LIM':'Una capitana per squadra alla LIM',[
+ ['Capitane','Guardate il foglietto della vostra squadra. Una alla volta, toccate la stessa lettera accanto al vostro nome.'],
+ ['Compagne al posto','Decidete a bassa voce. Al segnale del prof alzate insieme un solo foglietto. '+abc],
+ ['Docente',game.speed?'Premi «Scopri la prova». Dai il segnale quando restano 10 secondi, poi premi «Svela e assegna».':'Premi «Scopri la prova». Dai il segnale e aspetta le scelte, poi premi «Svela e assegna».']],button,'1 punto · '+sec)
+ }
+ if(pairs[id])return briefingCard('Capitane alla LIM per il memory',[
+ ['Inizia '+label(activeIndex()),'Scopri due carte. Le compagne possono suggerire i numeri dal posto.'],
+ ['Cambio automatico','Dopo '+delaySeconds()+' secondi tocca alla squadra indicata, anche se avete trovato una coppia.'],
+ ['Docente','Avvia il tabellone. Lascia le stesse capitane alla LIM per tutto il memory.']],btn('showTask','Scopri le carte →','gold'),'1 punto per coppia')
+ let tip=routes[id]?'Tocca la griglia e poi «Verifica».':id===3?'Tocca «Mostra le luci», osserva e ripeti la sequenza.':r.n?'Tocca le stelle per accenderle tutte.':'Tocca i simboli nell’ordine giusto e premi «Verifica».'
+ return briefingCard('Si alza solo la capitana di <em>'+label(activeIndex())+'</em>',[
+ ['Capitana alla LIM',tip],
+ ['Compagne al posto','Aiutate la capitana. '+(game.teams>1?'Le altre squadre pensano in silenzio.':'')],
+ ['Docente','Scopri la prova. Dopo la soluzione premi Avanti e fai cambiare capitana.']],btn('showTask','Scopri la prova →','gold'),'2 punti · 1 dopo un aiuto')
+}
 function burst(){
- let [q,diagram,answers,key,why]=flash[id][r.n]
- let revealed=r.ok,ready=!r.phase
- if(ready)return '<div class="panel task"><div class="tag">Tutte insieme · '+(game.speed?game.speed+' secondi':'Tempo libero')+'</div><h2 class="question">Foglietti A, B e C pronti?</h2><p>Al segnale alzate una sola lettera per squadra.<br>Il docente registra le risposte e svela la soluzione.</p><div class="actions">'+btn('go','Scopri la prova →','gold')+btn('settings','Cambia tempo')+'</div></div>'
+ let [q,diagram,answers,key,why]=flash[id][r.n],end=r.ok,code=id===8
+ if(!r.phase)return prepare()
+ let locked=!code&&r.phase==='stop'||r.phase==='paused'
  let voted=indices().filter(i=>Number.isInteger(r.votes[i])).length
+ let status=end?'Soluzione':r.phase==='paused'?'Pausa':r.phase==='stop'?(code?'Consegnate i biglietti':'Stop · risposte chiuse'):r.limit?Math.ceil(r.left/1000)+' s':'Tempo libero'
  return `<section class="task panel blitz">
- <div class="between"><strong id="secs">${revealed?'Soluzione':r.phase==='stop'?'Tempo! Alzate le lettere':r.phase==='paused'?'Pausa':r.limit?Math.ceil(r.left/1000)+' s':'Tempo libero'}</strong>
- ${!revealed&&r.limit&&r.phase!=='stop'?btn('pause',r.phase==='paused'?'Riprendi':'Pausa'):''}</div>
+ <div class="between"><strong id="secs">${status}</strong>
+ ${!end&&r.limit&&r.phase!=='stop'?btn('pause',r.phase==='paused'?'Riprendi':'Pausa'):!end&&r.phase==='stop'&&!code?btn('extra','+ 10 s'):''}</div>
  <div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div>
  <h3 class="question">${q}</h3>${diagram?'<div class="diagram">'+diagram+'</div>':''}
- <div class="answers">${answers.map((a,j)=>'<div class="choice '+(revealed&&key===j?'sel':'')+'"><strong>'+('ABC'[j])+'</strong> '+a+'</div>').join('')}</div>
+ ${code?slots(3,safe.map((a,j)=>j<r.n+Number(end)?a[1]:'·')):'<div class="answers">'+answers.map((a,j)=>'<div class="choice '+(end&&key===j?'sel':'')+'"><strong>'+('ABC'[j])+'</strong> '+a+'</div>').join('')+'</div>'}
  </section>
- <div class="votes">${indices().map(i=>'<div class="vote"><strong>'+label(i)+'</strong><div class="row">'+(revealed?(r.votes[i]===key?'<b>✓ '+('ABC'[key])+(r.practice?'':' · +2')+'</b>':r.votes[i]==null?'Passo':'Scelta '+('ABC'[r.votes[i]])):r.votes[i]!=null?btn('clearVote','✓ Cambia','',i):many(3,j=>btn('vote','ABC'[j],'',i*3+j)))+'</div></div>').join('')}</div>
- <div class="info between ${revealed?'correct':''}"><div>${revealed?why:voted+' / '+game.teams+' risposte · Puoi registrarle anche dopo lo stop.'}</div>${revealed?btn('next',r.n===7?'Accendi la stella ★':'Prossima →','gold'):btn('revealAll','Svela e assegna','gold')}</div>`
+ <div class="votes ${game.teams>2?'lots':''} ${code?'code':''}">${indices().map(i=>{
+ let v=r.votes[i],display=j=>code?j:'ABC'[j]
+ let controls=end?(v===key?'<b>✓ '+display(key)+(r.practice?'':code?' · +2':' · +1')+'</b>':v==null?'Passo':'Scelta '+display(v)):v!=null?btn('clearVote','✓ Cambia','',i,locked):many(code?10:3,j=>btn('vote',display(j),code?'':'abc'+j,i*10+j,locked))
+ return '<div class="vote"><strong>'+label(i)+'</strong><div class="row">'+controls+'</div></div>'
+ }).join('')}</div>
+ <div class="info between ${end?'correct':''}"><div>${end?why:code?'Prof · inserisci la cifra di ogni biglietto.':locked?'Risposte bloccate.':voted===game.teams?'Tutte le risposte sono pronte.':'Capitane · toccate la lettera nella vostra riga.'}</div>${end?btn('next',r.n+1===count()?'Accendi la stella ★':'Cambio capitana →','gold'):btn('revealAll','Prof · Svela e assegna','gold')}</div>`
 }
 function disclose(){
  if(r.ok)return
  halt();r.phase='solved';r.ok=true
- if(!r.practice)indices().forEach(i=>{if(r.votes[i]===flash[id][r.n][3])game.scores[i]+=2})
+ if(!r.practice)indices().forEach(i=>{if(r.votes[i]===flash[id][r.n][3])game.scores[i]+=id===8?2:1})
  note(3);draw()
 }
 function burstAction(k,v){
  if(k==='go'&&!r.phase){r.limit=game.speed*1000;r.left=r.limit;r.phase='live';r.votes=[];draw()}
  if(k==='pause'){if(r.phase==='paused'){r.phase='live';draw()}else pause()}
- if(k==='vote'&&!r.ok){r.votes[Math.floor(v/3)]=v%3;draw()}
+ if(k==='extra'&&r.phase==='stop'&&!r.ok){r.left=r.limit=10000;r.phase='live';draw();return}
+ if((k==='vote'||k==='clearVote')&&(r.phase==='paused'||r.phase==='stop'&&id!==8))return
+ if(k==='vote'&&!r.ok){r.votes[Math.floor(v/10)]=v%10;draw()}
  if(k==='clearVote'&&!r.ok){r.votes[v]=null;draw()}
  if(k==='revealAll'&&!r.ok){
  if(indices().some(i=>r.votes[i]==null)){pause();pop('Mancano risposte','<p>Le squadre senza risposta passano questa prova. Vuoi procedere?</p>'+btn('confirmReveal','Svela comunque','gold'))}
@@ -367,10 +432,10 @@ function burstAction(k,v){
  if(k==='confirmReveal'){modal.close();disclose()}
 }
 
-const fresh=n=>({teams:n,labels:names.slice(),icons:[0,1,2,3,4,5],scores:Array(6).fill(0),speed:25,turn:0,levels:{},done:[],sound:false})
-let game=fresh(3),id=-1,r,playing=false,token=0,ctx
-try{let old=JSON.parse(localStorage.getItem('aurora3A_race2'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
-function save(){try{localStorage.setItem('aurora3A_race2',JSON.stringify(game))}catch{}}
+const fresh=n=>({teams:n,labels:names.slice(),icons:[0,1,2,3,4,5],scores:Array(6).fill(0),speed:40,turn:0,memTurn:0,levels:{},done:[],sound:false})
+let game=fresh(2),id=-1,r,playing=false,token=0,ctx
+try{let old=JSON.parse(localStorage.getItem('aurora3A_capitane'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
+function save(){try{localStorage.setItem('aurora3A_capitane',JSON.stringify(game))}catch{}}
 function note(k=0){if(!game.sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let a=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=[392,494,587,784][k];a.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);a.start();a.stop(ctx.currentTime+.55)}catch{}}
 function pop(title,body){pause();clearTimeout(memoryTimer);modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
 let memoryTimer
@@ -386,25 +451,23 @@ function armMemory(){
 document.addEventListener('visibilitychange',armMemory)
 modal.addEventListener('close',armMemory)
 function stop(){halt();clearTimeout(memoryTimer);playing=false;token++}
-const team=()=>flash[id]?'Tutte insieme':game.teams===1?label(0):'Turno · '+label(game.turn%game.teams)
+const activeIndex=()=>(pairs[id]?game.memTurn:game.turn)%game.teams
+const team=()=>flash[id]?(id===8?'Biglietti al prof':'Capitane alla LIM'):game.teams===1?label(0):'Turno · '+label(activeIndex())
 const stars=()=>'<span class="stars"><em>'+ '★'.repeat(game.done.length)+'</em>'+'☆'.repeat(12-game.done.length)+'</span>'
 const missing=()=>order.find(i=>!game.done.includes(i))??-1
 function map(){finalView=false;
  stop();id=-1;r=null;save();window.scrollTo(0,0)
- app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>12 tappe · 24 sfide lampo · 1 faro da accendere</p></div>${btn('secret','','rein')}</section>
- <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/12</strong></div><div class="row">${btn('setup',game.teams===1?'Modifica squadra':game.teams+' squadre · Modifica')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Continua →':'Come si gioca →','gold')}</div></div>
- ${tally()}<div class="map">${order.map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(k+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${types[i]}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
- <div class="between strip"><span class="small">Scegliete una tappa. Potete cambiare ordine o fermarvi quando volete.</span>${btn('finish','Finale e classifica')}</div>`
+ app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>Fisica, logica e memoria · Gara a squadre</p></div>${btn('secret','','rein')}</section>
+ <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/12</strong></div><div class="row">${btn('setup','Squadre e nomi')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Riprendi la gara →':'Inizia la sfida →','gold')}</div></div>
+ <div class="brief"><div><b>Prima di partire</b> · Una capitana e tre foglietti per squadra　${abc}</div>${btn('rules','Mostra le regole')}</div>${tally()}<div class="map">${order.map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(k+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Biglietti al prof':flash[i]?flash[i].length+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
+ <div class="between strip"><span class="small">Seguite le tappe in ordine oppure toccatene una a scelta.</span>${btn('finish','Finale e classifica')}</div>`
  $('.rein').setAttribute('aria-label','Una sorpresa della renna')
 }
-function rules(start=false){pop('La gara della 3A',`<p><b>Tappe viola · tutte insieme.</b> Preparate tre foglietti A, B, C per squadra. Al segnale alzate la risposta. Il docente tocca una lettera per squadra, poi «Svela e assegna». Ogni risposta corretta vale <em>2 punti</em>. Il tempo serve per decidere, poi si possono ancora registrare le scelte.</p>
-<p><b>Alla LIM · a turno.</b> Cambiate portavoce dopo ogni prova. Si può andare in coppia o suggerire dal posto. Risposta corretta al primo tentativo <em>2 punti</em>, dopo un errore o un indizio <em>1 punto</em>. «Passa il turno» cede la prova alla squadra seguente.</p>
-<p><b>Memory.</b> Ogni coppia vale <em>1 punto</em>. Dopo ${delaySeconds()} secondi le carte diverse si ricoprono, le coppie restano visibili e il turno passa automaticamente.</p>
-<p><b>Finale.</b> Vince chi ha più punti, anche a pari merito. Ogni tappa completata accende una stella comune. Rigiocare una tappa è allenamento senza punti.</p>${start?btn('begin','Via alla gara →','gold'):btn('close','Va bene','mint')}`)}
+function rules(start=false){briefing(start)}
 function settings(){pop('Regia · docente',`<div class="actions">${btn('setup','Squadre e nomi')}${btn('board','Classifica e punti')}</div>
-<p><b>Sfide lampo · tempo dalla prossima domanda</b></p><div class="row">${[15,25,40,60,0].map(t=>btn('speed',t?t+' s':'Libero',game.speed===t?'sel':'',t)).join('')}</div>
+<p><b>Quiz e finale · tempo dalla prossima prova</b></p><div class="row">${[15,25,40,60,0].map(t=>btn('speed',t?t+' s':'Libero',game.speed===t?'sel':'',t)).join('')}</div>
 <p><b>Memory · tempo per leggere le due carte</b></p><div class="row">${[2,3,5,8].map(t=>btn('delay',t+' s',delaySeconds()===t?'sel':'',t)).join('')}</div>
-<p><b>Un’ora di gioco</b><br>5 min · squadre e regole.<br>40–45 min · alternate le tappe viola alle prove alla LIM. Per un percorso più breve provate 1, 2, 3, 4, 5, 7, 9 e 12.<br>5 min · «Finale e classifica» dalla mappa. Potete saltare tappe e tornare più tardi.</p>
+<p><b>Un’ora di gioco</b><br>5 min · squadre e regole.<br>40–45 min · seguite le indicazioni prima di ogni prova. Per un percorso più breve provate 1, 2, 3, 4, 5, 7, 9 e 12.<br>5 min · «Finale e classifica» dalla mappa. Potete saltare tappe e tornare più tardi.</p>
 <p>I progressi restano nel browser se il salvataggio locale è disponibile. Nessun nome richiesto.</p><div class="row">${btn('sound',game.sound?'Audio attivo':'Audio spento')}${btn('reset','Nuova partita')}</div>`)}
 function init(i){
  let x={n:0,msg:'',ok:false,entry:[],xy:null}
@@ -415,12 +478,13 @@ function init(i){
 function openLevel(i){
  stop();finalView=false;id=i;r=game.levels[id]||(game.levels[id]=init(id));if(r.phase==="live")r.phase="paused";window.scrollTo(0,0);draw()
 }
-const count=()=>flash[id]?8:pairs[id]?6:3
+const count=()=>flash[id]?flash[id].length:pairs[id]?6:3
 const completed=()=>r.n>=count()
 const items=['Stella','Cuore','Luna','Neve'],icons=['★','♥','☾','❄']
 function state(){
- if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again','Allenamento')}${btn('continue',missing()<0?'Gran finale →':'Prossima tappa →','gold')}</div></div>`
+ if(completed())return `<div class="panel task"><div style="font-size:4em;color:#ffda75">✦</div><h2>Stella accesa!</h2><p class="question">${stages[id]}</p>${stars()}<div class="actions">${btn('map','Mappa')}${btn('again','Allenamento')}${btn('continue',missing()<0?'Gran finale →':'Avanti · '+stages[missing()]+' →','gold')}</div></div>`
  if(flash[id])return burst()
+ if(!r.shown)return prepare()
  if(quiz[id]){let [q,f,a,k]=quiz[id][r.n];return `<section class="panel task"><div class="tag">Confrontatevi e scegliete</div><h3 class="question">${q}</h3>${f?'<div class="diagram">'+f+'</div>':''}<div class="answers">${a.map((v,j)=>btn('ans','<i>'+'ABC'[j]+'</i>'+v,r.ok&&j===k?'mint':'',j,r.ok)).join('')}</div></section>`}
  if(pairs[id])return `<p class="sub">${id===1?'Abbinate ciascun concetto alla sua descrizione.':'Unite ogni operazione al risultato. Per due forze cercate la somma.'} &nbsp; <b>${r.n} / 6 coppie</b></p><div class="deck">${r.cards.map((v,j)=>{
  let matched=r.found.includes(j),up=matched||r.flip.includes(j)
@@ -452,16 +516,16 @@ function grid(){
 function draw(){
  halt();save()
  let pair=pairs[id],end=completed(),two=pair&&r.flip.length===2,advance=r.ok||two
- app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · ":""}Tappa ${order.indexOf(id)+1} / 12 ${!end&&!pair&&id!==6?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
- ${end||flash[id]?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Scegliete due carte. Potete ricordare i numeri insieme.':id===3?'Nessun limite di tempo. Rivedete le luci quando volete.':'Potete chiedere aiuto alle altre squadre.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+btn('pass','Passa il turno','','',playing||game.teams===1)}</div></div>`}
- <div class="between strip">${btn('map','← Mappa')}${tally()}${btn('jump','Altra tappa →')}</div>`
+ app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · ":""}Tappa ${order.indexOf(id)+1} / 12 ${!end&&!pair?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
+ ${end||flash[id]||!r.shown?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Solo la capitana di '+label(activeIndex())+' tocca due carte.':'Alla LIM solo la capitana di '+label(activeIndex())+'. Le compagne suggeriscono dal posto.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+(pair?'':btn('pass','Cedi la prova','','',playing||game.teams===1))}</div></div>`}
+ <div class="between strip">${btn('map','← Mappa')}${tally()}${btn('jump','Salta tappa →')}</div>`
  armMemory();run()
 }
 function result(ok,why){
  if(!ok)r.assisted=true
  if(ok&&!r.practice){
  let pts=pairs[id]||r.assisted?1:2
- game.scores[game.turn%game.teams]+=pts
+ game.scores[activeIndex()]+=pts
  why='<em>+'+pts+' pt</em> · '+why
  }
  r.ok=ok;r.msg=(ok?'<b>Ci siamo! </b>':'<span class="hint">Un indizio · </span>')+why;if(ok)note(3);draw()}
@@ -515,16 +579,17 @@ function act(k,v){
  if(k==='jump'){for(let i=1;i<12;i++){let j=order[(order.indexOf(id)+i)%12];if(!game.done.includes(j))return openLevel(j)}return map()}
  if(k==='again'){game.levels[id]={...init(id),practice:true};return openLevel(id)}
  if(playing||completed())return
+ if(k==='showTask'){r.shown=true;return draw()}
  if(k==='next'){
  if(!r.ok&&!(pairs[id]&&r.flip.length===2))return
  if(r.ok){r.n++;if(pairs[id])r.found.push(...r.flip)}
- if(!flash[id]&&!r.practice)game.turn++;r.assisted=false;r.board=null;r.phase=null;r.votes=[];r.ok=false;r.entry=[];r.flip=[];r.xy=null;r.msg='';r.started=false
+ if(pairs[id])game.memTurn++;else if(!flash[id])game.turn++;r.shown=!!pairs[id];r.assisted=false;r.board=null;r.phase=null;r.votes=[];r.ok=false;r.entry=[];r.flip=[];r.xy=null;r.msg='';r.started=false
  if(completed()&&!game.done.includes(id)){game.done.push(id);note(3)}
  window.scrollTo(0,0);return draw()
  }
  if(r.ok)return
  if(flash[id])return burstAction(k,v)
- if(k==='pass'){game.turn++;r.msg='Potete continuare insieme.';return draw()}
+ if(k==='pass'){if(pairs[id])game.memTurn++;else game.turn++;r.shown=false;r.msg='';return draw()}
  if(k==='help')return help()
  if(k==='flip'){
  if(r.flip.length>=2||r.flip.includes(v)||r.found.includes(v))return
