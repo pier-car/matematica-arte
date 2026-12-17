@@ -398,7 +398,7 @@ function clockText(){
  if(r.phase==='confirm')return 'Correzione tra '+n+' s'
  if(r.phase==='solved')return 'Soluzione'
  if(r.phase==='live'&&r.left<=10000)return 'Ultimi '+n+' s'
- return 'Consultatevi · '+n+' s'
+ return 'Risposte aperte · '+n+' s'
 }
 function run(){
  if(!r||completed()||r.hold||!timed()||modal.open||document.hidden)return
@@ -515,8 +515,8 @@ function nextLabel(){
  return r.limit&&!r.hold?'<small id="autoNext">Avanti tra '+Math.ceil(r.left/1000)+' s</small>':''
 }
 function briefing(){
- pop('Regole della gara',`<p><b>Al banco</b> · Una capitana per squadra. Si consulta con le compagne e si alza solo per inserire la risposta alla LIM o consegnare un foglietto.</p>
- <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Discutete a bassa voce. La capitana tocca A, B o C nella propria riga, poi si risiede. Le scelte restano coperte. Dopo l’ultima risposta avete 3 secondi per correggere. Allo stop si corregge comunque. La domanda successiva parte da sola.</p></div>
+ pop('Regole della gara',`<p><b>Al banco</b> · Una capitana per squadra. Si consulta con le compagne e si alza solo per rispondere alla LIM. La carta serve soltanto per le Olimpiadi.</p>
+ <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Dopo l’ultima risposta avete 3 secondi per correggere. Allo stop si corregge comunque. La domanda successiva parte da sola.</p></div>
  <div class="guide"><b>Olimpiadi di logica · biglietti</b><p>Scrivete soluzione e ragionamento. La capitana consegna il biglietto al prof. Se è sbagliato, tornate al banco e riprovate. Il prof tocca «Risolto» solo per le risposte corrette. In ordine di arrivo, 3 punti alla prima, 2 alla seconda e 1 alle altre.</p></div>
  <div class="guide"><b>Memory e prove alla LIM</b><p>Solo la squadra indicata tocca la lavagna. Nel memory scoprite due carte per turno. Ogni coppia vale 1 punto. Nelle altre prove guadagnate 2 punti, oppure 1 dopo un errore o un indizio. Potete cedere la prova.</p></div>
  <p><b>Codice finale</b> · Come nei quiz, la capitana inserisce una cifra. Vale 2 punti. Le tappe rigiocate sono senza punti.</p>${btn('close','Chiudi','mint')}`)
@@ -538,7 +538,7 @@ function burst(){
  let controls=end?(v===key?'<b>✓ '+display(key)+(r.practice?'':code?' · +2':' · +1')+'</b>':v==null?'Passo':'Scelta '+display(v)):v!=null?btn('clearVote','✓ Cambia','',i,locked):many(code?10:3,j=>btn('vote',display(j),code?'':'abc'+j,i*10+j,locked))
  return '<div class="vote"><strong>'+label(i)+'</strong><div class="row">'+controls+'</div></div>'
  }).join('')}</div>
- <div class="info between ${end?'correct':''}"><div>${end?why:r.phase==='confirm'?'Risposte registrate. Potete ancora correggere.':r.hold?'Pausa':code?'Confrontatevi al banco. La capitana inserisce la cifra.':'Decidete al banco. La capitana si alza e tocca la lettera della squadra.'}</div>${end?nextTools():r.phase==='confirm'?'':r.limit?btn('extra','+ 10 s'):btn('expire','Stop')}</div>`
+ <div class="info between ${end?'correct':''}"><div>${end?why:r.phase==='confirm'?'Risposte registrate. Potete ancora correggere.':r.hold?'Pausa':code?'Potete già rispondere. La capitana tocca la cifra nella propria riga.':'Risposte aperte da subito. Decidete al banco, poi la capitana tocca A, B o C.'}</div>${end?nextTools():r.phase==='confirm'?'':r.limit?btn('extra','+ 10 s'):btn('expire','Stop')}</div>`
 }
 function disclose(){
  if(r.ok)return
@@ -586,7 +586,7 @@ function map(){finalView=false;
  stop();id=-1;r=null;save();window.scrollTo(0,0)
  app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>Fisica, logica e memoria · Gara a squadre</p></div>${btn('secret','','rein')}</section>
  <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/13</strong></div><div class="row">${btn('setup','Squadre e nomi')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Riprendi la gara →':'Inizia la sfida →','gold')}</div></div>
- <div class="brief"><div><b>Prima di partire</b> · Decidete al banco. La capitana si alza solo per rispondere.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Cifre alla LIM':flash[i]?flash[i].length+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
+ <div class="brief"><div><b>Prima di partire</b> · Decidete al banco. Le risposte sono aperte da subito.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Cifre alla LIM':flash[i]?flash[i].length+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
  <div class="between strip mobileLinks">${btn('open','12 · Olimpiadi di logica','gold',12)}${btn('finish','Finale e classifica')}</div>`
  side();$('.rein').setAttribute('aria-label','Una sorpresa della renna')
 }
@@ -604,8 +604,8 @@ function init(i){
  return x
 }
 function openLevel(i){
- stop();finalView=false;id=i;r=game.levels[id]||(game.levels[id]=init(id));if(r.phase==='paused'){r.phase='live';r.hold=true}
- if(timed())r.hold=true;launch();window.scrollTo(0,0);draw()
+ stop();finalView=false;id=i;r=game.levels[id]||(game.levels[id]=init(id));if(r.phase==='paused')r.phase='live';
+ r.hold=false;launch();window.scrollTo(0,0);draw()
 }
 const count=()=>id===12?6:flash[id]?flash[id].length:pairs[id]?6:3
 const completed=()=>r.n>=count()
