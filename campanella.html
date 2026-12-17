@@ -21,10 +21,20 @@ header{padding:.44em 0}.home{margin-top:.65em}.home .panel{padding:.8em}.hero ar
 @media(min-width:851px) and (max-height:800px){.hero article{padding:1.35em 3%}.panel.stack{gap:.4em}.layout footer{margin:.4em 0}.board .stack{font-size:.89em}.board .keys button{padding:.18em}.layout .panel:has(.art .show) .art .gift svg{max-height:8vh}}
 @media(min-width:851px){.hero>svg{width:58%;mask-image:linear-gradient(90deg,transparent 0%,black 18%)}.hero article{background:linear-gradient(90deg,#112f43 66%,transparent)}.hero p{max-width:70%}.layout footer{margin-bottom:0}.layout .panel:has(.board){gap:.34em}.layout .panel:has(.board) .bar button{padding:.33em .72em}}
 @keyframes wink{0%,91%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.08)}}.wink{transform-origin:center;transform-box:fill-box;animation:wink 6s infinite}
+.mirror{display:grid;grid-template-columns:55% 1fr;gap:1em;align-items:center}.mosaic{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:8/7;width:min(100%,65vh);gap:4px;margin:auto;background:linear-gradient(90deg,transparent 49.7%,#ffcf77 49.7% 50.3%,transparent 50.3%)}.mosaic>*{min-width:0;min-height:0;padding:0;display:grid;place-items:center;font-size:1.55em;border-radius:20%;border:2px solid #678799}.mosaic i{border:none}.mosaic button:disabled{opacity:1}.mosaic .guidecell{border-style:dashed}.mirror .row button{padding:.44em .64em}.mirror .stack{font-size:.94em}
+#sheet{display:none}.quads{display:grid;grid-template-columns:1fr 1fr;gap:.35em}.quads div{text-align:center;border-radius:.5em;padding:.6em}table{width:100%;text-align:right;font-size:.86em}td:first-child,th:first-child{text-align:left}td{border-bottom:1px solid #345363;padding:.28em}
+.fox,.chime{width:3.1em;background:none;padding:0;border:none}.chime{width:2em}.lid,.blink .eye{opacity:0}.blink .lid{opacity:1}#visitor{pointer-events:auto;cursor:pointer;animation-duration:10s}
+.home .row button[data-a^="count"]{padding:.3em .65em;min-width:42px}.home select{padding:.35em}.home .team{margin-top:.3em}.hero article{padding-top:1.25em;padding-bottom:1.25em}.home .panel{padding:.7em}
+@media(min-width:851px){.hero p{margin:.65em 0;max-width:72%}.home input{padding:.34em .7em}.hero h1{font-size:4.05em}.hero .gold{font-size:1em}.home{margin-top:.5em}.home .panel{font-size:.95em}.home .team input{min-height:42px}.score{padding:.58em .4em}}
+@media(max-width:850px){.mirror{grid-template-columns:1fr}.mosaic{gap:2px}.fox{width:3em}header small{display:none}}
+@media(max-width:620px){.hero article{padding-bottom:53vw}.hero p{font-size:.95em}.hero button{font-size:.95em}.mosaic>*{font-size:1.1em}}
+@media print{body>*:not(#sheet){display:none!important}body{background:white;color:black}#sheet{display:block;text-align:center;padding:1cm}#sheet .mosaic{width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}#sheet .mosaic>*{font-size:20pt}}
+
+@media(min-width:851px){header{padding:.32em 0}.home .team{margin-top:.21em}}
 </style>
-<header></header><main></main><dialog></dialog><div id="effects"></div>
+<div id="sheet"></div><header></header><main></main><dialog></dialog><div id="effects"></div>
 <script>
-const $=q=>document.querySelector(q),D=$('dialog'),M=$('main'),key='campanella3A_v1',colors=['#ff8577','#8fe8ce','#ffd37e','#a6cafe'],marks=['✦','◆','●','▲'],titles=['Le etichette scambiate','Il villaggio dei dettagli','I rintocchi','La rotta della slitta','La finestra della torre','I pacchi misteriosi','La cassaforte'],minutes=[7,6,7,6,7,5,7]
+const $=q=>document.querySelector(q),D=$('dialog'),M=$('main'),key='campanella3A_v2',colors=['#ff8577','#8fe8ce','#ffd37e','#a6cafe'],marks=['✦','◆','●','▲'],titles=['Le etichette scambiate','Il villaggio dei dettagli','I rintocchi','La rotta della slitta','La finestra della torre','I pacchi misteriosi','La cassaforte'],minutes=[7,6,7,6,7,5,7]
 const fresh=()=>({s:-1,n:3,names:['Comete','Abeti','Stelle','Fiocchi'],pts:[0,0,0,0],p:{},done:[],start:0,bonus:false,opened:false})
 let g=fresh(),busy=false,drag=null,feedback='',sound
 try{g=JSON.parse(localStorage.getItem(key))||g}catch{}
@@ -47,25 +57,116 @@ ${final?at(425,231,.61,bell):'<text x="425" y="252" fill="#ffe5a0" text-anchor="
 ${at(83,423,1.96,pine)}${change?'':at(83,162,.75,'<path fill="#ffcf56" d="M0-38L10-10L40-10L16 8L24 36L0 19L-24 36L-16 8L-40-10L-10-10Z"/>')}
 ${at(703,390,1,`<circle r="50" fill="#fff"/><circle cy="-67" r="36" fill="#fff"/><path fill="#153249" d="M-38-88H38V-98H23V-133H-23V-98H-38Z"/><path d="M-29-39H30M12-39L24 4" stroke="${change?'#2989c1':'#ed4d41'}" stroke-width="16"/><circle cx="-16" cy="-72" r="4"/><circle cx="6" cy="-72" r="4"/><path fill="#ef8628" d="M-8-66L-46-58L-8-56Z"/>`)}
 ${at(213,410,.83,gift(1))}${change?'':at(295,425,.7,gift(0))}
-${at(530,409,.85,`<path fill="#1b2b3a" d="M-38-67L-12-52H13L38-67V-25Q36-9 24-6L35 35H-35L-24-6Q-39-11-38-25Z"/><path stroke="#1b2b3a" stroke-width="12" d="M19 30Q75 29 60-10" fill="none"/><circle cx="-16" cy="-31" r="5" fill="#ffe477"/><circle class="wink" cx="16" cy="-31" r="5" fill="#ffe477"/><path stroke="#f686af" stroke-width="10" d="M-25-3H25"/>`)}
+${at(530,409,.85,`<g data-cat="1" style="cursor:pointer"><path fill="#1b2b3a" d="M-38-67L-12-52H13L38-67V-25Q36-9 24-6L35 35H-35L-24-6Q-39-11-38-25Z"/><path stroke="#1b2b3a" stroke-width="12" d="M19 30Q75 29 60-10" fill="none"/><circle cx="-16" cy="-31" r="5" fill="#ffe477"/><circle class="wink" cx="16" cy="-31" r="5" fill="#ffe477"/><path stroke="#f686af" stroke-width="10" d="M-25-3H25"/><rect x="-45" y="-70" width="100" height="115" fill="transparent"/></g>`)}
 ${final?arr(17,i=>`<circle cx="${i*50}" cy="${80+40*Math.sin(i)}" r="7" fill="${colors[i%4]}"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" begin="${i/10}s" repeatCount="indefinite"/></circle>`):''}`,800,480,'preserveAspectRatio="xMidYMid slice"')}
 
 const puzzles=[
 ['Le tre scatole contengono, in un ordine da scoprire, solo caramelle, solo cioccolatini e un assortimento misto. Tutte le etichette sono sbagliate. Potete pescare un solo dolcetto, senza guardare. Da quale scatola? Spiegate come sistemare tutte le etichette.','Quale scatola contiene sicuramente un solo tipo di dolcetto?','Partite da «Misti». Se esce una caramella, dove possono stare i cioccolatini?','Pescate da Misti. Se esce una caramella, lì ci sono solo caramelle. La scatola «Cioccolatini» deve essere mista, quindi l’altra contiene solo cioccolatini. Se esce un cioccolatino, scambiate i due gusti.'],
-['Un vecchio orologio impiega 9 secondi dal primo al quarto rintocco. I colpi sono regolari. Quanti secondi passano dal primo al settimo rintocco? Disegnate la linea del tempo.','Segnate quattro punti. Quanti spazi ci sono tra loro?','Il primo colpo è all’istante zero. Dividete i 9 secondi in tre intervalli uguali.','18 secondi. Tra quattro colpi ci sono tre intervalli da 3 secondi. Tra sette colpi ci sono sei intervalli. Quindi 6 × 3 = 18.'],
-['Quanti quadrati di qualsiasi dimensione si possono tracciare seguendo solo i bordi dei vetri? Sul biglietto scrivete anche come li avete contati.','C’è un quadrato che contiene tutti gli altri.','Contate separatamente quelli con lato di 1, 2 e 3 vetri. Dove può iniziare un quadrato 2 × 2?','14 quadrati. Ci sono 9 vetri singoli, 4 quadrati di lato due e 1 finestra intera.']]
+['Due campane partono insieme e continuano a ritmo regolare. La prima impiega 9 s per 4 colpi, la seconda 4 s per 3 colpi, dal primo all’ultimo. Quando suonano insieme per la quarta volta? Quanti istanti distinti di suono ci sono stati, inclusi inizio e fine?','Quattro colpi delimitano tre intervalli. Disegnate due linee del tempo a partire da zero.','Segnate i multipli di 3 e di 2. Quando le due campane coincidono contate un solo istante.','18 secondi e 13 istanti. Le campane suonano ogni 3 e 2 secondi. Coincidono a 0, 6, 12 e 18 s. Ai 7 + 10 colpi togliamo 4 coincidenze.'],
+['Si è staccato un listello della finestra. Quanti quadrati di ogni dimensione hanno ancora il bordo completo? Contate solo i tratti disegnati e motivate il totale per dimensione.','Partite dal numero di quadrati di una griglia intatta. Quali perdono parte del bordo?','Il listello mancante tocca due quadrati piccoli. Verificate anche i quattro quadrati di lato due.','10 quadrati. Restano 7 piccoli, 2 di lato due nella parte alta e 1 grande. Il listello mancante è interno ai due medi superiori, sul bordo degli altri due.']]
 const spots=[[642,91,78],[460,34,49],[425,310,39],[83,162,43],[706,361,51],[295,422,47]]
+const order=[0,1,2,3,8,4,5,6],next=s=>order[order.indexOf(s)+1],prev=s=>order[order.indexOf(s)-1]??-1
+titles[8]='La vetrata di Natale';minutes[8]=6;minutes[3]=9;minutes[5]=3
+function setup(){g.present??=9;g.eggs??=[];g.stats??=order.map(()=>({t:0,q:[0,0,0,0]}));g.shots??=0;g.flights??=0;g.codes??=0;g.paints??=0;g.sights??=0}
+setup()
+let stamp=performance.now(),running=!document.hidden
+function meter(){
+let now=performance.now(),ix=order.indexOf(g.s)
+if(ix>=0&&running&&!g.opened)g.stats[ix].t+=now-stamp
+stamp=now
+}
+document.addEventListener('visibilitychange',()=>{meter();running=!document.hidden;save()})
+window.addEventListener('pagehide',()=>{meter();save()})
+setInterval(()=>{if(g.start&&!g.opened){meter();save()}},5000)
+function hit(e){
+let j=order.indexOf(g.s)
+if(j<0||g.opened||!e.isTrusted||e.button!==0)return
+g.stats[j].q[(e.clientY>=innerHeight/2?2:0)+(e.clientX>=innerWidth/2?1:0)]++
+}
+document.addEventListener('pointerdown',hit,true)
+const sum=a=>a.reduce((x,y)=>x+y,0),dur=ms=>Math.floor(ms/60000)+'′ '+String(Math.floor(ms/1000)%60).padStart(2,'0')+'″'
+function corr(rows){
+if(rows.length<5)return ''
+let xs=rows.map(r=>r.t/60000),ys=rows.map(r=>sum(r.q)),avg=a=>sum(a)/a.length,x=avg(xs),y=avg(ys),den=Math.sqrt(sum(xs.map(v=>(v-x)**2))*sum(ys.map(v=>(v-y)**2)))
+if(!den)return ''
+let v=sum(xs.map((t,i)=>(t-x)*(ys[i]-y)))/den
+return `<p>Tempo e tocchi · r di Pearson = <b>${v.toFixed(2).replace('.',',')}</b> su ${rows.length} tappe. ${Math.abs(v)<.25?'Qui non emerge un legame lineare netto.':v>0?'Le tappe più lunghe tendono ad avere più tocchi.':'Le tappe più lunghe tendono ad avere meno tocchi.'} È un confronto descrittivo tra giochi diversi, con pochissime osservazioni.</p>`
+}
+function honours(){
+let labels=[]
+if(g.p[8]&&readyTree())labels.push('Artiste della vetrata')
+if(g.p[1]?.found.length===6)labels.push('Occhio di lince')
+if(g.p[3]?.won.length===g.n)labels.push('Pilote della neve')
+if(g.eggs.length===4)labels.push('Custodi dei segreti')
+if(g.opened&&g.codes===1)labels.push('Codice al primo colpo')
+return labels.length?'<p class="tag">Distintivi della classe</p><p>'+labels.map(x=>'✦ '+x).join('　')+'</p>':''
+}
+function readyTree(){let p=picture(g.p[8]);return p.painted===p.count}
+function report(){
+let a=g.stats,q=[0,1,2,3].map(i=>sum(a.map(r=>r.q[i]))),n=sum(q),pct=x=>n?Math.round(x/n*100)+'%':'—',t=sum(a.map(r=>r.t)),rows=a.filter(r=>r.t>=10000),rate=(x,y)=>y?Math.round(x*100/y)+'%':'—'
+show('Il diario della 3A',`<div class="paper">${dur(t)} · ${n} tocchi · ${g.eggs.length}/4 segreti</div>
+${honours()}<p class="tag">Dove avete toccato la LIM?</p><div class="quads">${['Alto SX','Alto DX','Basso SX','Basso DX'].map((l,i)=>`<div style="background:rgba(39,155,135,${.15+.85*q[i]/Math.max(...q,1)})">${l}<br>${q[i]} · ${pct(q[i])}</div>`).join('')}</div>
+<p>In alto <b>${q[0]+q[1]}</b> · In basso <b>${q[2]+q[3]}</b><br>A sinistra <b>${q[0]+q[2]}</b> · A destra <b>${q[1]+q[3]}</b></p>
+<table><tr><th>Tappa</th><th>Tempo</th><th>Tocchi</th><th>/min</th></tr>${a.map((r,j)=>`<tr><td>${titles[order[j]]}</td><td>${dur(r.t)}</td><td>${sum(r.q)}</td><td>${r.t>=10000?(60000*sum(r.q)/r.t).toFixed(1):'—'}</td></tr>`).join('')}</table>
+${n?'<p>Più tocchi · '+a.map((r,j)=>sum(r.q)===Math.max(...a.map(v=>sum(v.q)))?titles[order[j]]:'').filter(Boolean).join(' e ')+'</p>':''}
+${corr(rows)}
+${[0,2,4].some(i=>g.p[i]?.sol)?'<p class="tag">Biglietti corretti e aiuti</p>'+[0,2,4].map(i=>g.p[i]?.sol?'<p>'+titles[i]+' · '+g.p[i].order.length+' su '+g.n+' squadre · '+g.p[i].h+' indizi</p>':'').join(''):''}
+<p class="tag">Piccoli record di classe</p>
+<p>Enigmi · ${sum([0,2,4].map(i=>g.p[i]?.h||0))} indizi aperti su 6.<br>Villaggio · ${g.p[1]?.found.length||0} scoperte in ${g.shots} tentativi validi (${rate(g.p[1]?.found.length||0,g.shots)}).<br>Slitta · ${g.p[3]?.won.length||0} rotte corrette su ${g.n} squadre, ${g.p[3]?.measures?.length||0} con entrambe le misure giuste. ${g.flights} voli di prova.<br>Vetrata · ${g.paints} applicazioni di colore.<br>Cassaforte · ${g.codes} codici provati.<br>Passaggi della renna iniziati · ${g.sights}.</p>
+<p>${eggNames.map((x,i)=>g.eggs.includes(i)?'★ '+x:'☆ '+(g.opened?x:'?')).join('　')}</p>
+<small>Dal primo ingresso in una tappa all’apertura della cassaforte. Contiamo i contatti iniziali di dito, penna e mouse, inclusi prof, scorrimenti e menu, senza tastiera. Un trascinamento vale uno. Quadranti della finestra al momento del tocco. Tempo con pagina visibile, incluse le pause. Correlazione solo con almeno 5 tappe di almeno 10 secondi e valori variabili. Posizione dei comandi e tipo di prova influenzano i risultati. Dati di classe salvati nel browser. «Nuova partita» li azzera.</small>`)
+}
+const eggNames=['La volpe','La campanella','Il gatto','La renna']
+const fox=svg(`<path fill="#f98342" d="M5 8L31 18Q44 13 59 18L85 8L78 43L87 58L45 80L3 58L12 43Z"/><path fill="#973c36" d="M12 16L26 22L15 31ZM78 16L64 22L75 31Z"/><path fill="#fff1d2" d="M3 58Q22 38 45 63Q68 38 87 58L45 80Z"/><circle cx="29" cy="44" r="5" fill="#132336"/><ellipse class="eye" cx="61" cy="44" rx="5" ry="6" fill="#132336"/><path class="lid" d="M54 45Q61 37 68 45" stroke="#132336" stroke-linecap="round" fill="none" stroke-width="4"/><path fill="#132336" d="M37 62H53L45 70Z"/><path fill="#e84f50" d="M26 23Q39-8 72 12L57 13L62 21Z"/><path d="M25 23L63 21" stroke="#fffae7" stroke-width="8" stroke-linecap="round"/><circle cx="73" cy="12" r="7" fill="#fff"/>`,90,84)
+function wink(){
+let f=$('.fox')
+if(f){f.classList.add('blink');setTimeout(()=>f.classList.remove('blink'),650)}
+setTimeout(wink,3700+Math.random()*4900)}
+setTimeout(wink,1900)
+function secret(i){
+if(i===3)$('#effects').innerHTML='';let first=!g.eggs.includes(i)
+if(first)g.eggs.push(i)
+save()
+if(i===1)ring()
+show(eggNames[i]+' · '+g.eggs.length+' / 4',`<div style="max-width:7em;margin:auto">${i===0?fox:i===1?svg(at(60,55,1,bell),120,110):svg(at(60,55,1,gift(i)),120,110)}</div><p>${first?'Nuovo segreto! ':'Già scoperto. '}${['Avete visto l’occhiolino! Anche le orecchie della volpe fanno da specchio.','Il suono è tornato per un momento. Sapreste imitarne il ritmo?','Miao! Osservate i dettagli del villaggio. Vi serviranno più tardi.','Presa al volo! La renna ha lasciato una stella sulla neve.'][i]}</p>${g.eggs.length===4?'<b>Custodi del villaggio · Tutti i segreti scoperti!</b>':''}`)
+}
+
+const pattern=['...0','..12','.123','0212','..30','.212','..33'],icons=['★','●','◆','✚'],inks=['#ffd474','#89dec1','#ef8e80','#9bc7ff']
+function picture(r,print=false){
+let count=0,painted=0
+let grid=arr(56,j=>{
+let x=j%8,y=Math.floor(j/8),k=pattern[y][x<4?x:7-x]
+if(k==='.')return '<i></i>'
+let target=x>=4,filled=!target||(!print&&r.cells?.includes(j))
+if(target){count++;if(filled)painted++}
+let color=filled?inks[k]:'transparent',attr=`style="background:${color};color:${filled?'#123046':'#91a7b3'}"`
+return target&&!print?`<button data-a="paint${j}" aria-label="Riga ${y+1}, colonna ${x+1}" class="${r.guide&&!filled?'guidecell':''}" ${attr} ${filled?'disabled':''}>${filled||r.guide?icons[k]:''}</button>`:`<span ${attr}>${filled?icons[k]:''}</span>`
+})
+return {html:'<div class="mosaic">'+grid+'</div>',count,painted}
+}
+function mirror(r){
+let p=picture(r)
+return `<div class="mirror">${p.html}<div class="stack"><div class="tag">Tutte insieme · Senza timer né punti</div><h3>${p.count===p.painted?'La vetrata è accesa!':'Coloriamo l’altra metà'}</h3><div>Guarda la metà sinistra. Tocca a destra la casella alla stessa distanza dalla linea dorata. Puoi indicare il posto e lasciare il tocco a una compagna.</div><div class="row">${arr(4,j=>btn('ink'+j,icons[j],r.ink===j?'mint':''))}</div><div class="row">${btn('auto','Colore automatico',r.ink==null?'mint':'')+btn('guide',r.guide?'Nascondi simboli':'Mostra simboli')}</div><b role="status">${feedback||p.painted+' / '+p.count+' tessere'}</b><div class="row">${btn('erase','Annulla','',!p.painted)+btn('print','Stampa')}</div></div></div>`
+}
+function sheet(){
+D.close()
+$('#sheet').innerHTML='<h2>La vetrata di Natale</h2><p>Completa la metà destra come in uno specchio. Puoi scegliere i colori.</p>'+picture({},true).html+'<p>★ Giallo　 ● Verde　 ◆ Rosso　 ✚ Azzurro</p>'
+window.print()
+}
+function people(){let a=g.present,n=g.n;return arr(n,i=>(i?' + ':'')+(Math.floor(a/n)+(i<a%n?1:0)))}
+
+
 function init(){return g.p[g.s]??={h:0,sol:false,order:[],found:[],turn:0,until:0,paths:{},won:[],pick:[],digits:'',view:0}}
 const rank=()=>Array.from({length:g.n},(_,i)=>i).sort((a,b)=>g.pts[b]-g.pts[a])
 function scores(active=-1){return '<div class="scores">'+rank().map(i=>`<div class="bar score ${i===active?'on':''}">${name(i)} <b>${g.pts[i]} pt</b></div>`).join('')+'</div>'}
 function show(title,html){D.innerHTML=`<div class="bar"><h3>${title}</h3>${btn('close','Chiudi ×')}</div><p></p>${html}`;if(!D.open)D.showModal();D.scrollTop=0}
-function home(){return `<section class="hero">${village(false,g.opened)}<article><div class="tag">Escape room　 /　 Natale · 3A</div><h1>L’ultima<br><em>campanella</em></h1><p>La campanella è sparita dalla torre. Tre enigmi, sei differenze e una slitta vi porteranno alla cassaforte. Riuscirete a farla suonare insieme?</p>${btn('start',g.start?'Riprendi la partita →':'Entra nel villaggio →','gold')}</article></section>
-<div class="home"><section class="panel"><div class="bar"><h3>Le squadre</h3><div class="row">${[2,3,4].map(n=>btn('count'+n,n,n===g.n?'mint':'',!!g.start)).join('')}</div></div>${teams(i=>`<div class="team"><strong style="color:${colors[i]}">${marks[i]}</strong><input aria-label="Squadra ${i+1}" maxlength="18" data-name="${i}" value="${esc(g.names[i])}"></div>`)}</section><section class="panel"><div class="tag">50–55 minuti　 /　 LIM + carta e penna</div><h3>Una gara, un finale comune</h3><p class="sub">Scrivete le soluzioni al banco. Alla LIM gioca la squadra indicata. Vince chi fa più punti, ma per aprire la cassaforte servite tutte.</p><div class="row">${btn('rules','Come si gioca')+btn('map','Le 7 tappe')+(g.start?btn('reset','Ricomincia'):'')}</div></section></div>`}
+function home(){return `<section class="hero">${village(false,g.opened)}<article><div class="tag">Escape room　 /　 Natale · 3A</div><h1>L’ultima<br><em>campanella</em></h1><p>La campanella è sparita! Aprite la cassaforte insieme.<br><b>Siate curiose e attente.</b> Quattro segreti si svelano al tocco. Chi vi fa l’occhiolino?</p>${btn('start',g.start?'Riprendi la partita →':'Entra nel villaggio →','gold')}</article></section>
+<div class="home"><section class="panel"><div class="bar"><label>Presenti <select id="present" ${g.start?'disabled':''}>${arr(9,i=>`<option ${g.present===i+1?'selected':''}>${i+1}</option>`)}</select></label><div class="row">Squadre ${[1,2,3,4].map(n=>btn('count'+n,n,n===g.n?'mint':'',!!g.start||n>g.present)).join('')}</div></div>${teams(i=>`<div class="team"><strong style="color:${colors[i]}">${marks[i]}</strong><input aria-label="Squadra ${i+1}" maxlength="18" data-name="${i}" value="${esc(g.names[i])}"></div>`)}<small>Gruppi · ${people()}</small></section><section class="panel"><div class="tag">60–80 minuti　 /　 LIM + carta e penna</div><h3>${g.n===1?"Una squadra, una missione":"Una gara, un finale comune"}</h3><p class="sub">Biglietti al banco, prove a turno e una vetrata da colorare insieme. Alla fine scoprirete anche come avete usato la LIM.</p><div class="row">${btn('rules','Come si gioca')+btn('map','Le 8 tappe')+(g.start?btn('reset','Ricomincia'):'')}</div></section></div>`}
 function art(i,r){
 if(!i)return `<div class="spread">${['Caramelle','Cioccolatini','Misti'].map((t,j)=>`<div class="gift ${r.sol?'show':''}">${svg(at(60,55,1,gift(j)),120,110)}${r.sol?'<s>'+t+'</s><br><b>'+[['Cioccolatini','Misti','Caramelle'],['Misti','Caramelle','Cioccolatini']][r.view][j]+'</b>':t}</div>`).join('')}</div>${r.sol?btn('view',r.view?'Pesca una caramella':'Pesca un cioccolatino'):''}`
-if(i===1)return svg(arr(r.sol?7:4,j=>at(48+j*(r.sol?100:195),55,.78,bell)+`<text x="${48+j*(r.sol?100:195)}" y="139" font-size="32" fill="#ffda86" text-anchor="middle">${r.sol?3*j+' s':j===0?'0 s':j===3?'9 s':'?'}</text>`),700,158)
+if(i===1)return r.sol?svg(arr(2,i=>at(28,30+i*46,.4,bell)+arr(19,j=>j%(3-i)?'':`<circle cx="${76+36*j}" cy="${30+i*46}" r="11" fill="${j%6?'#90dac8':'#ffce70'}"/>`))+arr(19,j=>`<text x="${76+36*j}" y="119" font-size="21" fill="white" text-anchor="middle">${j}</text>`),755,128):svg(arr(2,i=>at(45,34+i*66,.54,bell)+arr(4-i,j=>`<circle cx="${112+j*94}" cy="${34+i*66}" r="11" fill="#ffce70"/>`)+`<text x="445" y="${44+i*66}" font-size="30" fill="#fff">${i?4:9} s</text>`),530,136)
 let k=r.view+1,n=4-k
-return svg(`<rect x="2" y="2" width="300" height="300" fill="#256782"/>${r.sol?arr(n*n,j=>`<rect x="${6+100*(j%n)}" y="${6+100*Math.floor(j/n)}" width="${k*100-8}" height="${k*100-8}" fill="${colors[j%4]}" fill-opacity=".29" stroke="${colors[j%4]}" stroke-width="8"/>`):''}${arr(4,j=>`<path d="M2 ${2+100*j}h300M${2+100*j} 2v300" stroke="#fff0cb" stroke-width="4"/>`)}`,304,304)+(r.sol?'<div class="row">'+arr(3,j=>btn('size'+j,(j+1)+' × '+(j+1),j===r.view?'mint':''))+'</div>':'')
+return svg(`<rect x="2" y="2" width="300" height="300" fill="#256782"/>${r.sol?arr(n*n,j=>(k===1&&[1,4].includes(j)||k===2&&j>=2)?'':`<rect x="${6+100*(j%n)}" y="${6+100*Math.floor(j/n)}" width="${k*100-8}" height="${k*100-8}" fill="${colors[j%4]}" fill-opacity=".29" stroke="${colors[j%4]}" stroke-width="8"/>`):''}${arr(4,j=>`<path d="M2 ${2+100*j}${j===1?'h100m100 0h100':'h300'}M${2+100*j} 2v300" stroke="#fff0cb" stroke-width="5"/>`)}`,304,304)+(r.sol?'<div class="row">'+arr(3,j=>btn('size'+j,(j+1)+' × '+(j+1),j===r.view?'mint':''))+'</div>':'')
 }
 function puzzle(r){
 let i=g.s/2,q=puzzles[i]
@@ -77,25 +178,26 @@ let look=r.until>Date.now(),play=r.until&&!look,finish=r.found.length===6||r.sol
 return `<div class="bar"><h3>${!r.until?'Osservate, poi trovate 6 differenze':look?'Memorizzate la scena':finish?'Ricerca conclusa':name(r.turn%g.n)+' · un tocco'}</h3><b id="timer">${look?Math.ceil((r.until-Date.now())/1000)+' s':r.found.length+' / 6'}</b></div>
 ${!r.until?'<div class="paper"><p>Avete 15 secondi. Dividetevi la scena tra cielo, case e neve. Poi toccate a turno un dettaglio cambiato, anche se è scomparso.</p><p>+1 per scoperta. Il turno passa dopo ogni tentativo.</p>'+btn('look','Osserva per 15 s','red')+'</div>':`<div class="scene" id="scene">${village(!!play&&!r.original)}${play&&!r.original?spots.map(([x,y,z],i)=>r.found.includes(i)||r.sol?`<span class="spot mark" style="left:${x/8}%;top:${y/4.8}%;width:${z/4}%;height:${z/2.4}%"></span>`:'').join(''):''}</div>`}
 ${play?'<div class="bar"><span>'+(feedback||'A turno · +1 per scoperta')+'</span><div class="row">'+(finish?btn('compare',r.original?'Differenze':'Originale'):btn('look','Rivedi 15 s')+btn('solve','Mostra soluzione'))+'</div></div>':''}`}
-const routes=[[[3,0],[0,-2],[-1,0]],[[0,-3],[2,0],[0,1]],[[2,0],[0,-3],[1,0]],[[0,-1],[3,0],[0,-2]]]
-function route(i){return [[4,2,2,2],[4,2,3,2],[5,1,3,2],[5,1,4,4]][i]}
-const dirs=[[1,0],[-1,0],[0,-1],[0,1]],arrow=['→','←','↑','↓'],path=r=>r.paths[r.turn]??=[],xy=([x,y])=>[45+x*76,40+y*76]
-function nodes(p){let a=[[2,4]];for(let [x,y] of p){let [u,v]=a.at(-1);a.push([u+x,v+y])}return a}
+const cards=[[5,0],[0,-3],[-1,0],[0,1],[0,-4],[3,0]],solution=[0,4,2,3],xy=([x,y])=>[45+x*76,40+y*76]
+function nodes(p){let a=[[0,5]];for(let i of p){let [x,y]=cards[i],[u,v]=a.at(-1);a.push([u+x,v+y])}return a}
 function sled(r){
-let i=r.turn,[x,y,u,v]=route(i),p=path(r),done=r.won.includes(i),a=nodes(p),end=a.at(-1)
-return `<div class="spread">${teams(j=>btn('turn'+j,name(j)+(r.won.includes(j)?' ✓':''),j===i?'on':''))}</div><div class="board">
+let x=4,y=2,i=0,p=r.seq??=[],a=nodes(r.sol?solution:p),end=a.at(-1),done=r.sol
+return `<div class="board">
 ${svg(`<rect width="546" height="453" rx="22" fill="#1e495d"/>${arr(7,j=>`<path stroke="#518093" stroke-width="2" d="M${45+j*76} 40V420${j<6?'M45 '+(40+j*76)+'H501':''}"/>`)}
 ${arr(42,j=>`<circle cx="${45+j%7*76}" cy="${40+Math.floor(j/7)*76}" r="5" fill="#a2d4d8"/>`)}
-${at(...xy([x,y]),.65,gift(i))}${at(...xy([u,v]),1,'<circle r="30" fill="#fff"/><circle cx="-10" cy="-6" r="4"/><circle cx="10" cy="-6" r="4"/><path d="M-6 2h30L-6 10" fill="#e69a36"/><path stroke="#f55" d="M-23 21h46" stroke-width="9"/>')}
+${at(...xy([x,y]),.65,gift(i))}${at(...xy([5,4]),1,'<text y="15" text-anchor="middle" fill="#ffc549" font-size="51">★</text>')}
 <defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#ffd47a"/></marker></defs>
 ${a.slice(1).map((t,j)=>`<path d="M${xy(a[j])}L${xy(t)}" fill="none" stroke="#ffd47a" stroke-width="6" marker-end="url(#tip)"/>`).join('')}
 <circle cx="${xy(end)[0]}" cy="${xy(end)[1]}" r="19" fill="none" stroke="#91ffdd" stroke-width="4"/>
 <g id="sled" transform="translate(${xy(done?end:a[0]).join(' ')})"><path d="M-31-22H-15L-6-5H22V10H-25Z" fill="#ed544b"/><path d="M-30 17H20Q35 17 35 4M-16 17V8M12 17V8" stroke="#fff3ac" stroke-width="5" fill="none"/></g>`,546,458,'id="grid"')}
-<div class="stack"><h3>${done?'Consegna riuscita · +2 pt':'Raggiungete il pacco'}</h3><div>Usate esattamente <b>3 frecce</b> di 1, 2 o 3 caselle. Evitate il pupazzo e non ripassate dove siete già state.</div><small>Toccate un punto in linea retta dal cerchio verde o scegliete una freccia.</small>
-<div class="keys">${arr(12,j=>btn('dir'+j,arrow[Math.floor(j/3)]+' '+(1+j%3),'',done||p.length>=3))}</div>
-<div class="row">${btn('undo','Annulla','',done||!p.length)+btn('go','Parti →','gold',done||p.length!==3)}</div></div></div><div class="bar"><b>${feedback||p.length+' / 3 frecce · +2 pt per squadra'}</b>${done?btn('nextTeam','Altra squadra'):btn('routeHint','Indizio')}</div>`}
-
-const clues=['Prima cifra · Il numero della scatola da cui pescare. Numeratele da sinistra a destra, partendo da 1.','Seconda cifra · Le unità dei secondi tra il primo e il settimo rintocco.','Terza cifra · Le unità del totale dei quadrati nella finestra.','Controllo · Le tre cifre sommate danno 15.']
+<div class="stack">
+${done?`<h3>A → E → C → D</h3><div>Il percorso misura 5 + 4 + 1 + 1 = <b>11 m</b>. Lo spostamento è di 4 m a est e 3 m a nord. Con Pitagora il modulo è <b>5 m</b>.</div>${btn('again','Rivedi il volo')}<small>Prof · Assegna i punti dai biglietti. Tocca di nuovo per annullare.</small>`:
+`<div>Al banco, scegliete <b>4 carte diverse</b> per raccogliere ★ e finire sul pacco. Restate in griglia senza ripassare su alcun punto. Ogni passo vale 1 m.</div><small>Biglietto · Ordine delle carte (+2), lunghezza del percorso e modulo dello spostamento (+1 insieme).</small>
+<div class="keys">${arr(6,j=>btn('card'+j,'ABCDEF'[j]+'　'+['→5','↑3','←1','↓1','↑4','→3'][j],p.includes(j)?'on':'',p.includes(j)||p.length>=4))}</div>
+<b>${p.map(j=>'ABCDEF'[j]).join(' · ')||'Prima raccogliete tutti i biglietti.'}</b>
+<div class="row">${btn('undo','Annulla','',!p.length)+btn('go','Parti','gold',p.length!==4)+btn('routeHint','Indizi')}</div>`}</div></div>
+${done?'<div class="spread">'+teams(j=>`<div>${name(j)}<div class="row">${btn('routeOk'+j,'Rotta +2',r.won.includes(j)?'mint':'')+btn('measure'+j,'Metri +1',r.measures?.includes(j)?'mint':'')}</div></div>`)+'</div>':`<div class="bar"><small>${feedback||'Dopo le consegne, una capitana prova la rotta alla LIM.'}</small>${btn('solve','Mostra soluzione')}</div>`}`}
+const clues=['Una cifra è il numero della scatola da cui pescare. 1 Caramelle, 2 Cioccolatini, 3 Misti.','Un’altra è la cifra delle unità dei secondi alla quarta coincidenza delle campane.','L’ultima da trovare è la metà dei quadrati rimasti nella finestra.','La cifra al centro è la somma delle altre due. La prima è maggiore della terza.']
 function gifts(r){
 let t=r.pick.length
 return `<h3>${t<g.n?name(t)+' · scegliete un pacco':'Tutti i pacchi aperti'}</h3><div>Ogni squadra custodisce un messaggio per la classe. Annotatelo sul foglio e tenetelo per il finale. Nessun punto in palio.</div><div class="spread">${teams(i=>btn('gift'+i,svg(at(60,55,1,gift(i)),120,110)+(r.pick.includes(i)?name(r.pick.indexOf(i)):'Pacco '+(i+1)),'gift',r.pick.includes(i)))}</div>
@@ -103,118 +205,132 @@ ${t?'<div class="paper show">'+mail(t-1)+'</div>':''}
 ${!g.bonus?'<div class="hint">Bonus di osservazione · +1 per squadra. Di che colore era la sciarpa del gatto del villaggio? Scrivetelo prima di controllare.</div>'+btn('bonus','Mostra soluzione'):'<div class="hint">Rosa! Il prof assegna +1 a ogni risposta corretta.</div><div class="spread">'+teams(i=>btn('extra'+i,name(i)+(r.extra?.includes(i)?' ✓ +1': ' +1'),r.extra?.includes(i)?'on':''))+'</div>'}`}
 function mail(i){let picks=g.p[5]?.pick||[],a=picks.concat(Array.from({length:g.n},(_,j)=>j).filter(j=>!picks.includes(j)));return clues.filter((_,j)=>j%g.n===a[i]).join('<br>')}
 function safe(r){
-return `<div class="board"><div class="stack"><h3>Un codice per tutta la 3A</h3><div>Leggete a turno i messaggi dei pacchi. Unite i tre risultati e controllate la somma. Potete riprovare senza perdere punti.</div>${teams(i=>btn('mail'+i,name(i)+' · messaggio'))}<div class="row">${btn('hint','Indizio')+btn('solve','Mostra soluzione')}</div>${r.sol?'<div class="hint">Misti è la terza scatola. 18 secondi e 14 quadrati. Digitate 3, 8, 4.</div>':r.h?'<div class="hint">Per le unità prendete solo l’ultima cifra. La somma deve essere 15.</div>':''}</div>
+return `<div class="board"><div class="stack"><h3>Un codice per tutta la 3A</h3><div>Leggete a turno i messaggi dei pacchi. Ricavate le tre cifre e cercate la regola per ordinarle. Potete riprovare senza perdere punti.</div>${teams(i=>btn('mail'+i,name(i)+' · messaggio'))}<div class="row">${btn('hint','Indizio')+btn('solve','Mostra soluzione')}</div>${r.sol?'<div class="hint">Misti dà 3, 18 secondi dà 8 e 10 quadrati diviso 2 dà 5. Al centro 5 + 3 = 8. Il 5 precede il 3. Codice 583.</div>':r.h?'<div class="hint">Mettete il numero più grande al centro, il più piccolo alla fine.</div>':''}</div>
 <div class="safe"><div class="digits">${r.digits.padEnd(3,'_')}</div><div class="keys">${arr(9,i=>btn('num'+(i+1),i+1))+btn('del','←')+btn('num0',0)+btn('unlock','Apri','gold',r.digits.length!==3)}</div></div></div><b>${feedback}</b>`}
-function finish(){return `<section class="hero show">${village(true,true)}<article><div class="tag">Cassaforte aperta　 /　 3A</div><h1>Buone<br><em>vacanze!</em></h1><p>La campanella è tornata a suonare grazie a tutte voi. Auguri dal prof Careddu!</p>${btn('ring','Suona ancora ♪','gold')}</article></section><div class="home"><section class="panel"><div class="bar"><h3>Classifica finale</h3>${btn('edit','± Punti')}</div>${scores()}</section><section class="panel"><div class="tag">Primo posto</div><h2>${rank().filter(i=>g.pts[i]===g.pts[rank()[0]]).map(name).join(' · ')}</h2><p>Missione riuscita insieme · 3A, Liceo artistico di Sassari</p>${btn('reset','Nuova partita')}</section></div>`}
-function ready(r){return [r.sol,r.sol||r.found.length===6,r.sol,r.won.length===g.n,r.sol,r.pick.length===g.n,g.opened][g.s]}
-function draw(){
+function finish(){return `<section class="hero show">${village(true,true)}<article><div class="tag">Cassaforte aperta　 /　 3A</div><h1>Buone<br><em>vacanze!</em></h1><p>La campanella è tornata a suonare grazie a tutte voi. Auguri dal prof Careddu!</p>${btn('stats','Statistiche della classe','gold')+btn('ring','♪')}</article></section><div class="home"><section class="panel"><div class="bar"><h3>Classifica finale</h3>${btn('edit','± Punti')}</div>${scores()}</section><section class="panel"><div class="tag">${g.n===1?"Missione di classe":"Primo posto"}</div><h2>${rank().filter(i=>g.pts[i]===g.pts[rank()[0]]).map(name).join(' · ')}</h2><p>${sum(g.stats.map(x=>sum(x.q)))} tocchi · ${g.eggs.length}/4 segreti · ${dur(sum(g.stats.map(x=>x.t)))}</p>${btn('reset','Nuova partita')}</section></div>`}
+function ready(r){if(g.s===8)return picture(r).painted===picture(r).count;return [r.sol,r.sol||r.found.length===6,r.sol,r.sol,r.sol,r.pick.length===g.n,g.opened][g.s]}
+function draw(){if(g.s===1||g.s===7||g.s<0)$('#effects').innerHTML='';
 let s=g.s,r=s>=0?init():null
-$('header').innerHTML=`<div class="row">${svg(at(30,30,.52,bell),60,60,'style="width:2.1em"')} 3A　<small>Sassari　/　Liceo artistico</small></div><div class="row">${s>=0?btn('map','Mappa')+btn('edit','± Punti'):''}${btn('rules','Regole')+btn('control','Regia')+btn('full','⛶')}</div>`
+$('header').innerHTML=`<div class="row">${btn('egg0',fox,'fox')+btn('egg1',svg(at(30,30,.52,bell),60,60),'chime')} 3A　<small>Sassari</small></div><div class="row">${s>=0?btn('map','Mappa')+btn('edit','± Punti'):''}${btn('rules','Regole')+btn('control','Regia')+btn('full','⛶')}</div>`
 if(s===-1)M.innerHTML=home()
 else if(s===7)M.innerHTML=finish()
 else{
 if(ready(r)&&!g.done.includes(s))g.done.push(s)
-let active=s===1?r.turn%g.n:s===3?r.turn:s===5?r.pick.length:-1
-M.innerHTML=`<div class="layout"><div><section class="panel stack"><div class="bar"><div><div class="tag">Tappa 0${s+1} / 07　 ·　 ${minutes[s]} min circa</div><h2>${titles[s]}</h2></div><b id="elapsed"></b></div>${[puzzle,memory,puzzle,sled,puzzle,gifts,safe][s](r)}</section><footer>${btn('back',s?'← Indietro':'← Squadre')}${s<6?btn('next',ready(r)?'Avanti →':'Salta tappa →',ready(r)?'gold':''):btn('map','Rivedi le tappe')}</footer></div><aside><div class="bar"><h3>Classifica</h3>${btn('edit','±')}</div>${scores(active)}<div class="extra"><div class="steps">${arr(7,i=>'<i class="'+(g.done.includes(i)?'lit':'')+'"></i>')}</div><small>${g.done.length} / 7 tappe concluse</small><p class="tag">Diario della missione</p>${[0,2,4].map((j,i)=>'<p class="sub">'+(g.p[j]?.sol?'✦ ':'◇ ')+['Le scatole','L’orologio','La finestra'][i]+'</p>').join('')}${btn('map','Vai a una tappa')}</div></aside></div>`}
+let active=s===1?r.turn%g.n:s===5?r.pick.length:-1
+M.innerHTML=`<div class="layout"><div><section class="panel stack"><div class="bar"><div><div class="tag">Tappa 0${order.indexOf(s)+1} / 08　 ·　 ${minutes[s]} min circa</div><h2>${titles[s]}</h2></div><b id="elapsed"></b></div>${[puzzle,memory,puzzle,sled,puzzle,gifts,safe,null,mirror][s](r)}</section><footer>${btn('back',s?'← Indietro':'← Squadre')}${s!==6?btn('next',ready(r)?'Avanti →':'Salta tappa →',ready(r)?'gold':''):btn('map','Rivedi le tappe')}</footer></div><aside><div class="bar"><h3>Classifica</h3>${btn('edit','±')}</div>${scores(active)}<div class="extra"><div class="steps">${arr(8,i=>'<i class="'+(g.done.includes(order[i])?'lit':'')+'"></i>')}</div><small>${g.done.length} / 8 tappe concluse</small><p class="tag">Diario della missione</p>${[0,2,4].map((j,i)=>'<p class="sub">'+(g.p[j]?.sol?'✦ ':'◇ ')+['Le scatole','L’orologio','La finestra'][i]+'</p>').join('')}${btn('map','Vai a una tappa')}</div></aside></div>`}
 save();tick()
 }
-function tick(){
+function tick(){meter();
 let t=$('#elapsed')
-if(t)t.textContent=Math.floor((Date.now()-g.start)/60000)+' min di gioco'
+if(t)t.textContent=Math.floor(sum(g.stats.map(x=>x.t))/60000)+' min di gioco'
 let a=$('#timer'),r=g.p[1]
 if(a&&r?.until&&a.textContent.endsWith(' s')){
 let n=Math.ceil((r.until-Date.now())/1000)
 if(n<=0)draw();else a.textContent=n+' s'}
 }
 setInterval(tick,200)
-function jump(s){D.close();if(!g.start&&s>=0)g.start=Date.now();if(s===-1&&g.s>=0)g.resume=g.s;g.s=s;feedback='';draw();scrollTo(0,0)}
+function jump(s){meter();D.close();if(!g.start&&s>=0)g.start=Date.now();if(s===-1&&g.s>=0)g.resume=g.s;g.s=s;feedback='';draw();scrollTo(0,0)}
 function ring(){
 try{sound??=new AudioContext();sound.resume();[659,784,988,1318,988,1318].forEach((f,i)=>{let o=sound.createOscillator(),v=sound.createGain(),t=sound.currentTime+i*.24;o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(v).connect(sound.destination);o.start(t);o.stop(t+1.55)})}catch{}
 }
-function add(dx,dy){
-let r=init(),p=path(r),[x,y]=nodes(p).at(-1)
-if(r.won.includes(r.turn)||p.length>=3)return
-if((dx&&dy)||!dx&&!dy||Math.abs(dx+dy)>3||x+dx<0||x+dx>6||y+dy<0||y+dy>5)feedback='Scegli una direzione e resta nella griglia (1–3 caselle).'
-else{p.push([dx,dy]);feedback=''}draw()
-}
-async function fly(r){
-busy=true;let [x,y,u,v]=route(r.turn),a=2,b=4,visited=new Set(['2,4']),fail=''
-outer:for(let [dx,dy] of path(r)){
+async function fly(r,replay=false){
+busy=true;if(!replay)g.flights++
+let a=0,b=5,star=false,visited=new Set(['0,5']),fail=''
+outer:for(let idx of replay?solution:r.seq){
+let [dx,dy]=cards[idx]
 for(let i=0;i<Math.abs(dx+dy);i++){
 let l=Math.sign(dx),m=Math.sign(dy)
-for(let j=1;j<=10;j++){let [X,Y]=xy([a+l*j/10,b+m*j/10]);$('#sled').setAttribute('transform','translate('+X+' '+Y+')');await new Promise(ok=>setTimeout(ok,28))}
+if(a+l<0||a+l>6||b+m<0||b+m>5){fail='Fuori dalla griglia.';break outer}
+for(let j=1;j<=8;j++){let [X,Y]=xy([a+l*j/8,b+m*j/8]);$('#sled').setAttribute('transform','translate('+X+' '+Y+')');await new Promise(ok=>setTimeout(ok,26))}
 a+=l;b+=m
-if(a===u&&b===v||visited.has(a+','+b)){fail=a===u&&b===v?'Pupazzo sulla rotta!':'Siete già passate di qui.';break outer}visited.add(a+','+b)
+if(visited.has(a+','+b)){fail='Punto già attraversato.';break outer}
+visited.add(a+','+b);if(a===5&&b===4)star=true
 }}
-if(!fail&&a===x&&b===y){r.won.push(r.turn);g.pts[r.turn]+=2;feedback='Pacco raggiunto!'}else{feedback=(fail||'Arrivo fuori bersaglio.')+' Riprovate.';r.paths[r.turn]=[]}
+feedback=fail||(!star?'La stella è rimasta sulla neve.':a!==4||b!==2?'Manca il pacco.':'Consegna riuscita! Ora confrontate le misure.')
+if(!replay)r.seq=[]
 busy=false;draw()
 }
-function rules(){show('Come si gioca',`<p>Formate da 2 a 4 squadre. Scegliete un nome e una capitana. Discutete insieme al banco. Alla LIM viene chi se la sente, anche in coppia.</p><p><b>Tre enigmi</b> · Portate al prof un biglietto con risposta e ragionamento. Se serve riprovate in silenzio. Il prof assegna 3, 2, poi 1 punto alle altre in ordine di soluzione. Due indizi comuni, senza penalità. «Mostra soluzione» chiude la prova.</p><p><b>Villaggio</b> · Un tocco a turno sul dettaglio cambiato. Ogni scoperta vale 1 punto. Il turno passa sempre.</p><p><b>Slitta</b> · Ogni squadra fa una consegna da 2 punti. Potete riprovare o passare la LIM e tornare dopo.</p><p><b>Pacchi</b> · Custodite il messaggio. Bonus di osservazione da 1 punto. Vince chi ha più punti, anche a pari merito. La cassaforte si apre insieme.</p><p>Il prof gestisce «Avanti», la mappa e i punti. I tempi sono indicativi. La partita si salva su questo dispositivo se il browser lo consente.</p>`)}
+function rules(){show('Come si gioca',`<p>Scegliete il numero di presenti prima di iniziare. Potete anche giocare tutte insieme con una sola squadra. Scegliete un nome e una capitana. Discutete insieme al banco. Alla LIM viene chi se la sente, anche in coppia.</p><p><b>Tre enigmi</b> · Portate al prof un biglietto con risposta e ragionamento. Se serve riprovate in silenzio. Il prof assegna 3, 2, poi 1 punto alle altre in ordine di soluzione. Due indizi comuni, senza penalità. «Mostra soluzione» chiude la prova.</p><p><b>Villaggio</b> · Un tocco a turno sul dettaglio cambiato. Ogni scoperta vale 1 punto. Il turno passa sempre.</p><p><b>Slitta</b> · Tutte lavorano sulla stessa mappa. Consegnate la sequenza e le due misure al prof. Dopo le consegne provate le carte in ordine sulla LIM. Il prof mostra la soluzione e assegna 2 punti per la rotta e 1 per entrambe le misure corrette, anche separatamente.</p><p><b>Vetrata</b> · Una sola opera di classe. Potete colorarla a turno, indicare un colore o usare la scheda su carta. Nessuna penalità.</p><p><b>Pacchi</b> · Custodite il messaggio. Bonus di osservazione da 1 punto. Vince chi ha più punti, anche a pari merito. La cassaforte si apre insieme.</p><p>Il prof gestisce «Avanti», la mappa e i punti. I tempi sono indicativi. Il browser salva localmente la partita e conta i tocchi per zona e per tappa, inclusi quelli del prof. Usate nomi di fantasia. «Nuova partita» azzera il diario.</p>`)}
 
 function edit(){show('Correggi i punti',teams(i=>`<div class="bar score">${name(i)}<div class="row">${btn('minus'+i,'−')} ${g.pts[i]} ${btn('plus'+i,'+')}</div></div>`))}
 function act(code){
 if(busy)return
 let a=code.replace(/[0-9]+$/,''),i=Number(code.slice(a.length)),s=g.s,r=s>=0?init():null;feedback=''
 switch(a){
+case 'stats':return report()
+case 'print':return sheet()
+case 'egg':return secret(i)
+case 'auto':r.ink=null;break
+case 'ink':r.ink=i;break
+case 'guide':r.guide=!r.guide;break
+case 'erase':r.cells?.pop();g.done=g.done.filter(x=>x!==8);break
+case 'paint':{
+let k=+pattern[Math.floor(i/8)][7-i%8]
+r.cells??=[]
+if(r.ink!=null&&r.ink!==k)feedback='Cerca '+icons[r.ink]+' nella metà sinistra, oppure scegli il colore automatico.'
+else if(!r.cells.includes(i)){r.cells.push(i);g.paints++}
+break}
+
+
 case 'close':return D.close()
 case 'full':return (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>show('Schermo intero','Usa il comando a schermo intero del browser.'))
 case 'rules':return rules()
 case 'edit':return edit()
-case 'control':return show('Regia',`<p>Foglietti, penne e una sola LIM. Per un’ora prevedi 5 minuti di preparazione, 45 di gioco e 5 per i saluti. Se siete in ritardo passa ai pacchi e poi alla cassaforte. I messaggi sono recuperabili anche dal finale.</p><p>Per le tre prove di logica, accetta solo biglietti motivati. Dai il primo indizio dopo circa due minuti, il secondo quando serve.</p><div class="row">${btn('home','Squadre')+btn('map','Mappa')+btn('edit','Punti')+btn('reset','Nuova partita')}</div>`)
+case 'control':return show('Regia',`<p>Foglietti, penne e una sola LIM. Prevedi 5 minuti per le squadre, 52 per le prove e 3 per il diario finale. Con più tempo lasciate spazio ai ragionamenti e alla vetrata, fino a 80 minuti. Se manca qualcuna dopo l’avvio potete ridistribuirvi senza modificare i punti. Se siete in ritardo passa ai pacchi e poi alla cassaforte. I messaggi sono recuperabili anche dal finale.</p><p>Per le tre prove di logica, accetta solo biglietti motivati. Dai il primo indizio dopo circa due minuti, il secondo quando serve.</p><div class="row">${btn('home','Squadre')+btn('map','Mappa')+btn('print','Stampa vetrata')+btn('stats','Statistiche')+btn('edit','Punti')+btn('reset','Nuova partita')}</div>`)
 case 'reset':return show('Azzerare la partita?', '<p>Si cancellano i punti, le squadre e i progressi salvati su questo dispositivo.</p>'+btn('clear','Sì, ricomincia','red'))
-case 'clear':g=fresh();return jump(-1)
+case 'clear':g=fresh();setup();return jump(-1)
 case 'home':return jump(-1)
 case 'count':if(!g.start)g.n=i;break
 case 'start':return jump(g.start?Math.max(0,g.resume??0):0)
-case 'map':return show('Mappa del villaggio','<div class="stack">'+arr(7,j=>btn('jump'+j,(g.done.includes(j)?'✓ ':j+1+'　')+titles[j]+' · '+minutes[j]+' min',j===s?'mint':''))+(g.opened?btn('jump7','Festeggia','gold'):'')+'</div>')
+case 'map':return show('Mappa del villaggio','<div class="stack">'+order.map((j,k)=>btn('jump'+j,(g.done.includes(j)?'✓ ':k+1+'　')+titles[j]+' · '+minutes[j]+' min',j===s?'mint':'')).join('')+(g.opened?btn('jump7','Festeggia','gold'):'')+'</div>')
 case 'jump':return jump(i)
-case 'back':return jump(s-1)
-case 'next':if(!ready(r))return show('Passare alla tappa successiva?','<p>Potete tornare qui dalla mappa. I punti già assegnati restano validi.</p>'+btn('jump'+(s+1),'Salta tappa →','gold'));return jump(s+1)
+case 'back':return jump(prev(s))
+case 'next':if(!ready(r))return show('Passare alla tappa successiva?','<p>Potete tornare qui dalla mappa. I punti già assegnati restano validi.</p>'+btn('jump'+next(s),'Salta tappa →','gold'));return jump(next(s))
 case 'plus':case 'minus':g.pts[i]=Math.max(0,g.pts[i]+(a==='plus'?1:-1));draw();return edit()
 case 'award':if(r.sol)return;{let changes=()=>Array.from({length:g.n},(_,j)=>r.order.includes(j)?Math.max(1,3-r.order.indexOf(j)):0),prev=changes();if(r.order.includes(i))r.order.splice(r.order.indexOf(i),1);else r.order.push(i);changes().forEach((v,j)=>g.pts[j]=Math.max(0,g.pts[j]+v-prev[j]))}break
-case 'solve':return show('Mostrare la soluzione?',(s===6?'Il codice sarà visibile a tutta la classe.':'Controlla i punti prima di chiudere la prova.')+'<p></p>'+btn('reveal','Mostra soluzione','gold'))
-case 'reveal':D.close();r.sol=true;break
+case 'solve':return show('Mostrare la soluzione?',(s===3?'Dopo il volo assegna i punti ai biglietti.':s===6?'Il codice sarà visibile a tutta la classe.':'Controlla i punti prima di chiudere la prova.')+'<p></p>'+btn('reveal','Mostra soluzione','gold'))
+case 'reveal':D.close();r.sol=true;if(s===3){draw();return fly(r,true)}break
 case 'hint':if(r.h===2)return show('Indizi','<p>'+puzzles[s/2][1]+'</p><p>'+puzzles[s/2][2]+'</p>');r.h++;break
 case 'size':r.view=i;break
 case 'view':r.view=1-r.view;break
 case 'look':r.until=Date.now()+15000;break
 case 'compare':r.original=!r.original;break
-case 'turn':r.turn=i;break
-case 'dir':return add(...dirs[Math.floor(i/3)].map(v=>v*(1+i%3)))
-case 'undo':path(r).pop();break
+case 'card':if(!r.sol&&!r.seq.includes(i)&&r.seq.length<4)r.seq.push(i);break
+case 'undo':r.seq.pop();break
 case 'go':return fly(r)
-case 'nextTeam':r.turn=Array.from({length:g.n},(_,j)=>j).find(j=>!r.won.includes(j))??(r.turn+1)%g.n;break
-case 'routeHint':feedback=['Partite con 3 caselle verso destra.','Partite con 3 caselle verso l’alto.','Partite con 2 caselle verso destra.','Partite con 1 casella verso l’alto.'][r.turn];break
+case 'again':return fly(r,true)
+case 'routeHint':return show('Un passo alla volta','<p>Contate lo spostamento orizzontale e quello verticale. Quali carte danno quei due totali?</p><details><summary>Secondo indizio</summary><p>Per arrivare 4 caselle a destra, potete farne 5 e tornare indietro di 1. Quale ordine vi fa passare sulla stella?</p></details>')
+case 'routeOk':case 'measure':{
+let list=a==='routeOk'?r.won:(r.measures??=[]),v=a==='routeOk'?2:1
+if(list.includes(i)){list.splice(list.indexOf(i),1);g.pts[i]=Math.max(0,g.pts[i]-v)}else{list.push(i);g.pts[i]+=v}
+break}
 case 'gift':r.pick.push(i);break
 case 'mail':return show('Messaggio di '+name(i),mail(i))
 case 'bonus':g.bonus=true;r.extra=[];break
 case 'extra':if(r.extra.includes(i)){r.extra.splice(r.extra.indexOf(i),1);g.pts[i]=Math.max(0,g.pts[i]-1)}else{r.extra.push(i);g.pts[i]++}break
 case 'num':if(r.digits.length<3)r.digits+=i;break
 case 'del':r.digits=r.digits.slice(0,-1);break
-case 'unlock':if(r.digits==='384'){ring();g.opened=true;if(!g.done.includes(6))g.done.push(6);return jump(7)}r.digits='';feedback='Ancora chiusa. Ricontrollate l’ordine delle cifre.';break
+case 'unlock':meter();g.codes++;if(r.digits==='583'){ring();g.opened=true;if(!g.done.includes(6))g.done.push(6);return jump(7)}r.digits='';feedback='Ancora chiusa. Ricontrollate l’ordine delle cifre.';break
 case 'ring':return ring()
 }
 draw()}
+document.addEventListener('change',e=>{if(e.target.id==='present'&&!g.start){g.present=+e.target.value;g.n=g.present<4?1:g.present<7?2:3;draw()}})
 document.addEventListener('input',e=>{let i=e.target.dataset.name;if(i!=null){g.names[i]=e.target.value.trim()||fresh().names[i];save()}})
 document.addEventListener('click',e=>{
 if(busy)return
 let b=e.target.closest('button[data-a]')
 if(b)return act(b.dataset.a)
-let el=e.target.closest('#scene')
+if(e.target.closest('[data-cat]')&&g.s!==1)return secret(2);if(e.target.closest('#visitor'))return secret(3);let el=e.target.closest('#scene')
 if(el&&g.s===1){let r=init();if(Date.now()<r.until||ready(r))return
 let box=el.getBoundingClientRect(),x=(e.clientX-box.left)*800/box.width,y=(e.clientY-box.top)*480/box.height,i=spots.findIndex(([u,v,z])=>Math.hypot(u-x,v-y)<z+7),j=r.turn%g.n
 if(i>=0&&r.found.includes(i))return
-r.turn++;if(i>=0){r.found.push(i);g.pts[j]++;feedback=name(j)+' +1 punto!'}else feedback='Qui è tutto uguale · 0 punti'
+g.shots++;r.turn++;if(i>=0){r.found.push(i);g.pts[j]++;feedback=name(j)+' +1 punto!'}else feedback='Qui è tutto uguale · 0 punti'
 draw()}
 })
-document.addEventListener('pointerdown',e=>{if(!busy&&e.target.closest('#grid')){drag=e.pointerId;$('#grid').setPointerCapture(drag)}})
-document.addEventListener('pointercancel',()=>drag=null)
-document.addEventListener('pointerup',e=>{if(drag!==e.pointerId||busy||g.s!==3)return;drag=null
-let el=$('#grid'),pt=el.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let q=pt.matrixTransform(el.getScreenCTM().inverse()),[x,y]=nodes(path(init())).at(-1);add(Math.round((q.x-45)/76)-x,Math.round((q.y-40)/76)-y)})
 function visit(){
-if(g.s>=0&&g.s!==1&&!D.open&&!document.hidden&&!busy){
-$('#effects').innerHTML=svg('<g fill="#cc764a"><ellipse cx="46" cy="58" rx="32" ry="17"/><circle cx="76" cy="35" r="15"/><path d="M56 59L63 29L83 36L71 67Z"/></g><path stroke="#b65c39" stroke-width="7" d="M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90"><animate attributeName="d" values="M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90;M28 66L42 89M38 66L28 88M60 66L51 88M68 66L75 90;M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90" dur=".55s" repeatCount="indefinite"/></path><circle cx="90" cy="38" r="6" fill="#ff544c"/><circle cx="78" cy="30" r="3"/><path stroke="#ffda91" stroke-width="4" fill="none" d="M72 23L55 13V3M65 19V5M72 23L81 9V2M78 14L90 10"/>',100,96,'id="visitor"')
-setTimeout(()=>$('#effects').innerHTML='',9300)}
-setTimeout(visit,75000+Math.random()*80000)}
+if(order.includes(g.s)&&g.s!==1&&!D.open&&!document.hidden&&!busy){
+g.sights++;$('#effects').innerHTML=svg('<g fill="#cc764a"><ellipse cx="46" cy="58" rx="32" ry="17"/><circle cx="76" cy="35" r="15"/><path d="M56 59L63 29L83 36L71 67Z"/></g><path stroke="#b65c39" stroke-width="7" d="M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90"><animate attributeName="d" values="M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90;M28 66L42 89M38 66L28 88M60 66L51 88M68 66L75 90;M28 66L19 89M38 66L45 88M60 66L73 88M68 66L60 90" dur=".55s" repeatCount="indefinite"/></path><circle cx="90" cy="38" r="6" fill="#ff544c"/><circle cx="78" cy="30" r="3"/><path stroke="#ffda91" stroke-width="4" fill="none" d="M72 23L55 13V3M65 19V5M72 23L81 9V2M78 14L90 10"/>',100,96,'id="visitor"')
+setTimeout(()=>$('#effects').innerHTML='',10300)}
+setTimeout(visit,65000+Math.random()*65000)}
 draw();setTimeout(visit,37000)
 </script></html>
