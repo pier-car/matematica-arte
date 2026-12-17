@@ -218,6 +218,12 @@ aside{position:sticky;top:.5em;border:1px solid var(--edge);background:#102b43;p
 @media(max-width:600px){#app .map{grid-template-columns:1fr}#app .map .tile{font-size:1em}#app .hero svg{height:55%}}
 @media(min-width:851px){#app .mobileLinks{display:none}}
 @media(prefers-reduced-motion:reduce){.guest{animation:none}}
+#app .deck .hit:disabled{background:#89f4ce;color:#062e32;border:3px solid #e5fff7;box-shadow:0 0 15px #60efc66b;opacity:1}
+#app .deck .miss:disabled{background:#ffe3cb;color:#482908;border:2px solid #ffab76;opacity:1}
+#app .deck .card:not(.cover){overflow-wrap:anywhere}
+.memline{display:flex;align-items:center;justify-content:space-between;gap:.45em;flex-wrap:wrap;font-size:.95em}
+.memline b{color:#ffdc76}.memline.win b{color:#89f4ce}.memline.wrong b{color:#ffbd90}
+@media(max-width:600px){#app .deck .card:not(.cover){font-size:clamp(12px,3.55vw,16px);min-height:6.4em;padding:.2em}}
 </style>
 <main><header><button class="brand" data-do="map"><em>✦</em> &nbsp;3A &nbsp; / &nbsp; Fisica <small> · Liceo artistico di Sassari</small></button><div class="row"><button data-do="map">Mappa</button><button data-do="rules">Regole</button><button data-do="settings">Regia</button><button data-do="full" aria-label="Schermo intero">⛶</button></div></header><div id="flexGame"><div id="app"></div><aside>
 <div class="between"><h3>Classifica</h3><button data-do="board">± pt</button></div>
@@ -518,10 +524,11 @@ function nextTools(){
  return btn('next',r.n+1===count()?'Fine manche →':'Avanti →','gold')
 }
 function briefing(){
- pop('Regole della gara',`<p><b>Al banco</b> · Una capitana per squadra. Si consulta con le compagne e si alza solo per rispondere alla LIM. La carta serve soltanto per le Olimpiadi.</p>
+ pop('Regole della gara',`<p><b>Sfida tra squadre</b> · I punti di tutte le tappe si sommano. Vince chi ha più punti. In caso di parità la vittoria è condivisa. Una capitana per squadra. Si consulta con le compagne e si alza solo per rispondere alla LIM. La carta serve soltanto per le Olimpiadi.</p>
  <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Solo «Mostra soluzione» rivela la risposta e assegna i punti, anche a tempo scaduto. Premi «Avanti» per proseguire.</p></div>
  <div class="guide"><b>Olimpiadi di logica · biglietti</b><p>Scrivete soluzione e ragionamento. La capitana consegna il biglietto al prof. Se è sbagliato, tornate al banco e riprovate. Il prof tocca «Risolto» solo per le risposte corrette. In ordine di arrivo, 3 punti alla prima, 2 alla seconda e 1 alle altre.</p></div>
- <div class="guide"><b>Memory e prove alla LIM</b><p>Solo la squadra indicata tocca la lavagna. Nel memory scoprite due carte per turno. Ogni coppia vale 1 punto. Nelle altre prove guadagnate 2 punti, oppure 1 dopo un errore o un indizio. Potete cedere la prova.</p></div>
+ <div class="guide"><b>Memory · un mazzo per tutte</b><p>Le compagne suggeriscono dal banco. La capitana di turno scopre due carte. Se combaciano diventano verdi e la sua squadra guadagna 1 punto. Altrimenti si ricoprono e la squadra ottiene 0 punti. Il turno passa sempre alla squadra successiva, anche dopo una coppia.</p></div>
+ <div class="guide"><b>Altre prove alla LIM</b><p>Gioca a turno una squadra alla volta. Guadagnate 2 punti, oppure 1 dopo un errore o un indizio. Potete cedere la prova.</p></div>
  <p><b>Codice finale</b> · Come nei quiz, la capitana inserisce una cifra. Vale 2 punti. Le tappe rigiocate sono senza punti.</p>${btn('close','Chiudi','mint')}`)
 }
 function burst(){
@@ -601,7 +608,7 @@ function map(){finalView=false;
  stop();id=-1;r=null;save();window.scrollTo(0,0)
  app.innerHTML=`<section class="hero">${scene()}<div class="intro"><div class="tag">Missione di Natale &nbsp; / &nbsp; 3A</div><h1>Operazione<br><em>Aurora</em></h1><p>Fisica, logica e memoria · Gara a squadre</p></div>${btn('secret','','rein')}</section>
  <div class="between strip"><div>${stars()} &nbsp; <strong>${game.done.length}/13</strong></div><div class="row">${btn('setup','Squadre e nomi')} ${btn(missing()<0?'finish':'start',missing()<0?'Finale ✦':Object.keys(game.levels).length?'Riprendi la gara →':'Inizia la sfida →','gold')}</div></div>
- <div class="brief"><div><b>Prima di partire</b> · Decidete al banco. Le risposte sono aperte da subito.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${pairs[i]?'Capitane a turno':i===8?'Cifre alla LIM':flash[i]?3+' domande · A B C':'Una capitana alla LIM'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
+ <div class="brief"><div><b>${game.teams===1?'Squadra unica</b> · Accumulate punti insieme.':'Sfida tra squadre</b> · Vince chi totalizza più punti.'} Le stelle indicano le tappe completate.</div>${btn('rules','Mostra le regole')}</div><div class="map">${order.filter(i=>i!==12).map((i,k)=>btn('open',`<span class="badge" style="--tone:${colors[i%4]}">${game.done.includes(i)?'★':String(order.indexOf(i)+1).padStart(2,'0')}</span><div><strong>${stages[i]}</strong><small>${game.done.includes(i)?'Allenamento · 0 pt':pairs[i]?'A turno · 1 pt a coppia':i===8?'Tutte · 2 pt a cifra':flash[i]?'3 quiz · 1 pt ciascuno':'A turno · 2 o 1 pt'}</small></div><span>${game.done.includes(i)?'✓':game.levels[i]?'↻':'↗'}</span>`,'tile '+(flash[i]?'race ':'')+(game.done.includes(i)?'done':''),i)).join('')}</div>
  <div class="between strip mobileLinks">${btn('open','12 · Olimpiadi di logica','gold',12)}${btn('finish','Finale e classifica')}</div>`
  side();$('.rein').setAttribute('aria-label','Una sorpresa della renna')
 }
@@ -630,9 +637,9 @@ function state(){
  if(flash[id])return burst()
  if(id===12)return paper()
  if(quiz[id]){let [q,f,a,k]=quiz[id][r.n];return `<section class="panel task"><div class="tag">Confrontatevi e scegliete</div><h3 class="question">${q}</h3>${f?'<div class="diagram">'+f+'</div>':''}<div class="answers">${a.map((v,j)=>btn('ans','<i>'+'ABC'[j]+'</i>'+v,r.ok&&j===k?'mint':'',j,r.ok)).join('')}</div></section>`}
- if(pairs[id])return `<p class="sub">${id===1?'Abbinate ciascun concetto alla sua descrizione.':'Unite ogni operazione al risultato. Per due forze cercate la somma.'} &nbsp; <b>${r.n} / 6 coppie</b></p><div class="deck">${r.cards.map((v,j)=>{
+ if(pairs[id])return `<div class="memline ${r.flip.length===2?r.ok?'win':'wrong':''}" role="status"><b>${r.flip.length===2?(r.ok?'✓ Coppia! ':'Carte diverse · ')+label(activeIndex())+(r.practice?' · allenamento':r.ok?' +1 punto':' · 0 punti'):(id===1?'Concetto ↔ descrizione':'Operazione ↔ risultato')+' · '+(r.practice?'0 punti':'+1 per coppia')}</b><span>${r.n+(r.ok?1:0)} / 6 coppie</span></div><div class="deck">${r.cards.map((v,j)=>{
  let matched=r.found.includes(j),up=matched||r.flip.includes(j)
- return btn('flip',up?pairs[id][Math.floor(v/2)][v%2]:j+1,'card '+(matched?'found':up?'open':'cover'),j,up||r.flip.length===2)
+ return btn('flip',up?(r.ok&&r.flip.includes(j)?'✓ ':'')+pairs[id][Math.floor(v/2)][v%2]:j+1,'card '+(matched?'found':up?r.flip.length===2?r.ok?'hit':'miss':'open':'cover'),j,up||r.flip.length===2)
  }).join('')}</div>`
  if(routes[id])return grid()
  if(id===3)return `<section class="panel task"><h3>Osservate la sequenza, poi ripetetela insieme.</h3><div class="actions">${btn('play',playing?'Osservate…':r.started?'Rivedi dall’inizio':'Mostra le luci','gold','',playing||r.ok)}</div><div class="bulbs">${items.map((t,i)=>btn('light','<span>'+icons[i]+'</span>'+t,'',i,playing||!r.started||r.ok).replace('<button','<button style="--tone:'+colors[i]+'"')).join('')}</div>${slots(r.seq[r.n].length,r.entry.map(x=>icons[x]))}</section>`
@@ -660,8 +667,8 @@ function grid(){
 function draw(){
  halt();save()
  let pair=pairs[id],end=completed(),two=pair&&r.flip.length===2,advance=r.ok||two
- app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · ":""}Tappa ${order.indexOf(id)+1} / 13 ${!end&&!pair?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
- ${end||id===12||flash[id]||!r.shown?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Solo la capitana di '+label(activeIndex())+' tocca due carte.':'Alla LIM solo la capitana di '+label(activeIndex())+'. Le compagne suggeriscono dal posto.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance&&!pair?nextTools():advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+(pair?'':btn('pass','Cedi la prova','','',playing||game.teams===1))}</div></div>`}
+ app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · 0 pt · ":pair?(game.teams>1?'Sfida a turni · ':'Squadra unica · '):flash[id]?(id===8?'2 pt per cifra · ':'1 pt per risposta · '):id===12?'3 / 2 / 1 pt · ':'2 pt · 1 con aiuto o errore · '}Tappa ${order.indexOf(id)+1} / 13 ${!end&&!pair?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
+ ${end||id===12||flash[id]||!r.shown?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two?(r.ok?(r.n===5?'Tutte le coppie trovate!':'La coppia resta scoperta.'):'Le carte si ricoprono.')+(r.ok&&r.n===5||game.teams===1?'':' Poi tocca a '+label((game.memTurn+1)%game.teams)+'.'):r.msg|| (pair?'La capitana scopre due carte. '+(game.teams>1?'Poi il turno passa sempre.':'Le compagne suggeriscono.'):'Alla LIM solo la capitana di '+label(activeIndex())+'. Le compagne suggeriscono dal posto.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance&&!pair?nextTools():advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+(pair?'':btn('pass','Cedi la prova','','',playing||game.teams===1))}</div></div>`}
  <div class="between strip">${btn('map','← Mappa')}${stars()}${end?'':btn('jump','Salta tappa →')}</div>`
  side();armMemory();run()
 }
