@@ -394,7 +394,7 @@ function editor(freshEdit=true){
 }
 function readDraft(){modal.querySelectorAll('input').forEach((e,i)=>draft.labels[i]=e.value.trim())}
 function storeTeams(reset=false){
- if(reset)game={...fresh(draft.n),speed:game.speed,manual:game.manual,sound:game.sound,delay:game.delay}
+ if(reset)game={...fresh(draft.n),speed:game.speed,sound:game.sound,delay:game.delay}
  game.teams=draft.n;game.labels=draft.labels.slice();game.icons=draft.icons.slice()
  modal.close();save();if(reset)map();else refresh()
 }
@@ -414,12 +414,11 @@ function quick(k,v){
  }
  if(k==='restartTeams'){storeTeams(true);return true}
  if(k==='plus'||k==='minus'){game.scores[v]=Math.max(0,game.scores[v]+(k==='plus'?1:-1));save();refresh();board();return true}
- if(k==='pace'){game.manual=!game.manual;save();settings();return true}
  if(k==='speed'){game.speed=v;save();settings();return true}
  return false
 }
 let clock=null,stamp=0
-const timed=()=>r&&['live','confirm','solved'].includes(r.phase)&&r.limit>0
+const timed=()=>r&&['live','confirm'].includes(r.phase)&&r.limit>0
 function halt(){
  if(clock!==null){clearInterval(clock);clock=null;if(timed())r.left=Math.max(0,r.left-(performance.now()-stamp))}
 }
@@ -446,11 +445,9 @@ function run(){
  r.left=left
  if($('#secs'))$('#secs').textContent=clockText()
  if($('#fill'))$('#fill').style.width=100*left/r.limit+'%'
- if($('#autoNext'))$('#autoNext').textContent='Avanti tra '+Math.ceil(left/1000)+' s'
  if(!left){
  halt()
  if(r.phase==='confirm'||flash[id]&&r.phase==='live')return disclose()
- if(r.phase==='solved')return act('next')
  r.phase='stop';note(0);draw()
  }
  },100)
@@ -543,17 +540,14 @@ function timer(phase,ms){
  halt();r.phase=phase;r.limit=r.left=ms;r.hold=false
 }
 function review(){
- timer('solved',game.manual?0:8000)
+ timer('solved',0)
 }
 function nextTools(){
- return '<div class="row">'+(r.limit?btn('freeze',r.hold?'Riprendi':'Ferma cambio'):'')+btn('next',r.n+1===count()?'Fine manche':'Avanti →','gold')+'</div>'
-}
-function nextLabel(){
- return r.limit&&!r.hold?'<small id="autoNext">Avanti tra '+Math.ceil(r.left/1000)+' s</small>':''
+ return btn('next',r.n+1===count()?'Fine manche →':'Avanti →','gold')
 }
 function briefing(){
  pop('Regole della gara',`<p><b>Al banco</b> · Una capitana per squadra. Si consulta con le compagne e si alza solo per rispondere alla LIM. La carta serve soltanto per le Olimpiadi.</p>
- <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Dopo l’ultima risposta avete 3 secondi per correggere. Allo stop si corregge comunque. La domanda successiva parte da sola.</p></div>
+ <div class="guide"><b>Quiz a squadre · 1 punto</b><p>Potete rispondere da subito. Decidete al banco, poi la capitana tocca A, B o C nella propria riga e torna al posto. Le scelte restano coperte. Dopo l’ultima risposta avete 3 secondi per correggere. Allo stop si corregge comunque. La soluzione resta visibile finché non si preme «Avanti».</p></div>
  <div class="guide"><b>Rotta segreta · 2 punti</b><p>Si parte dal centro, con il nord in alto. Ogni capitana tocca la casella d’arrivo sulla griglia della propria squadra. Le scelte restano coperte. Alla fine la stella indica la soluzione e il cerchio indica un arrivo diverso.</p></div>
  <div class="guide"><b>Olimpiadi di logica · biglietti</b><p>Scrivete soluzione e ragionamento. La capitana consegna il biglietto al prof. Se è sbagliato, tornate al banco e riprovate. Il prof tocca «Risolto» solo per le risposte corrette. In ordine di arrivo, 3 punti alla prima, 2 alla seconda e 1 alle altre.</p></div>
  <div class="guide"><b>Memory e prove alla LIM</b><p>Solo la squadra indicata tocca la lavagna. Nel memory scoprite due carte per turno. Ogni coppia vale 1 punto. Nelle altre prove guadagnate 2 punti, oppure 1 dopo un errore o un indizio. Potete cedere la prova.</p></div>
@@ -566,7 +560,7 @@ function burst(){
  let status=clockText()
  return `<section class="task panel blitz">
  <div class="between"><strong id="secs" class="${!locked&&r.phase==='live'?'signal':''}">${status}</strong>
- ${!end&&r.phase!=='stop'?btn('freeze',r.hold?'Riprendi':'Pausa'):!end?btn('extra','+ 10 s','gold'):nextLabel()}</div>
+ ${!end&&r.phase!=='stop'?btn('freeze',r.hold?'Riprendi':'Pausa'):!end?btn('extra','+ 10 s','gold'):''}</div>
  <div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div>
  <h3 class="question">${q}</h3>${diagram?'<div class="diagram">'+diagram+'</div>':''}
  ${code?slots(3,safe.map((a,j)=>j<r.n+Number(end)?a[1]:'·')):'<div class="answers">'+answers.map((a,j)=>'<div class="choice '+(end&&key===j?'sel':'')+'"><strong>'+('ABC'[j])+'</strong> '+a+'</div>').join('')+'</div>'}
@@ -625,7 +619,7 @@ function field(i){
 }
 function secretRoute(){
  let [q,,,,why]=flash[13][r.n]
- return `<section class="routeHead"><div class="between"><b id="secs">${clockText()}</b>${r.ok?nextLabel():btn('freeze',r.hold?'Riprendi':'Pausa')}</div><div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div><h3>${q}</h3></section>
+ return `<section class="routeHead"><div class="between"><b id="secs">${clockText()}</b>${r.ok?'':btn('freeze',r.hold?'Riprendi':'Pausa')}</div><div class="track"><div id="fill" style="width:${r.limit?100*r.left/r.limit:100}%"></div></div><h3>${q}</h3></section>
  <div class="fields">${indices().map(field).join('')}</div>
  <div class="info between"><div>${r.ok?'<em>★ Arrivo</em> · '+why:'Partite da ✦. La capitana tocca la casella di arrivo sulla griglia della squadra.'}</div>${r.ok?nextTools():r.phase==='confirm'?'':r.limit?btn('extra','+ 10 s'):btn('expire','Stop')}</div>`
 }
@@ -672,7 +666,7 @@ const missing=()=>order.find(i=>!game.done.includes(i))??-1
 function map(){home2()}
 function rules(start=false){briefing(start)}
 function settings(){pop('Regia · docente',`<div class="actions">${btn('setup','Squadre e nomi')}${btn('board','Classifica e punti')}</div>
-<p><b>Dopo la soluzione</b> · Quiz e prove alla LIM. Il memory e le Olimpiadi seguono il loro ritmo.</p>${btn('pace',game.manual?'Avanti manuale · attiva 8 s':'Avanti dopo 8 s · passa a manuale')}
+<p><b>Dopo la soluzione</b> · Premi «Avanti» per passare alla prova successiva. Nel memory il turno passa automaticamente.</p>
 <p><b>Quiz e finale · tempo dalla prossima prova</b></p><div class="row">${[15,25,45,60,0].map(t=>btn('speed',t?t+' s':'Libero',game.speed===t?'sel':'',t)).join('')}</div>
 <p><b>Memory · tempo per leggere le due carte</b></p><div class="row">${[2,3,5,8].map(t=>btn('delay',t+' s',delaySeconds()===t?'sel':'',t)).join('')}</div>
 <p><b>Un’ora di gioco</b><br>Il tempo indicativo parte aprendo la prima tappa e continua anche nelle pause. Non interrompe mai la partita. Lasciate circa 3 minuti iniziali per i preparativi e 3 alla fine per la classifica. Se siete in ritardo usate la mappa per andare al codice finale.</p>
@@ -728,7 +722,7 @@ function draw(){
  halt();save()
  let pair=pairs[id],end=completed(),two=pair&&r.flip.length===2,advance=r.ok||two
  app.innerHTML=`<div class="between head"><div><div class="tag">${r.practice?"Allenamento · ":""}Tappa ${order.indexOf(id)+1} / 8 ${!end&&!pair?' · Prova '+(r.n+1)+' di '+count():''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
- ${end||id===12||flash[id]||!r.shown?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Solo la capitana di '+label(activeIndex())+' tocca due carte.':'Alla LIM solo la capitana di '+label(activeIndex())+'. Le compagne suggeriscono dal posto.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance&&!pair?nextLabel()+nextTools():advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+(pair?'':btn('pass','Cedi la prova','','',playing||game.teams===1))}</div></div>`}
+ ${end||id===12||flash[id]||!r.shown?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Solo la capitana di '+label(activeIndex())+' tocca due carte.':'Alla LIM solo la capitana di '+label(activeIndex())+'. Le compagne suggeriscono dal posto.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance&&!pair?nextTools():advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+(pair?'':btn('pass','Cedi la prova','','',playing||game.teams===1))}</div></div>`}
  <div class="between strip">${btn('map','← Mappa')}${stars()}${end?'':btn('jump','Salta tappa →')}</div>`
  side();armMemory();run()
 }
@@ -786,7 +780,7 @@ function act(k,v){
  
  if(k==='sound'){game.sound=!game.sound;note(2);save();return settings()}
  if(k==='reset')return pop('Ricominciare?', '<p>Si cancellano solo i progressi di questa partita.</p>'+btn('new','Sì, ricomincia','gold'))
- if(k==='new'){modal.close();game={...fresh(game.teams),delay:delaySeconds(),speed:game.speed,manual:game.manual,labels:game.labels,icons:game.icons,sound:game.sound};return map()}
+ if(k==='new'){modal.close();game={...fresh(game.teams),delay:delaySeconds(),speed:game.speed,labels:game.labels,icons:game.icons,sound:game.sound};return map()}
  
  if(k==='begin'||k==='start'||k==='continue'){modal.close();return missing()<0?finish():openLevel(missing())}
  if(k==='open')return openLevel(v)
