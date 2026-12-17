@@ -198,8 +198,20 @@ let game=fresh(3),id=-1,r,playing=false,token=0,ctx
 try{let old=JSON.parse(localStorage.getItem('aurora3A_v1'));if(old&&old.levels&&Array.isArray(old.done))game=old}catch{}
 function save(){try{localStorage.setItem('aurora3A_v1',JSON.stringify(game))}catch{}}
 function note(k=0){if(!game.sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let a=ctx.createOscillator(),g=ctx.createGain();a.frequency.value=[392,494,587,784][k];a.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);a.start();a.stop(ctx.currentTime+.55)}catch{}}
-function pop(title,body){modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function stop(){playing=false;token++}
+function pop(title,body){clearTimeout(memoryTimer);modal.innerHTML='<div class="between"><h3>'+title+'</h3>'+btn('close','Chiudi ×')+'</div>'+body;if(!modal.open)modal.showModal();modal.scrollTop=0}
+let memoryTimer
+const delaySeconds=()=>[2,3,5,8].includes(game.delay)?game.delay:3
+function armMemory(){
+ clearTimeout(memoryTimer)
+ if(!pairs[id]||r.flip.length!==2||document.hidden||modal.open)return
+ const active=r
+ memoryTimer=setTimeout(()=>{
+ if(active===r&&!document.hidden&&!modal.open&&r.flip.length===2)act('next')
+ },delaySeconds()*1000)
+}
+document.addEventListener('visibilitychange',armMemory)
+modal.addEventListener('close',armMemory)
+function stop(){clearTimeout(memoryTimer);playing=false;token++}
 const team=()=>game.teams===1?'Tutta la 3A':'Turno · '+names[game.turn%game.teams]
 const stars=()=>'<span class="stars"><em>'+ '★'.repeat(game.done.length)+'</em>'+'☆'.repeat(9-game.done.length)+'</span>'
 const missing=()=>stages.findIndex((_,i)=>!game.done.includes(i))
@@ -213,10 +225,11 @@ function map(){
 }
 function rules(start=false){pop('Una missione per la 3A',`<p>Ogni tappa completata accende <em>una stella per tutta la classe</em>. Potete seguire la mappa in qualsiasi ordine.</p>
 <p><b>1 · Decidete insieme.</b> Al vostro turno potete andare alla LIM da sole, in coppia o far toccare la risposta a un’altra persona. Chi resta al posto può dare idee e controllare i calcoli.</p>
-<p><b>2 · Passate il turno.</b> Dopo una prova cambiate portavoce. Nel memory ogni squadra scopre due carte, poi il turno passa anche se trova la coppia.</p>
+<p><b>2 · Passate il turno.</b> Dopo una prova cambiate portavoce. Nel memory, dopo la seconda carta il turno passa automaticamente dopo ${delaySeconds()} secondi. Le coppie corrette restano scoperte, le altre carte si ricoprono.</p>
 <p><b>3 · Aiutatevi.</b> Nessun voto e nessun conto alla rovescia. Avete sempre un indizio, potete riprovare o passare la mano senza perdere stelle.</p>${start?btn('begin','Partiamo →','gold'):btn('close','Va bene','mint')}`)}
 function settings(){pop('Regia · docente',`<p><b>Squadre</b> · La modifica vale da subito.</p><div class="row">${many(3,i=>btn('teams',['Classe unita','2 gruppi','3 gruppi'][i],game.teams===i+1?'sel':'',i+1))}</div>
 <p>${game.teams===3?'Comete, Stelle e Fiocchi. In nove, tre per gruppo.':game.teams===2?'Comete e Stelle. Formate due gruppi equilibrati.':'Un solo gruppo, con turni liberi.'} A ogni cambio potete ruotare i ruoli di chi tocca, chi propone e chi verifica.</p>
+<p><b>Memory · tempo per leggere le due carte</b></p><div class="row">${[2,3,5,8].map(t=>btn('delay',t+' s',delaySeconds()===t?'sel':'',t)).join('')}</div>
 <p><b>Scaletta indicativa</b><br>30 minuti · tappe 1, 2, 3, 7 e 9.<br>45–60 minuti · tutte le tappe, con una pausa dopo le luci. Se serve, usate «Concludi insieme» sulla mappa.</p>
 <p>I progressi restano nel browser se il salvataggio locale è disponibile. Nessun nome richiesto.</p><div class="row">${btn('sound',game.sound?'Audio attivo':'Audio spento')}${btn('reset','Nuova partita')}</div>`)}
 function init(i){
@@ -264,8 +277,9 @@ function draw(){
  save()
  let pair=pairs[id],end=completed(),two=pair&&r.flip.length===2,advance=r.ok||two
  app.innerHTML=`<div class="between head"><div><div class="tag">Tappa 0${id+1} / 09 ${!end&&!pair&&id!==6?' · Prova '+(r.n+1)+' di 3':''}</div><h2>${stages[id]}</h2></div>${end?'':'<span class="team">'+team()+'</span>'}</div>${state()}
- ${end?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${r.msg|| (pair?'Scegliete due carte. Potete ricordare i numeri insieme.':id===3?'Nessun limite di tempo. Rivedete le luci quando volete.':'Potete chiedere aiuto alle altre squadre.')}</div><div class="row">${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+btn('pass','Passa il turno','','',playing||game.teams===1)}</div></div>`}
+ ${end?'':`<div class="between info ${r.ok?'correct':''}"><div aria-live="polite">${two&&!r.ok?'Ricordate le posizioni. Le carte si ricoprono da sole.':r.msg|| (pair?'Scegliete due carte. Potete ricordare i numeri insieme.':id===3?'Nessun limite di tempo. Rivedete le luci quando volete.':'Potete chiedere aiuto alle altre squadre.')}</div><div class="row">${two?'<small>Automatico · '+delaySeconds()+' s</small>':''}${advance?btn('next',!r.ok?'Ricopri e passa →':r.n+1===count()?'Accendi la stella ★':'Avanti →','gold'):btn('help','Indizio','','',playing)+btn('pass','Passa il turno','','',playing||game.teams===1)}</div></div>`}
  <div class="between strip">${btn('map','← Mappa')}<span>${stars()}</span>${btn('jump','Altra tappa →')}</div>`
+ armMemory()
 }
 function result(ok,why){r.ok=ok;r.msg=(ok?'<b>Ci siamo! </b>':'<span class="hint">Un indizio · </span>')+why;if(ok)note(3);draw()}
 function help(){
@@ -299,10 +313,11 @@ function act(k,v){
  if(k==='settings')return settings()
  note(2);return pop('Psst… la renna ha un indovinello!', '<p>Se faccio tre passi avanti e tre indietro, quale vettore ho disegnato con il mio spostamento?</p><details><summary>Scopri la risposta</summary><p>Il vettore nullo. Ho percorso sei passi, ma sono tornata alla partenza!</p></details>')
  }
+ if(k==='delay'){game.delay=v;save();if(pairs[id])draw();return settings()}
  if(k==='teams'){game.teams=v;game.turn=0;save();if(id>=0)draw();else map();return settings()}
  if(k==='sound'){game.sound=!game.sound;note(2);save();return settings()}
  if(k==='reset')return pop('Ricominciare?', '<p>Si cancellano solo i progressi di questa partita.</p>'+btn('new','Sì, ricomincia','gold'))
- if(k==='new'){modal.close();game=fresh(game.teams);return map()}
+ if(k==='new'){modal.close();game={...fresh(game.teams),delay:delaySeconds()};return map()}
  if(k==='start'&&!Object.keys(game.levels).length)return rules(true)
  if(k==='begin'||k==='start'||k==='continue'){modal.close();return missing()<0?finish():openLevel(missing())}
  if(k==='open')return openLevel(v)
@@ -328,7 +343,7 @@ function act(k,v){
  if(r.flip.length===2){
  let [a,b]=r.flip.map(j=>r.cards[j])
  if((a^1)===b)return result(true,'Coppia trovata! '+pairs[id][a>>1].join(' · '))
- r.msg='Ricordate le posizioni. Le carte restano visibili finché volete.'
+ r.msg='Ricordate le posizioni. Le carte si ricoprono da sole.'
  }
  return draw()
  }
