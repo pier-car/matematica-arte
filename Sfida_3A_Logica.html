@@ -10,42 +10,123 @@ dialog{color:inherit;width:min(92%,38em);max-height:90vh;overflow:auto}dialog::b
 .board{display:grid;grid-template-columns:52% 1fr;gap:1em;align-items:center}.board svg{max-height:48vh;touch-action:none}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}.keys button{font-size:1.2em;padding:.46em}.safe{max-width:19em;background:#284354;border:6px solid #476579;border-radius:1em;padding:.85em;box-shadow:inset 0 0 0 3px #142631;margin:auto;width:100%}.digits{text-align:center;font: bold 2em monospace;color:#a6f6c6;background:#092531;padding:.25em;margin-bottom:.3em;letter-spacing:.4em}
 @keyframes rise{from{transform:translateY(12px);opacity:0}}.show{animation:rise .45s both}.gift svg{max-height:17vh}.gift{min-width:6em;padding:.3em}.gift:disabled{opacity:1}.gift:nth-child(2){animation-delay:.15s}.gift:nth-child(3){animation-delay:.3s}
 @keyframes pass{0%{left:-120px}100%{left:100%}}#visitor{position:fixed;bottom:0;width:95px;pointer-events:none;animation:pass 9s linear forwards;z-index:5}
-@media(max-width:850px){.layout,.home{grid-template-columns:1fr}aside{position:static;order:-1;padding:.4em}.scores{display:flex;flex-wrap:wrap;justify-content:space-evenly}.score{gap:.5em;padding:.15em .4em}.score b{font-size:1em}aside .extra{display:none}.hero article{width:72%}.hero>svg{width:72%;right:-10%}.panel{padding:.8em}header{font-size:.88em}.layout{gap:.55em}}
+@media(max-width:759px){.layout,.home{grid-template-columns:1fr}aside{position:static;order:-1;padding:.4em}.scores{display:flex;flex-wrap:wrap;justify-content:space-evenly}.score{gap:.5em;padding:.15em .4em}.score b{font-size:1em}aside .extra{display:none}.hero article{width:72%}.hero>svg{width:72%;right:-10%}.panel{padding:.8em}header{font-size:.88em}.layout{gap:.55em}}
 @media(max-width:620px){.hero article{width:100%;padding:1.2em 1em 53vw;background:linear-gradient(#112f43 48%,transparent 72%)}.hero>svg{width:100%;right:0;height:62vw}.hero p{max-width:none}.board{grid-template-columns:1fr}.question{font-size:1.1em}h2{font-size:1.65em}.spread{gap:.35em}.spread button{padding:.5em .35em}.tag{font-size:.7em}.art svg{max-height:20vh}header .row{gap:.3em}header button{padding:.4em .65em}.scene{width:100%}}
-@media(min-width:851px){
+@media(min-width:760px){
 header{padding:.44em 0}.home{margin-top:.65em}.home .panel{padding:.8em}.hero article{padding:1.55em 3%}.hero>svg{width:63%;right:0}.hero p{margin:.8em 0}
 .panel.stack{gap:.52em;padding:.85em}.layout footer{margin:.55em 0}.board .stack{gap:.4em;font-size:.94em}.board .keys{gap:.3em}.board .keys button{min-height:44px;padding:.3em}
 .layout .panel:has(.board){padding:.68em}.board svg{max-height:49vh}.layout .panel:has(.art) .question{font-size:1.18em}.art .gift svg{max-height:13vh}.layout .panel:has(.show) .question{font-size:1em}.layout .panel:has(.show) .hint{font-size:.92em}.layout .panel:has(.art .show) .art button{font-size:.85em;min-height:40px}.layout .panel:has(.art .show) .art .gift svg{max-height:10vh}
 .layout .panel:has(.gift):not(:has(.art)) .gift svg{max-height:12vh}
 }
-@media(min-width:851px) and (max-height:800px){.hero article{padding:1.35em 3%}.panel.stack{gap:.4em}.layout footer{margin:.4em 0}.board .stack{font-size:.89em}.board .keys button{padding:.18em}.layout .panel:has(.art .show) .art .gift svg{max-height:8vh}}
-@media(min-width:851px){.hero>svg{width:58%;mask-image:linear-gradient(90deg,transparent 0%,black 18%)}.hero article{background:linear-gradient(90deg,#112f43 66%,transparent)}.hero p{max-width:70%}.layout footer{margin-bottom:0}.layout .panel:has(.board){gap:.34em}.layout .panel:has(.board) .bar button{padding:.33em .72em}}
+@media(min-width:760px) and (max-height:800px){.hero article{padding:1.35em 3%}.panel.stack{gap:.4em}.layout footer{margin:.4em 0}.board .stack{font-size:.89em}.board .keys button{padding:.18em}.layout .panel:has(.art .show) .art .gift svg{max-height:8vh}}
+@media(min-width:760px){.hero>svg{width:58%;mask-image:linear-gradient(90deg,transparent 0%,black 18%)}.hero article{background:linear-gradient(90deg,#112f43 66%,transparent)}.hero p{max-width:70%}.layout footer{margin-bottom:0}.layout .panel:has(.board){gap:.34em}.layout .panel:has(.board) .bar button{padding:.33em .72em}}
 @keyframes wink{0%,91%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.08)}}.wink{transform-origin:center;transform-box:fill-box;animation:wink 6s infinite}
 .mirror{display:grid;grid-template-columns:55% 1fr;gap:1em;align-items:center}.mosaic{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:8/7;width:min(100%,65vh);gap:4px;margin:auto;background:linear-gradient(90deg,transparent 49.7%,#ffcf77 49.7% 50.3%,transparent 50.3%)}.mosaic>*{min-width:0;min-height:0;padding:0;display:grid;place-items:center;font-size:1.55em;border-radius:20%;border:2px solid #678799}.mosaic i{border:none}.mosaic button:disabled{opacity:1}.mosaic .guidecell{border-style:dashed}.mirror .row button{padding:.44em .64em}.mirror .stack{font-size:.94em}
 #sheet{display:none}.quads{display:grid;grid-template-columns:1fr 1fr;gap:.35em}.quads div{text-align:center;border-radius:.5em;padding:.6em}table{width:100%;text-align:right;font-size:.86em}td:first-child,th:first-child{text-align:left}td{border-bottom:1px solid #345363;padding:.28em}
 .fox,.chime{width:3.1em;background:none;padding:0;border:none}.chime{width:2em}.lid,.blink .eye{opacity:0}.blink .lid{opacity:1}#visitor{pointer-events:auto;cursor:pointer;animation-duration:10s}
 .home .row button[data-a^="count"]{padding:.3em .65em;min-width:42px}.home select{padding:.35em}.home .team{margin-top:.3em}.hero article{padding-top:1.25em;padding-bottom:1.25em}.home .panel{padding:.7em}
-@media(min-width:851px){.hero p{margin:.65em 0;max-width:72%}.home input{padding:.34em .7em}.hero h1{font-size:4.05em}.hero .gold{font-size:1em}.home{margin-top:.5em}.home .panel{font-size:.95em}.home .team input{min-height:42px}.score{padding:.58em .4em}}
-@media(max-width:850px){.mirror{grid-template-columns:1fr}.mosaic{gap:2px}.fox{width:3em}header small{display:none}}
+@media(min-width:760px){.hero p{margin:.65em 0;max-width:72%}.home input{padding:.34em .7em}.hero h1{font-size:4.05em}.hero .gold{font-size:1em}.home{margin-top:.5em}.home .panel{font-size:.95em}.home .team input{min-height:42px}.score{padding:.58em .4em}}
+@media(max-width:759px){.mirror{grid-template-columns:1fr}.mosaic{gap:2px}.fox{width:3em}header small{display:none}}
 @media(max-width:620px){.hero article{padding-bottom:53vw}.hero p{font-size:.95em}.hero button{font-size:.95em}.mosaic>*{font-size:1.1em}}
 @media print{body>*:not(#sheet){display:none!important}body{background:white;color:black}#sheet{display:block;text-align:center;padding:1cm}#sheet .mosaic{width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}#sheet .mosaic>*{font-size:20pt}}
 
-@media(min-width:851px){header{padding:.32em 0}.home .team{margin-top:.21em}}
+@media(min-width:760px){header{padding:.32em 0}.home .team{margin-top:.21em}}
 .banner{position:relative;overflow:hidden;border:1px solid #39687b;border-radius:1.15em;background:linear-gradient(112deg,#123049 15%,#135673 85%);height:clamp(200px,32vh,390px);display:flex;align-items:center}.banner article{margin-left:4%;z-index:1;pointer-events:none;width:60%}.banner h1{font-family:DM,sans-serif;font-size:clamp(42px,4.7vw,98px);letter-spacing:-.05em}.banner p{margin:1em 0 0}.sky{position:absolute;width:60%;right:0;bottom:0;cursor:pointer}.foxWink,.foxGlint,.wink .foxOpen{opacity:0}.wink .foxWink,.wink .foxGlint{opacity:1}.compact{height:25vh}.compact .sky{max-height:100%;width:52%}.home{gap:.9em;margin-top:.85em;grid-template-columns:1fr 1fr}.home .panel{padding:1em}.home .team{margin-top:.55em}.team input{min-height:48px}.home small{display:block;margin-top:.6em}.home .launch{min-height:56px;font-size:1.2em;width:100%;margin-top:.6em}.home select,.home .row button{min-width:49px}.home .panel h3{margin-top:.3em}
 body{font-size:clamp(16px,min(1.46vw,2.52vh),30px)}button{min-height:max(46px,2.52em)}.panel h2,.panel h3,aside h3{font-family:DM,sans-serif;letter-spacing:-.025em}.panel .quiztext{font-size:1.55em;line-height:1.16;margin:.35em 0}.track{background:#345460;height:.35em;border-radius:1em;overflow:hidden}.track div{background:#ffd47d;height:100%}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-bottom:.3em}.opts>div{border:1px solid #35576a;background:#17384b;padding:.58em;border-radius:.7em;display:flex;gap:.55em;align-items:center;font-size:1.06em}.opts i{font-style:normal;padding:.27em .58em;border-radius:.42em}.opts .right{border:2px solid #94efcc;background:#175349}.c0,.c1,.c2{color:#102637;border:none}.c0{background:#8cdeed}.c1{background:#ffcf77}.c2{background:#ffa7be}
 .vote{display:grid;grid-template-columns:1fr 20% 49%;align-items:center;border-top:1px solid #37566b;padding:.35em 0}.vote span{overflow-wrap:anywhere;font-size:1.09em}.vote button{flex:1;font-size:1.14em;padding:.35em;min-height:max(48px,2.45em)}.night{overflow:hidden;border-radius:.6em}.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}.deck button{height:14vh;min-height:4.7em;padding:.4em;font-size:1.05em;line-height:1.15;overflow-wrap:anywhere}.deck button:disabled{opacity:1}.cover{background:radial-gradient(circle,#20526c,#123047);color:#bfebf5}.deck .found:disabled{opacity:.64;color:#85e0c3}.bad{background:#ffddd3;color:#4c1721}#grid{touch-action:none}.board .row button{min-width:2.7em}.trace{stroke-dasharray:1;animation:drawLine 2.4s ease-out both}@keyframes drawLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.layout footer{margin-bottom:.55em}.hint{font-size:1em}.panel .tag{font-size:.84em}.row button{touch-action:manipulation}.layout .stack{gap:.6em}.panel .art svg{max-height:20vh}.layout .panel:has(.votes){gap:.38em}.layout aside{max-height:95vh;overflow:auto}.art .gift{min-width:0}#visitor{bottom:2px;max-width:7vw}#visitor:hover{animation-play-state:running}
-@media(min-width:851px) and (max-height:800px){.layout .stack{gap:.42em}.deck button{height:13.6vh}.home .team{margin-top:.32em}.home .panel{padding:.75em}.panel .quiztext{margin:.16em 0}.vote{padding:.22em 0}.layout .panel:has(.votes){gap:.3em}.panel .art svg{max-height:18vh}}
+@media(min-width:760px) and (max-height:800px){.layout .stack{gap:.42em}.deck button{height:13.6vh}.home .team{margin-top:.32em}.home .panel{padding:.75em}.panel .quiztext{margin:.16em 0}.vote{padding:.22em 0}.layout .panel:has(.votes){gap:.3em}.panel .art svg{max-height:18vh}}
 @media(max-aspect-ratio:3/2){.banner{height:23vw}.sky{width:63%}.banner h1{font-size:4.8vw}.banner p{font-size:1.6vw}}
-@media(max-width:850px){.home{grid-template-columns:1fr}.banner{height:25vw}.brand small{display:none}.deck button{font-size:.95em}.layout aside{max-height:none}.banner .tag{font-size:1.35vw}.votes small{font-size:.8em}}
+@media(max-width:759px){.home{grid-template-columns:1fr}.banner{height:25vw}.brand small{display:none}.deck button{font-size:.95em}.layout aside{max-height:none}.banner .tag{font-size:1.35vw}.votes small{font-size:.8em}}
 @media(max-width:620px){.banner{height:42vw}.banner h1{font-size:8.5vw}.banner article{width:52%}.banner p{display:none}.banner .tag{font-size:.57em}.sky,.compact .sky{width:94%;right:-25%}.opts{grid-template-columns:1fr;gap:.25em}.opts>div{padding:.25em .5em;font-size:.94em}.vote{grid-template-columns:1fr auto}.vote .row{grid-column:1/3;gap:.5em}.vote button{min-height:45px;padding:.2em}.deck{grid-template-columns:repeat(3,1fr);gap:.28em}.deck button{height:12vh;font-size:.83em}.panel .quiztext{font-size:1.2em}.home .panel{padding:.7em}.home select,.home .row button{min-width:40px}.layout footer button{font-size:.88em;padding:.45em}.panel .art .gift{font-size:.83em}#visitor{max-width:17vw}}
 .banner .sky{max-height:100%;width:auto;height:100%}.banner:not(.compact){height:34vh;min-height:200px}.banner .sky{max-width:64%}.banner:not(.compact) .tag{font-size:.88em}.launch{min-height:55px;min-width:12em;font-size:1.04em}.layout aside .night{position:relative}.night [data-a]{cursor:pointer}.banner.compact .sky{max-width:55%}.vote button{font-weight:700}.opts .right i{outline:2px solid #fff}.row .chime{min-width:38px}.layout .vote span{line-height:1.15}
-@media(min-width:851px) and (max-height:740px){.banner:not(.compact){height:31vh}.home .team{margin-top:.25em}.home input{min-height:40px}.layout .panel:has(.votes) button{min-height:46px}}
-@media(max-width:850px){.banner:not(.compact){height:26vw;min-height:0}.banner:not(.compact) .tag{font-size:1.45vw}}
+@media(min-width:760px) and (max-height:740px){.banner:not(.compact){height:31vh}.home .team{margin-top:.25em}.home input{min-height:40px}.layout .panel:has(.votes) button{min-height:46px}}
+@media(max-width:759px){.banner:not(.compact){height:26vw;min-height:0}.banner:not(.compact) .tag{font-size:1.45vw}}
 @media(max-width:620px){.banner:not(.compact),.banner.compact{height:42vw}.banner .sky,.banner.compact .sky{max-width:none;width:94%;right:-25%}.banner:not(.compact) .tag{font-size:2.1vw}.banner article{width:53%}.launch{width:100%;margin-bottom:1em}.panel .tag{font-size:.74em}.panel .art .gift{font-size:.8em}.brand small{display:none}}
 
 .art{display:flex;align-items:center;justify-content:center;gap:1.6em;width:100%;margin:0}.art .stack{max-width:16em}.art svg,.panel .art svg{width:45%;max-height:29vh}.dom{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.dom button,.dom i{padding:0;min-height:0;width:clamp(34px,5vh,68px);aspect-ratio:1;border-radius:4px;font-size:.86em;opacity:1}.dom button:not(:empty){border:2px solid #ffac4a}.dom .plain:not(:empty),.dom .chosen,.dom .light{background:#ffde9a;color:#102637}.dom .dark{background:#25475b}.dom .chosen{outline:2px solid white}.blind{display:grid;grid-template-columns:repeat(10,1fr);gap:.35em}.pile{display:flex;gap:.22em;margin:.35em 0}.blind i,.pile i{background:repeating-linear-gradient(45deg,#20546a 0 3px,#16354a 3px 7px);display:grid;place-items:center;width:1.75em;height:2.55em;border-radius:.2em;border:1px solid #6c98a9}.pile .up{background:#ffcf77}.layout .panel:has(.dom){gap:.38em}.layout .panel:has(.dom) .question{font-size:1.08em}.layout .panel:has(.dom) .hint{font-size:.92em}.launch{margin-top:0}.jumpers{margin-top:.65em}
-@media(max-width:850px){.art{flex-wrap:wrap;gap:.55em}.pile i{width:1.1em;height:1.7em}.blind i{width:1.3em;height:1.9em}.art .stack{max-width:100%}.art svg,.panel .art svg{width:90%}}
+@media(max-width:759px){.art{flex-wrap:wrap;gap:.55em}.pile i{width:1.1em;height:1.7em}.blind i{width:1.3em;height:1.9em}.art .stack{max-width:100%}.art svg,.panel .art svg{width:90%}}
 .dom button{border:2px solid #6d97ac}.dom .plain{background:#25526b}.dom button.chosen{background:#ffde9a}.dom .dark{background:#14273b}.dom .light{background:#ffde9a}
+.problem{display:grid;align-content:center;gap:.8em}.logicbox{display:grid;gap:1em}.logicbox>*{min-width:0}
+button:disabled{opacity:.76}.vote button:disabled,.spread button:disabled{opacity:.9}.logicbox .art{flex-direction:column;gap:.55em}.logicbox .art .stack{max-width:100%;gap:.42em;justify-items:center}.logicbox .art .stack small{line-height:1.2}.logicbox .dom{gap:3px}.logicbox .dom button,.logicbox .dom i{width:min(12vw,55px)}.logicbox .dom button{font-size:1.06em}.logicbox .art svg{width:100%;max-height:36vh}
+.fullscreen{font-size:.95em}.fulltext{margin-left:.22em}.layout .vote span{overflow-wrap:anywhere}.rank,.score span,.results,.team,.home h3{overflow-wrap:anywhere}.score b{white-space:nowrap}dialog{overscroll-behavior:contain}
+@media(min-width:760px){
+main,header{width:96%;max-width:none}body{font-size:clamp(15px,min(1.59vw,2.63vh),3.1vh)}
+.layout{grid-template-columns:minmax(0,1fr) 22.8%;gap:.85em}
+.logicbox{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;min-height:49vh}
+.layout .panel.stack .logicbox .question,.layout .panel.stack:has(.dom) .logicbox .question{font-size:1.22em;line-height:1.3}
+.layout .panel.stack .problem .hint{font-size:1.01em;line-height:1.28}
+.logicbox .art .dom button,.logicbox .art .dom i{width:min(6.32vh,4.87vw)}
+.logicbox .art .dom{gap:.15em}
+.logicbox .art .stack{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.42em}
+.logicbox .art .stack small{max-width:18em;font-size:.81em}
+.mode1 .logicbox .art .stack small{order:3;max-width:none;flex-basis:100%}
+.mode2 .logicbox .art svg{max-height:40vh}
+.mode6 .logicbox .art .pile i{width:1.35em;height:2.2em}
+.mode6 .blind{grid-template-columns:repeat(5,1fr)}.mode6 .blind i{width:2.1em;height:3.1em}
+.logicbox .problem button{font-size:.92em}
+.layout .score{padding:.49em .26em}.layout .score span{max-width:100%;min-width:0;flex:1}
+.layout .score b{font-size:1.22em}.layout aside{max-height:88vh;top:.2em;padding:.84em}.layout aside .extra p{margin:.47em 0}
+.layout .panel.stack{padding:.8em;gap:.55em}
+.layout .spread button{padding:.43em .4em}
+.layout .vote{padding:.21em 0}.layout .vote button{font-size:1.17em;min-height:max(46px,6.45vh);padding:.31em}
+.layout .opts>div{padding:.44em}.layout .panel .quiztext{margin:.16em 0;font-size:1.49em}
+.layout .board svg{max-height:48vh}
+.layout .deck button{height:13.6vh;min-height:4em}
+header{padding:.44em 0}.layout footer{margin:.44em 0 .24em}.homeactions{margin:.6em 0!important}
+.home .panel{padding:.8em}.home .team{margin-top:.4em}.home input{min-height:2.35em}.home .panel h3{font-size:1.23em}
+.home .row button[data-a^=count]{min-width:max(44px,2.4em)}
+.banner:not(.compact){height:32vh;min-height:0}.banner h1{font-size:min(4.85vw,4em)}.banner .sky{max-width:58%}.banner p{font-size:1em}
+.banner.compact{height:23vh;min-height:0}.layout .night{max-height:13vh}.layout .night svg{max-height:13vh}
+button{min-height:max(45px,2.44em)}.homeactions button{font-size:.94em}.layout .mirror .row button{min-height:2.7em}
+header .row button{padding:.4em .78em}
+}
+@media(min-width:760px) and (max-width:1100px){
+.layout{grid-template-columns:minmax(0,1fr) 24%}.layout aside{padding:.57em}.layout aside h3{font-size:1.1em}.layout .vote{grid-template-columns:1fr 20% 45%}
+.layout .mode6 .pile{gap:.1em}.mode6 .logicbox .art .pile i{width:1.15em}
+.problem .row{gap:.28em}.problem .row button{font-size:.88em;padding:.42em .6em}
+.layout .logicbox .question{font-size:1.13em}.layout aside .score{font-size:.93em}.homeactions button{padding:.45em .55em}
+.banner:not(.compact){height:24vw}.banner p{font-size:.9em}.layout .art .stack button{padding:.3em .52em}
+}
+@media(min-width:760px) and (max-height:700px){
+header{padding:.23em 0}header .row button{min-height:40px;padding:.3em .7em}
+.layout aside{padding:.58em}.layout .extra .night{display:none}.layout aside .extra p{margin:.36em 0}
+.layout .panel.stack{gap:.36em;padding:.54em .7em}.layout .panel .quiztext{margin:.1em 0;font-size:1.38em}
+.layout .deck{gap:.42em}.layout .deck button{height:13.4vh}.layout .vote{padding:.13em 0}.layout .opts>div{padding:.28em}
+.layout .logicbox{min-height:0;gap:.64em}.layout .logicbox .problem{gap:.45em}
+.layout .panel.stack .logicbox .question,.layout .panel.stack:has(.dom) .logicbox .question{font-size:1.13em}
+.layout .panel.stack .logicbox .hint{font-size:.95em}.layout .logicbox .art{gap:.4em}
+.layout .logicbox .dom button,.layout .logicbox .dom i{width:min(6.3vh,4.64vw)}
+.layout .logicbox .art .stack{gap:.15em .4em}.layout .logicbox .art .stack button{padding:.35em .6em;min-height:40px}
+.layout .board .stack{font-size:.92em}.layout .board svg{max-height:44vh}
+.layout .spread button{padding:.28em}.layout footer{margin:.3em 0}.layout footer button{padding:.37em .7em}
+.home{margin-top:.5em;gap:.55em}.home .panel{padding:.55em .67em}.home .team{margin-top:.24em}.home .team input{padding:.23em .55em;min-height:35px}
+.home .panel p{margin:.4em 0}.home small{margin-top:.25em}.homeactions{margin:.45em 0!important}
+.banner:not(.compact){height:27vh}.banner.compact{height:20vh}.homeactions .launch{min-height:45px}.home .row button[data-a^=count],.home select{min-height:38px}
+}
+@media(max-width:759px){.fulltext{display:none}.logicbox{gap:.6em}.problem{gap:.55em}.logicbox .art .stack{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}.logicbox .art .pile i{width:1.14em}.logicbox .art .blind i{width:1.25em}}
+.banner h1{line-height:1.16}.layout .panel .quiztext{line-height:1.22}.problem .hint,.layout .panel.stack .problem .hint{color:#fff7e8}
+@media(min-width:760px){
+.layout .mode1 .logicbox{align-items:center}
+.mode1 .logicbox .art .stack{gap:.3em;flex-wrap:nowrap}
+.mode1 .logicbox .art .stack b{white-space:nowrap;font-size:.95em}
+.mode1 .logicbox .art .stack button{padding:.35em .6em;font-size:.96em}
+.logicbox .art .stack small{font-size:.9em}
+.mode1 .logicbox .problem>small{font-size:.91em}
+.mode1 .logicbox .art .stack .helpgrid{display:none}
+.mode1 .logicbox .problem{gap:.54em}
+.layout .panel.stack .logicbox .problem .hint{font-size:1em}
+.layout .panel.stack .logicbox .problem .question{font-size:1.21em}
+.layout .panel.stack .logicbox .problem button{font-size:.94em}
+@media(max-height:700px),(max-width:1100px){
+.layout .panel.stack .logicbox .problem .question{font-size:1.12em}
+.layout .panel.stack .logicbox .problem .hint{font-size:.94em}
+.layout .panel.stack .logicbox .problem button{padding:.35em .55em;font-size:.89em}
+.layout .panel.stack .logicbox .problem{gap:.37em}
+.mode1 .logicbox .art .stack b{font-size:.85em}
+.mode1 .logicbox .art .stack button{font-size:.86em;padding:.35em .4em}
+}
+}
+header .brand button.chime{padding:0;width:1.75em;min-width:36px}header .brand button.chime svg{width:100%;height:auto}.banner h1{line-height:1.32}.banner article{pointer-events:none}.banner .sky{pointer-events:auto}.layout .vote span,.layout .spread button,.layout .score span{overflow-wrap:anywhere}button.fullscreen{white-space:nowrap}
 </style>
 <div id="sheet"></div><header></header><main></main><dialog></dialog><div id="effects"></div>
 <script>
@@ -94,7 +175,7 @@ return '<div class="dom">'+arr(36,k=>{
 if(k===0||k===(alt?5:35))return '<i></i>'
 let j=tiles.findIndex(z=>z.includes(k)),color=(k+Math.floor(k/6))%2
 return btn('cell'+k,j<0?'':j+1,(r.sol||r.chess?color?'light':'dark':'plain')+(r.sel===k?' chosen':''),r.sol)
-})+'</div><div class="stack">'+(r.sol?btn('alt',alt?'Torna al problema':'Sposta un foro'):('<b>'+tiles.length+' / 17 tessere</b><small>'+(r.tip||'Toccate due caselle con un lato in comune. Toccate una tessera per toglierla.')+'</small>'+btn('wipe','Azzera griglia')+(r.h===2?btn('chess','Cambia colori'):'')))+'</div>'
+})+'</div><div class="stack">'+(r.sol?btn('alt',alt?'Torna al problema':'Sposta un foro'):('<b>'+tiles.length+' / 17</b>'+btn('wipe','Azzera')+(r.h===2?btn('chess','Colori'):'')))+'</div>'
 }
 if(i===1){
 let t=r.sol&&r.fixed
@@ -231,11 +312,13 @@ function scores(active=-1){return '<div class="scores">'+rank().map(i=>`<div cla
 function show(title,html){pause();clearTimeout(memId);if(g.s>=0&&g.s<6)draw();D.innerHTML=`<div class="bar"><h3>${title}</h3>${btn('close','Chiudi ×')}</div><p></p>${html}`;if(!D.open)D.showModal();D.scrollTop=0}
 function home(){return `<section class="banner">${sky()}<article><div class="tag">Fisica　 /　 Edizione di Natale</div><h1>Sfida a <em>squadre</em></h1><p>Vettori　·　Olimpiadi　·　Memory　·　Simmetria</p></article></section>
 <div class="home"><section class="panel"><div class="bar"><label>Presenti <select id="present" ${g.start?'disabled':''}>${arr(9,i=>`<option ${g.present===i+1?'selected':''}>${i+1}</option>`)}</select></label><div class="row">Squadre ${[1,2,3,4].map(n=>btn('count'+n,n,n===g.n?'mint':'',!!g.start||n>g.present)).join('')}</div></div>${teams(i=>`<div class="team"><strong style="color:${colors[i]}">${marks[i]}</strong><input aria-label="Squadra ${i+1}" maxlength="18" data-name="${i}" value="${esc(g.names[i])}"></div>`)}<small>Gruppi · ${people()}</small></section><section class="panel"><div class="tag">LIM　 /　 60–80 min　 /　 Carta e penna</div><h3>Si decide insieme, al banco.</h3><p>Le capitane toccano la risposta sulla LIM. Per le Olimpiadi consegnate al prof un biglietto con il ragionamento.</p><div class="hint">Per i tre problemi di logica conta la dimostrazione. Provate a convincere la squadra avversaria.</div></section></div>
-<div class="bar" style="margin:.85em 0"><div class="row">${btn('map','Le 7 manche')+btn('jump6','Griglia')+btn('jump7','Freccia')+btn('jump'+(total()-1),'Carte')+btn('rules','Come si gioca')+(g.start?btn('reset','Ricomincia'):'')}</div>${btn('start',g.start?'Riprendi la gara →':'Inizia la sfida →','gold launch')}</div>`}
+<div class="bar homeactions" style="margin:.85em 0"><div class="row">${btn('map','Le 7 manche')+btn('jump6','Griglia')+btn('jump7','Freccia')+btn('jump'+(total()-1),'Carte')+btn('rules','Come si gioca')+(g.start?btn('reset','Ricomincia'):'')}</div>${btn('start',g.start?'Riprendi la gara →':'Inizia la sfida →','gold launch')}</div>`}
 function puzzle(r){
 let i=phase(g.s)===6?2:phase(g.s)-1,q=puzzles[i]
-return `<div class="question">${q[0]}</div><div class="art" style="text-align:center">${art(i,r)}</div>
-${r.sol?'<div class="hint show">'+q[3]+'</div>':(r.h?'<div class="hint">'+q[r.h]+'</div>':'')+'<div class="bar"><span class="sub">Biglietto al prof · Soluzione e ragionamento</span><div class="row">'+btn('hint',r.h===2?'Rileggi indizi':'Indizio '+(r.h+1))+btn('solve','Mostra soluzione','gold')+'</div></div>'}
+return `<div class="logicbox"><div class="problem"><div class="question">${q[0]}</div>
+${i===0&&!r.sol?'<small>'+(r.tip||'Toccate due caselle vicine per posare una tessera. Ritoccatela per toglierla.')+'</small>':''}
+${r.sol?'<div class="hint show">'+q[3]+'</div>':(r.h?'<div class="hint">'+q[r.h]+'</div>':i===0?'':'<small>Consegnate al prof la risposta con il ragionamento.</small>')+'<div class="row">'+btn('hint',r.h===2?'Rileggi indizi':'Indizio '+(r.h+1))+btn('solve','Mostra soluzione','gold')+'</div>'}
+</div><div class="art" style="text-align:center">${art(i,r)}</div></div>
 <div class="spread">${teams(j=>{let pos=r.order.indexOf(j);return btn('award'+j,name(j)+'<br>'+(pos<0?r.sol?'—':'Risolto ✓':'+'+Math.max(1,3-pos)+' pt'),pos>=0?'on':'',r.sol)})}</div><small>${r.sol?'Correzione conclusa · Avanti quando volete.':'Prof · Tocca in ordine di arrivo (+3, +2, +1, +1). Tocca di nuovo per annullare.'}</small>`}
 function ring(){
 try{sound??=new AudioContext();sound.resume();[659,784,988,1318,988,1318].forEach((f,i)=>{let o=sound.createOscillator(),v=sound.createGain(),t=sound.currentTime+i*.24;o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(v).connect(sound.destination);o.start(t);o.stop(t+1.55)})}catch{}
@@ -285,18 +368,18 @@ show('Regia del docente',`<p>Le capitane usano le righe colorate, le tessere e l
 function edit(){show('Correggi i punti',teams(i=>`<div class="bar score">${name(i)}<div class="row">${btn('minus'+i,'−','',!g.pts[i])} ${g.pts[i]} ${btn('plus'+i,'+')}</div></div>`))}
 function draw(){
 let s=g.s,j=phase(s),r=s>=0&&s<total()?init():null
-$('header').innerHTML=`<div class="row brand">${btn('egg1',svg(at(30,30,.52,bell),60,60),'chime')} 3A　<small>Fisica　/　Sassari</small></div><div class="row">${s>=0?btn('map','Manche')+btn('edit','± Punti'):''}${btn('rules','Regole')+btn('control','Regia')+btn('full','⛶')}</div>`
+$('header').innerHTML=`<div class="row brand">${btn('egg1',svg(at(30,30,.52,bell),60,60),'chime')} 3A　<small>Fisica　/　Sassari</small></div><div class="row">${s>=0?btn('map','Manche')+btn('edit','± Punti'):''}${btn('rules','Regole')+btn('control','Regia')+btn('full','⛶ <span class="fulltext">Schermo intero</span>','fullscreen')}</div>`
 if(s===-1)M.innerHTML=home()
 else if(s===total())M.innerHTML=end()
 else{
 let done=finished(s),logic=[1,2,6].includes(j)
-M.innerHTML=`<div class="layout"><div><section class="panel stack">
+M.innerHTML=`<div class="layout mode${j}"><div><section class="panel stack">
 ${logic?'<div class="tag">'+stages[j]+' · 3 / 2 / 1 pt</div>':''}
 ${[question,puzzle,puzzle,memory,mirror,vector,puzzle][j](r)}
 </section><footer>${btn('back',s?'← Indietro':'← Squadre')}<div class="row">${!done&&(s<6||j===5)?btn('solve','Mostra soluzione','gold'):''}${btn('next',done?s===total()-1?'Classifica →':'Avanti →':'Salta →',done?'gold':'')}</div></footer></div>
 <aside><div class="bar"><h3>Classifica</h3>${btn('edit','±')}</div>${scores(active())}<div class="extra"><div class="steps">${arr(7,i=>'<i class="'+(i<=j?'lit':'')+'"></i>')}</div><small>Manche ${j+1} di 7</small><p>${stages[j]}</p>
 <div class="night">${svg('<rect width="280" height="90" fill="#0c253d"/><circle cx="221" cy="31" r="20" fill="#ffda88" data-a="egg2"/>'+arr(18,i=>`<circle cx="${i*67%280}" cy="${i*i%48}" r="1.5" fill="#afeaf4"/>`)+'<path d="M0 68L64 22L113 66L166 36L280 79V90H0" fill="#346481"/><path d="M0 62Q160 92 280 60V90H0" fill="#e1faff"/>',280,90)}</div><p class="sub">Segreti　${g.eggs.length} / 4</p>${btn('end','Finale e dati')}</div></aside></div>`}
-clock();arm();save()
+clock();arm();fullText();save()
 }
 
 
@@ -304,6 +387,21 @@ function award(r,i){
 let values=()=>indices().map(j=>r.order.includes(j)?Math.max(1,3-r.order.indexOf(j)):0),prev=values()
 if(r.order.includes(i))r.order.splice(r.order.indexOf(i),1);else r.order.push(i)
 values().forEach((v,j)=>g.pts[j]=Math.max(0,g.pts[j]+v-prev[j]));record()}
+function fullText(){
+let el=$('.fullscreen');if(!el)return
+let open=document.fullscreenElement||document.webkitFullscreenElement
+el.setAttribute('aria-label',open?'Esci da schermo intero':'Schermo intero')
+el.querySelector('span').textContent=open?'Riduci':'Schermo intero'
+}
+async function fullScreen(){
+try{
+let root=document.documentElement
+if(document.fullscreenElement||document.webkitFullscreenElement)await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+}catch{show('Schermo intero','Usa il menu del browser della LIM o premi F11 sul PC.')}
+}
+for(let event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,fullText)
+document.addEventListener('keydown',e=>{if(!D.open&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='f'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();fullScreen()}})
 function act(code){
 meter()
 let a=code.replace(/[0-9]+$/,''),i=Number(code.slice(a.length)),s=g.s,r=s>=0&&s<total()?init():null;feedback=''
@@ -325,7 +423,7 @@ break}
 
 case 'close':return D.close()
 
-case 'full':return (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>show('Schermo intero','Usa il comando a schermo intero del browser.'))
+case 'full':return fullScreen()
 case 'rules':return rules()
 case 'edit':return edit()
 case 'control':return control()
